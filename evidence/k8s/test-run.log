@@ -1,0 +1,692 @@
+curl: (7) Failed to connect to 127.0.0.1 port 18080 after 0 ms: Couldn't connect to server
+2026-12-27T23:57:54+03:00
+NAME       STATUS   ROLES           AGE   VERSION   INTERNAL-IP    EXTERNAL-IP   OS-IMAGE                         KERNEL-VERSION                             CONTAINER-RUNTIME
+minikube   Ready    control-plane   20d   v1.37.0   192.168.49.2   <none>        Debian GNU/Linux 12 (bookworm)   6.6.87.2-microsoft-standard-WSL2 (amd64)   containerd://2.3.4
+NAME                              READY   STATUS    RESTARTS   AGE   IP            NODE       NOMINATED NODE   READINESS GATES
+pod/go-service-7754cbb779-7kxmg   1/1     Running   0          13m   10.244.0.18   minikube   <none>           <none>
+pod/go-service-7754cbb779-k6nrq   1/1     Running   0          13m   10.244.0.19   minikube   <none>           <none>
+pod/redis-master-0                1/1     Running   0          14m   10.244.0.17   minikube   <none>           <none>
+
+NAME                     TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)    AGE   SELECTOR
+service/go-service       ClusterIP   10.111.69.149   <none>        8080/TCP   13m   app=go-service
+service/redis-headless   ClusterIP   None            <none>        6379/TCP   14m   app.kubernetes.io/instance=redis,app.kubernetes.io/name=redis
+service/redis-master     ClusterIP   10.110.30.43    <none>        6379/TCP   14m   app.kubernetes.io/component=master,app.kubernetes.io/instance=redis,app.kubernetes.io/name=redis
+
+NAME                                   CLASS   HOSTS            ADDRESS        PORTS   AGE
+ingress.networking.k8s.io/go-service   nginx   highload.local   192.168.49.2   80      13m
+
+NAME                                             REFERENCE               TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/go-service   Deployment/go-service   cpu: 2%/70%   2         5         2          13m
+NAME                                                 READY   STATUS    RESTARTS       AGE
+grafana-f7869974b-tsdh9                              1/1     Running   1 (125m ago)   19d
+prometheus-alertmanager-0                            2/2     Running   2 (125m ago)   19d
+prometheus-kube-state-metrics-67df8f584c-7bpwq       1/1     Running   2 (125m ago)   19d
+prometheus-prometheus-node-exporter-rsrjx            1/1     Running   6 (125m ago)   20d
+prometheus-prometheus-pushgateway-7fb9d4849f-rzgp7   1/1     Running   1 (125m ago)   19d
+prometheus-server-74c9cf44c6-mhc6f                   2/2     Running   2 (125m ago)   19d
+{
+  "mode": "ingest",
+  "target_rps": 500,
+  "scheduled": 150000,
+  "started": 150000,
+  "successful": 150000,
+  "failed": 0,
+  "dropped": 0,
+  "duration_seconds": 300.00223798,
+  "successful_rps": 499.9962700611584,
+  "success_pct_of_scheduled": 100,
+  "mean_ms": 2.140263541859997,
+  "p50_ms": 2.072089,
+  "p95_ms": 2.686341,
+  "p99_ms": 3.119583,
+  "statuses": {
+    "200": 150000
+  }
+}
+{
+  "mode": "ingest",
+  "target_rps": 1200,
+  "scheduled": 144000,
+  "started": 144000,
+  "successful": 144000,
+  "failed": 0,
+  "dropped": 0,
+  "duration_seconds": 120.003039208,
+  "successful_rps": 1199.9696086897125,
+  "success_pct_of_scheduled": 100,
+  "mean_ms": 2.546393845222227,
+  "p50_ms": 2.4982339999999996,
+  "p95_ms": 3.1365659999999997,
+  "p99_ms": 3.69523,
+  "statuses": {
+    "200": 144000
+  }
+}
+Name:                                                  go-service
+Namespace:                                             highload
+Labels:                                                <none>
+Annotations:                                           <none>
+CreationTimestamp:                                     Sun, 27 Dec 2026 23:44:35 +0300
+Reference:                                             Deployment/go-service
+Metrics:                                               ( current / target )
+  resource cpu on pods  (as a percentage of request):  221% (110m) / 70%
+Min replicas:                                          2
+Max replicas:                                          5
+Behavior:
+  Scale Up:
+    Stabilization Window: 0 seconds
+    Select Policy: Max
+    Policies:
+      - Type: Pods  Value: 2  Period: 30 seconds
+  Scale Down:
+    Stabilization Window: 180 seconds
+    Select Policy: Max
+    Policies:
+      - Type: Pods  Value: 1  Period: 60 seconds
+Deployment pods:    5 current / 5 desired
+Conditions:
+  Type            Status  Reason            Message
+  ----            ------  ------            -------
+  AbleToScale     True    ReadyForNewScale  recommended size matches current size
+  ScalingActive   True    ValidMetricFound  the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)
+  ScalingLimited  True    TooManyReplicas   the desired replica count is more than the maximum replica count
+  ScaledToZero    False   NotScaledToZero   the HPA controller did not scale the workload to zero
+Events:
+  Type     Reason                        Age                From                       Message
+  ----     ------                        ----               ----                       -------
+  Warning  FailedGetResourceMetric       19m (x4 over 20m)  horizontal-pod-autoscaler  failed to get cpu utilization: unable to get metrics for resource cpu: no metrics returned from resource metrics API
+  Warning  FailedComputeMetricsReplicas  19m (x4 over 20m)  horizontal-pod-autoscaler  invalid metrics (1 invalid out of 1), first error is: failed to get cpu resource metric value: failed to get cpu utilization: unable to get metrics for resource cpu: no metrics returned from resource metrics API
+  Normal   SuccessfulRescale             6m18s              horizontal-pod-autoscaler  New size: 3; reason: cpu resource utilization (percentage of request) above target
+  Normal   SuccessfulRescale             5m18s              horizontal-pod-autoscaler  New size: 5; reason: cpu resource utilization (percentage of request) above target
+LAST SEEN   TYPE      REASON                         OBJECT                               MESSAGE
+21m         Normal    Scheduled                      pod/redis-master-0                   Successfully assigned highload/redis-master-0 to minikube
+21m         Normal    SuccessfulCreate               statefulset/redis-master             Create Pod redis-master-0 in StatefulSet redis-master successful
+21m         Normal    NoPods                         poddisruptionbudget/redis-master     No matching pods found
+21m         Normal    Pulling                        pod/redis-master-0                   Pulling image "registry-1.docker.io/bitnami/redis:latest"
+21m         Normal    Started                        pod/redis-master-0                   Container started
+21m         Normal    Created                        pod/redis-master-0                   Container created
+21m         Normal    Pulled                         pod/redis-master-0                   Successfully pulled image "registry-1.docker.io/bitnami/redis:latest" in 4.23s (4.23s including waiting). Image size: 49908245 bytes.
+20m         Normal    SuccessfulCreate               replicaset/go-service-7754cbb779     Created pod: go-service-7754cbb779-7kxmg
+20m         Normal    Created                        pod/go-service-7754cbb779-7kxmg      Container created
+20m         Normal    Pulled                         pod/go-service-7754cbb779-k6nrq      Container image "go-service:1.0.0" already present on machine and can be accessed by the pod
+20m         Normal    Created                        pod/go-service-7754cbb779-k6nrq      Container created
+20m         Normal    Started                        pod/go-service-7754cbb779-k6nrq      Container started
+20m         Normal    Scheduled                      pod/go-service-7754cbb779-7kxmg      Successfully assigned highload/go-service-7754cbb779-7kxmg to minikube
+20m         Normal    Scheduled                      pod/go-service-7754cbb779-k6nrq      Successfully assigned highload/go-service-7754cbb779-k6nrq to minikube
+20m         Normal    Started                        pod/go-service-7754cbb779-7kxmg      Container started
+20m         Normal    ScalingReplicaSet              deployment/go-service                Scaled up replica set go-service-7754cbb779 from 0 to 2
+20m         Normal    Pulled                         pod/go-service-7754cbb779-7kxmg      Container image "go-service:1.0.0" already present on machine and can be accessed by the pod
+20m         Normal    SuccessfulCreate               replicaset/go-service-7754cbb779     Created pod: go-service-7754cbb779-k6nrq
+19m         Warning   FailedComputeMetricsReplicas   horizontalpodautoscaler/go-service   invalid metrics (1 invalid out of 1), first error is: failed to get cpu resource metric value: failed to get cpu utilization: unable to get metrics for resource cpu: no metrics returned from resource metrics API
+19m         Warning   FailedGetResourceMetric        horizontalpodautoscaler/go-service   failed to get cpu utilization: unable to get metrics for resource cpu: no metrics returned from resource metrics API
+19m         Normal    Sync                           ingress/go-service                   Scheduled for sync
+6m18s       Normal    Pulled                         pod/go-service-7754cbb779-v4zvd      Container image "go-service:1.0.0" already present on machine and can be accessed by the pod
+6m18s       Normal    SuccessfulCreate               replicaset/go-service-7754cbb779     Created pod: go-service-7754cbb779-v4zvd
+6m18s       Normal    SuccessfulRescale              horizontalpodautoscaler/go-service   New size: 3; reason: cpu resource utilization (percentage of request) above target
+6m18s       Normal    ScalingReplicaSet              deployment/go-service                Scaled up replica set go-service-7754cbb779 from 2 to 3
+6m18s       Normal    Started                        pod/go-service-7754cbb779-v4zvd      Container started
+6m18s       Normal    Created                        pod/go-service-7754cbb779-v4zvd      Container created
+6m18s       Normal    Scheduled                      pod/go-service-7754cbb779-v4zvd      Successfully assigned highload/go-service-7754cbb779-v4zvd to minikube
+5m18s       Normal    SuccessfulCreate               replicaset/go-service-7754cbb779     Created pod: go-service-7754cbb779-b8dkv
+5m18s       Normal    SuccessfulCreate               replicaset/go-service-7754cbb779     Created pod: go-service-7754cbb779-z9jkk
+5m18s       Normal    Started                        pod/go-service-7754cbb779-z9jkk      Container started
+5m18s       Normal    SuccessfulRescale              horizontalpodautoscaler/go-service   New size: 5; reason: cpu resource utilization (percentage of request) above target
+5m18s       Normal    ScalingReplicaSet              deployment/go-service                Scaled up replica set go-service-7754cbb779 from 3 to 5
+5m18s       Normal    Started                        pod/go-service-7754cbb779-b8dkv      Container started
+5m18s       Normal    Created                        pod/go-service-7754cbb779-b8dkv      Container created
+5m18s       Normal    Pulled                         pod/go-service-7754cbb779-b8dkv      Container image "go-service:1.0.0" already present on machine and can be accessed by the pod
+5m18s       Normal    Scheduled                      pod/go-service-7754cbb779-b8dkv      Successfully assigned highload/go-service-7754cbb779-b8dkv to minikube
+5m18s       Normal    Created                        pod/go-service-7754cbb779-z9jkk      Container created
+5m18s       Normal    Pulled                         pod/go-service-7754cbb779-z9jkk      Container image "go-service:1.0.0" already present on machine and can be accessed by the pod
+5m18s       Normal    Scheduled                      pod/go-service-7754cbb779-z9jkk      Successfully assigned highload/go-service-7754cbb779-z9jkk to minikube
+[pod/go-service-7754cbb779-7kxmg/go-service] {"time":"2026-12-27T21:04:09.156873349Z","level":"INFO","msg":"anomaly","sequence":239758,"rps":1233.0104461729925,"z":16.644354972237235}
+[pod/go-service-7754cbb779-7kxmg/go-service] {"time":"2026-12-27T21:04:09.53659095Z","level":"INFO","msg":"anomaly","sequence":240215,"rps":1242.451342261745,"z":17.483355473122177}
+[pod/go-service-7754cbb779-7kxmg/go-service] {"time":"2026-12-27T21:04:11.136920224Z","level":"INFO","msg":"anomaly","sequence":242130,"rps":1236.7674377233138,"z":17.23296801949479}
+[pod/go-service-7754cbb779-7kxmg/go-service] {"time":"2026-12-27T21:04:11.516371199Z","level":"INFO","msg":"anomaly","sequence":242586,"rps":1237.4392433712055,"z":16.9177142492511}
+[pod/go-service-7754cbb779-7kxmg/go-service] {"time":"2026-12-27T21:04:11.606660483Z","level":"INFO","msg":"anomaly","sequence":242703,"rps":1254.8343468981252,"z":17.925200237819894}
+[pod/go-service-7754cbb779-7kxmg/go-service] {"time":"2026-12-27T21:04:11.98742398Z","level":"INFO","msg":"anomaly","sequence":243158,"rps":1230.056758574584,"z":16.800983924909122}
+[pod/go-service-7754cbb779-7kxmg/go-service] {"time":"2026-12-27T21:04:12.176810429Z","level":"INFO","msg":"anomaly","sequence":243386,"rps":1235.9861922339048,"z":16.662584342765495}
+[pod/go-service-7754cbb779-7kxmg/go-service] {"time":"2026-12-27T21:04:12.457913226Z","level":"INFO","msg":"anomaly","sequence":243722,"rps":1239.9183907332967,"z":16.82675084882685}
+[pod/go-service-7754cbb779-7kxmg/go-service] {"time":"2026-12-27T21:04:12.546571039Z","level":"INFO","msg":"anomaly","sequence":243826,"rps":1266.420576094422,"z":19.20409026763314}
+[pod/go-service-7754cbb779-7kxmg/go-service] {"time":"2026-12-27T21:04:12.647226387Z","level":"INFO","msg":"anomaly","sequence":243946,"rps":1230.2974836306084,"z":16.25199871035664}
+[pod/go-service-7754cbb779-7kxmg/go-service] {"time":"2026-12-27T21:04:13.207421645Z","level":"INFO","msg":"anomaly","sequence":244623,"rps":1265.2332542510744,"z":18.432357808970405}
+[pod/go-service-7754cbb779-7kxmg/go-service] {"time":"2026-12-27T21:04:13.777062047Z","level":"INFO","msg":"anomaly","sequence":245305,"rps":1243.4501996336446,"z":17.351084167523492}
+[pod/go-service-7754cbb779-7kxmg/go-service] {"time":"2026-12-27T21:04:14.146989354Z","level":"INFO","msg":"anomaly","sequence":245747,"rps":1232.4716529367622,"z":16.53285672458607}
+[pod/go-service-7754cbb779-7kxmg/go-service] {"time":"2026-12-27T21:04:14.247255717Z","level":"INFO","msg":"anomaly","sequence":245870,"rps":1261.8390205824376,"z":18.92757712263525}
+[pod/go-service-7754cbb779-7kxmg/go-service] {"time":"2026-12-27T21:04:14.526905046Z","level":"INFO","msg":"anomaly","sequence":246202,"rps":1262.4385886009584,"z":18.934943281395554}
+[pod/go-service-7754cbb779-7kxmg/go-service] {"time":"2026-12-27T21:04:14.906775849Z","level":"INFO","msg":"anomaly","sequence":246655,"rps":1263.349503847498,"z":18.37547379587244}
+[pod/go-service-7754cbb779-7kxmg/go-service] {"time":"2026-12-27T21:04:15.087540465Z","level":"INFO","msg":"anomaly","sequence":246870,"rps":1247.2294422505997,"z":17.18901705144778}
+[pod/go-service-7754cbb779-7kxmg/go-service] {"time":"2026-12-27T21:04:15.277754881Z","level":"INFO","msg":"anomaly","sequence":247108,"rps":1233.076538928678,"z":16.376220086992873}
+[pod/go-service-7754cbb779-7kxmg/go-service] {"time":"2026-12-27T21:04:16.0372126Z","level":"INFO","msg":"anomaly","sequence":248011,"rps":1269.4982202204933,"z":18.987506167642152}
+[pod/go-service-7754cbb779-7kxmg/go-service] {"time":"2026-12-27T21:04:16.217431268Z","level":"INFO","msg":"anomaly","sequence":248234,"rps":1265.9782390641317,"z":18.260540421309557}
+[pod/go-service-7754cbb779-7kxmg/go-service] {"time":"2026-12-27T21:04:16.596561083Z","level":"INFO","msg":"anomaly","sequence":248681,"rps":1235.4579561664268,"z":16.717416549286316}
+[pod/go-service-7754cbb779-7kxmg/go-service] {"time":"2026-12-27T21:04:17.449044694Z","level":"INFO","msg":"anomaly","sequence":249708,"rps":1230.002479755046,"z":16.35496722565799}
+[pod/go-service-7754cbb779-7kxmg/go-service] {"time":"2026-12-27T21:04:17.636828067Z","level":"INFO","msg":"anomaly","sequence":249934,"rps":1237.3424950037174,"z":16.900181657942614}
+[pod/go-service-7754cbb779-7kxmg/go-service] {"time":"2026-12-27T21:04:17.726899265Z","level":"INFO","msg":"anomaly","sequence":250043,"rps":1254.955196508171,"z":17.934521544873046}
+[pod/go-service-7754cbb779-7kxmg/go-service] {"time":"2026-12-27T21:04:19.136896491Z","level":"INFO","msg":"anomaly","sequence":251740,"rps":1249.7971137815439,"z":18.049309322097226}
+[pod/go-service-7754cbb779-7kxmg/go-service] {"time":"2026-12-27T21:04:19.606301333Z","level":"INFO","msg":"anomaly","sequence":252295,"rps":1233.4205528912835,"z":16.75032482722377}
+[pod/go-service-7754cbb779-7kxmg/go-service] {"time":"2026-12-27T21:04:19.897275555Z","level":"INFO","msg":"anomaly","sequence":252646,"rps":1243.5680929945113,"z":17.509311209969393}
+[pod/go-service-7754cbb779-7kxmg/go-service] {"time":"2026-12-27T21:04:20.176814048Z","level":"INFO","msg":"anomaly","sequence":252987,"rps":1269.9624358961855,"z":18.882565633493698}
+[pod/go-service-7754cbb779-7kxmg/go-service] {"time":"2026-12-27T21:04:20.646866363Z","level":"INFO","msg":"anomaly","sequence":253545,"rps":1262.3407452253077,"z":18.48096013983982}
+[pod/go-service-7754cbb779-7kxmg/go-service] {"time":"2026-12-27T21:04:21.396701805Z","level":"INFO","msg":"anomaly","sequence":254451,"rps":1233.1432889554396,"z":16.57272690030661}
+[pod/go-service-7754cbb779-7kxmg/go-service] {"time":"2026-12-27T21:04:22.056455873Z","level":"INFO","msg":"anomaly","sequence":255233,"rps":1234.269087943707,"z":16.515873078424463}
+[pod/go-service-7754cbb779-7kxmg/go-service] {"time":"2026-12-27T21:04:22.436914523Z","level":"INFO","msg":"anomaly","sequence":255691,"rps":1240.4673143974198,"z":16.888010210408698}
+[pod/go-service-7754cbb779-7kxmg/go-service] {"time":"2026-12-27T21:04:22.527355319Z","level":"INFO","msg":"anomaly","sequence":255807,"rps":1251.2377736032208,"z":17.807009030757403}
+[pod/go-service-7754cbb779-7kxmg/go-service] {"time":"2026-12-27T21:04:22.997030253Z","level":"INFO","msg":"anomaly","sequence":256372,"rps":1267.136206322259,"z":18.439239299134734}
+[pod/go-service-7754cbb779-7kxmg/go-service] {"time":"2026-12-27T21:04:23.186617119Z","level":"INFO","msg":"anomaly","sequence":256592,"rps":1253.1718270473848,"z":17.62341553078149}
+[pod/go-service-7754cbb779-7kxmg/go-service] {"time":"2026-12-27T21:04:23.847106544Z","level":"INFO","msg":"anomaly","sequence":257392,"rps":1255.0758536690055,"z":18.350737363058585}
+[pod/go-service-7754cbb779-7kxmg/go-service] {"time":"2026-12-27T21:04:23.947497898Z","level":"INFO","msg":"anomaly","sequence":257506,"rps":1253.5470285552346,"z":17.624501848670416}
+[pod/go-service-7754cbb779-7kxmg/go-service] {"time":"2026-12-27T21:04:24.127169464Z","level":"INFO","msg":"anomaly","sequence":257719,"rps":1267.3293488841975,"z":19.23830887895167}
+[pod/go-service-7754cbb779-7kxmg/go-service] {"time":"2026-12-27T21:04:24.607349334Z","level":"INFO","msg":"anomaly","sequence":258294,"rps":1251.6174124169402,"z":18.073306607045605}
+[pod/go-service-7754cbb779-7kxmg/go-service] {"time":"2026-12-27T21:04:25.256233672Z","level":"INFO","msg":"anomaly","sequence":259075,"rps":1249.672484675933,"z":17.228286589477918}
+[pod/go-service-7754cbb779-7kxmg/go-service] {"time":"2026-12-27T21:04:25.826269472Z","level":"INFO","msg":"anomaly","sequence":259760,"rps":1260.4299643789395,"z":17.891018669760456}
+[pod/go-service-7754cbb779-7kxmg/go-service] {"time":"2026-12-27T21:04:26.207310023Z","level":"INFO","msg":"anomaly","sequence":260220,"rps":1231.4254221757717,"z":16.4281781064792}
+[pod/go-service-7754cbb779-7kxmg/go-service] {"time":"2026-12-27T21:04:26.296896491Z","level":"INFO","msg":"anomaly","sequence":260326,"rps":1269.969683757015,"z":19.291364813855484}
+[pod/go-service-7754cbb779-7kxmg/go-service] {"time":"2026-12-27T21:04:28.086968289Z","level":"INFO","msg":"anomaly","sequence":262478,"rps":1258.9518115959247,"z":18.260014089794137}
+[pod/go-service-7754cbb779-7kxmg/go-service] {"time":"2026-12-27T21:04:28.837011394Z","level":"INFO","msg":"anomaly","sequence":263376,"rps":1235.6302196627644,"z":16.731333827347907}
+[pod/go-service-7754cbb779-7kxmg/go-service] {"time":"2026-12-27T21:04:28.936904968Z","level":"INFO","msg":"anomaly","sequence":263496,"rps":1268.892968568025,"z":19.53565584292198}
+[pod/go-service-7754cbb779-7kxmg/go-service] {"time":"2026-12-27T21:04:29.026979349Z","level":"INFO","msg":"anomaly","sequence":263602,"rps":1230.101156250436,"z":16.628924214035685}
+[pod/go-service-7754cbb779-7kxmg/go-service] {"time":"2026-12-27T21:04:29.216286368Z","level":"INFO","msg":"anomaly","sequence":263836,"rps":1238.7007191598022,"z":17.120927908822694}
+[pod/go-service-7754cbb779-7kxmg/go-service] {"time":"2026-12-27T21:04:29.307584449Z","level":"INFO","msg":"anomaly","sequence":263942,"rps":1253.2948275140652,"z":17.847941389819738}
+[pod/go-service-7754cbb779-7kxmg/go-service] {"time":"2026-12-27T21:04:29.497011826Z","level":"INFO","msg":"anomaly","sequence":264171,"rps":1237.0501118211137,"z":17.19725346097243}
+[pod/go-service-7754cbb779-7kxmg/go-service] {"time":"2026-12-27T21:04:29.777028898Z","level":"INFO","msg":"anomaly","sequence":264500,"rps":1268.110530827321,"z":19.534149782314252}
+[pod/go-service-7754cbb779-7kxmg/go-service] {"time":"2026-12-27T21:04:29.876311298Z","level":"INFO","msg":"anomaly","sequence":264624,"rps":1237.150476778541,"z":16.915126166264216}
+[pod/go-service-7754cbb779-7kxmg/go-service] {"time":"2026-12-27T21:04:30.346871097Z","level":"INFO","msg":"anomaly","sequence":265192,"rps":1230.088392891038,"z":16.469500945691898}
+[pod/go-service-7754cbb779-7kxmg/go-service] {"time":"2026-12-27T21:04:30.727035468Z","level":"INFO","msg":"anomaly","sequence":265647,"rps":1251.4931497929501,"z":17.279834408172157}
+[pod/go-service-7754cbb779-7kxmg/go-service] {"time":"2026-12-27T21:04:30.907099131Z","level":"INFO","msg":"anomaly","sequence":265858,"rps":1266.2042523389237,"z":19.09776402793419}
+[pod/go-service-7754cbb779-7kxmg/go-service] {"time":"2026-12-27T21:04:31.286338368Z","level":"INFO","msg":"anomaly","sequence":266313,"rps":1258.834174633576,"z":17.834544402400958}
+[pod/go-service-7754cbb779-7kxmg/go-service] {"time":"2026-12-27T21:04:32.036712579Z","level":"INFO","msg":"anomaly","sequence":267212,"rps":1247.6068669954043,"z":17.317839971592058}
+[pod/go-service-7754cbb779-7kxmg/go-service] {"time":"2026-12-27T21:04:32.416863207Z","level":"INFO","msg":"anomaly","sequence":267672,"rps":1269.976156037991,"z":19.003961786823158}
+[pod/go-service-7754cbb779-7kxmg/go-service] {"time":"2026-12-27T21:04:32.60709093Z","level":"INFO","msg":"anomaly","sequence":267893,"rps":1262.138304383849,"z":17.94669181236209}
+[pod/go-service-7754cbb779-7kxmg/go-service] {"time":"2026-12-27T21:04:33.357620064Z","level":"INFO","msg":"anomaly","sequence":268803,"rps":1243.8109902805695,"z":17.443861631024298}
+[pod/go-service-7754cbb779-7kxmg/go-service] {"time":"2026-12-27T21:04:33.54730489Z","level":"INFO","msg":"anomaly","sequence":269025,"rps":1260.5418005641818,"z":18.599270614416714}
+[pod/go-service-7754cbb779-7kxmg/go-service] {"time":"2026-12-27T21:04:34.397275342Z","level":"INFO","msg":"anomaly","sequence":270048,"rps":1269.4115845576068,"z":19.53299928345553}
+[pod/go-service-7754cbb779-7kxmg/go-service] {"time":"2026-12-27T21:04:34.586130231Z","level":"INFO","msg":"anomaly","sequence":270274,"rps":1266.2003274254805,"z":18.044547078051796}
+[pod/go-service-7754cbb779-7kxmg/go-service] {"time":"2026-12-27T21:04:35.33717132Z","level":"INFO","msg":"anomaly","sequence":271173,"rps":1238.5980966272023,"z":16.790616379298886}
+[pod/go-service-7754cbb779-7kxmg/go-service] {"time":"2026-12-27T21:04:36.086532018Z","level":"INFO","msg":"anomaly","sequence":272071,"rps":1255.3165719062886,"z":17.835662671660884}
+[pod/go-service-7754cbb779-7kxmg/go-service] {"time":"2026-12-27T21:04:37.037002218Z","level":"INFO","msg":"anomaly","sequence":273214,"rps":1266.1308819847104,"z":18.87499749598403}
+[pod/go-service-7754cbb779-7kxmg/go-service] {"time":"2026-12-27T21:04:37.316989283Z","level":"INFO","msg":"anomaly","sequence":273553,"rps":1234.350530105501,"z":17.285175630306647}
+[pod/go-service-7754cbb779-7kxmg/go-service] {"time":"2026-12-27T21:04:37.877243696Z","level":"INFO","msg":"anomaly","sequence":274226,"rps":1269.8044911117092,"z":19.11147948714514}
+[pod/go-service-7754cbb779-7kxmg/go-service] {"time":"2026-12-27T21:04:38.44687081Z","level":"INFO","msg":"anomaly","sequence":274908,"rps":1231.519285701037,"z":16.46866757657052}
+[pod/go-service-7754cbb779-7kxmg/go-service] {"time":"2026-12-27T21:04:39.196204288Z","level":"INFO","msg":"anomaly","sequence":275807,"rps":1269.9700511099995,"z":18.854673014519275}
+[pod/go-service-7754cbb779-7kxmg/go-service] {"time":"2026-12-27T21:04:39.476776342Z","level":"INFO","msg":"anomaly","sequence":276140,"rps":1243.6925888641751,"z":16.883252832970545}
+[pod/go-service-7754cbb779-7kxmg/go-service] {"time":"2026-12-27T21:04:39.856828158Z","level":"INFO","msg":"anomaly","sequence":276603,"rps":1269.7691986989323,"z":18.683372508623684}
+[pod/go-service-7754cbb779-7kxmg/go-service] {"time":"2026-12-27T21:04:40.047075345Z","level":"INFO","msg":"anomaly","sequence":276831,"rps":1265.0661459123446,"z":19.386717684636253}
+[pod/go-service-7754cbb779-7kxmg/go-service] {"time":"2026-12-27T21:04:40.137507501Z","level":"INFO","msg":"anomaly","sequence":276938,"rps":1241.877992583674,"z":17.19515471777639}
+[pod/go-service-7754cbb779-7kxmg/go-service] {"time":"2026-12-27T21:04:40.896012604Z","level":"INFO","msg":"anomaly","sequence":277847,"rps":1251.6107395535173,"z":18.013925737010826}
+[pod/go-service-7754cbb779-7kxmg/go-service] {"time":"2026-12-27T21:04:40.986803485Z","level":"INFO","msg":"anomaly","sequence":277957,"rps":1256.9381079159634,"z":18.054788748818105}
+[pod/go-service-7754cbb779-7kxmg/go-service] {"time":"2026-12-27T21:04:41.646498049Z","level":"INFO","msg":"anomaly","sequence":278744,"rps":1255.082328891573,"z":18.68053251722603}
+[pod/go-service-7754cbb779-7kxmg/go-service] {"time":"2026-12-27T21:04:42.116715174Z","level":"INFO","msg":"anomaly","sequence":279311,"rps":1236.960454726085,"z":16.799660186373497}
+[pod/go-service-7754cbb779-7kxmg/go-service] {"time":"2026-12-27T21:04:42.776749627Z","level":"INFO","msg":"anomaly","sequence":280100,"rps":1235.5484343546866,"z":16.37093604268389}
+[pod/go-service-7754cbb779-7kxmg/go-service] {"time":"2026-12-27T21:04:43.156127786Z","level":"INFO","msg":"anomaly","sequence":280564,"rps":1266.0568851415433,"z":18.40622913798841}
+[pod/go-service-7754cbb779-7kxmg/go-service] {"time":"2026-12-27T21:04:43.526732934Z","level":"INFO","msg":"anomaly","sequence":281005,"rps":1259.057126799187,"z":18.02608106794157}
+[pod/go-service-7754cbb779-7kxmg/go-service] {"time":"2026-12-27T21:04:43.807070513Z","level":"INFO","msg":"anomaly","sequence":281336,"rps":1264.8221067636027,"z":18.546580123956538}
+[pod/go-service-7754cbb779-7kxmg/go-service] {"time":"2026-12-27T21:04:43.907114658Z","level":"INFO","msg":"anomaly","sequence":281461,"rps":1230.9003007504475,"z":16.69370588825393}
+[pod/go-service-7754cbb779-7kxmg/go-service] {"time":"2026-12-27T21:04:44.466581286Z","level":"INFO","msg":"anomaly","sequence":282132,"rps":1263.4470115389809,"z":18.727216093002138}
+[pod/go-service-7754cbb779-7kxmg/go-service] {"time":"2026-12-27T21:04:45.226508069Z","level":"INFO","msg":"anomaly","sequence":283048,"rps":1232.408786664449,"z":16.74881872961664}
+[pod/go-service-7754cbb779-7kxmg/go-service] {"time":"2026-12-27T21:04:46.637412087Z","level":"INFO","msg":"anomaly","sequence":284741,"rps":1269.3500560572784,"z":18.299059936975077}
+[pod/go-service-7754cbb779-7kxmg/go-service] {"time":"2026-12-27T21:04:46.916950276Z","level":"INFO","msg":"anomaly","sequence":285069,"rps":1240.0320356106402,"z":16.75099823766276}
+[pod/go-service-7754cbb779-7kxmg/go-service] {"time":"2026-12-27T21:04:47.016174971Z","level":"INFO","msg":"anomaly","sequence":285188,"rps":1251.734942857303,"z":17.8329495998587}
+[pod/go-service-7754cbb779-7kxmg/go-service] {"time":"2026-12-27T21:04:47.106354815Z","level":"INFO","msg":"anomaly","sequence":285295,"rps":1256.8210738213204,"z":18.308340698729083}
+[pod/go-service-7754cbb779-7kxmg/go-service] {"time":"2026-12-27T21:04:48.33665205Z","level":"INFO","msg":"anomaly","sequence":286778,"rps":1255.5564642144443,"z":18.00118278710405}
+[pod/go-service-7754cbb779-7kxmg/go-service] {"time":"2026-12-27T21:04:48.707189407Z","level":"INFO","msg":"anomaly","sequence":287215,"rps":1230.1269869458529,"z":16.958043557132836}
+[pod/go-service-7754cbb779-7kxmg/go-service] {"time":"2026-12-27T21:04:49.837176026Z","level":"INFO","msg":"anomaly","sequence":288575,"rps":1242.329884862209,"z":17.020085453848314}
+[pod/go-service-7754cbb779-7kxmg/go-service] {"time":"2026-12-27T21:04:50.406716934Z","level":"INFO","msg":"anomaly","sequence":289254,"rps":1247.236072559703,"z":17.573089687431708}
+[pod/go-service-7754cbb779-7kxmg/go-service] {"time":"2026-12-27T21:04:51.156867881Z","level":"INFO","msg":"anomaly","sequence":290157,"rps":1246.04781914832,"z":17.30044177496271}
+[pod/go-service-7754cbb779-7kxmg/go-service] {"time":"2026-12-27T21:04:51.246600905Z","level":"INFO","msg":"anomaly","sequence":290270,"rps":1261.8444156733237,"z":18.844007660905195}
+[pod/go-service-7754cbb779-7kxmg/go-service] {"time":"2026-12-27T21:04:51.536190237Z","level":"INFO","msg":"anomaly","sequence":290613,"rps":1231.3368496934222,"z":16.412289111944403}
+[pod/go-service-7754cbb779-7kxmg/go-service] {"time":"2026-12-27T21:04:51.816926794Z","level":"INFO","msg":"anomaly","sequence":290955,"rps":1247.9718376046635,"z":17.493445011750016}
+[pod/go-service-7754cbb779-7kxmg/go-service] {"time":"2026-12-27T21:04:52.196821236Z","level":"INFO","msg":"anomaly","sequence":291409,"rps":1230.7265139837587,"z":16.69418967396233}
+[pod/go-service-7754cbb779-7kxmg/go-service] {"time":"2026-12-27T21:04:53.987521734Z","level":"INFO","msg":"anomaly","sequence":293556,"rps":1237.4340343740382,"z":16.96906558866495}
+[pod/go-service-7754cbb779-7kxmg/go-service] {"time":"2026-12-27T21:04:54.077607175Z","level":"INFO","msg":"anomaly","sequence":293660,"rps":1267.9516765769713,"z":19.66088766973274}
+[pod/go-service-7754cbb779-b8dkv/go-service] {"time":"2026-12-27T21:04:10.947012837Z","level":"INFO","msg":"anomaly","sequence":241906,"rps":1252.9254613349588,"z":17.897080698882345}
+[pod/go-service-7754cbb779-b8dkv/go-service] {"time":"2026-12-27T21:04:11.22673866Z","level":"INFO","msg":"anomaly","sequence":242240,"rps":1268.3191039620906,"z":19.08500706312529}
+[pod/go-service-7754cbb779-b8dkv/go-service] {"time":"2026-12-27T21:04:11.327247379Z","level":"INFO","msg":"anomaly","sequence":242362,"rps":1230.004830751911,"z":16.718554636226653}
+[pod/go-service-7754cbb779-b8dkv/go-service] {"time":"2026-12-27T21:04:11.797414629Z","level":"INFO","msg":"anomaly","sequence":242928,"rps":1238.2874745846984,"z":17.12553643226971}
+[pod/go-service-7754cbb779-b8dkv/go-service] {"time":"2026-12-27T21:04:12.356912931Z","level":"INFO","msg":"anomaly","sequence":243595,"rps":1251.865744390699,"z":17.9429109807715}
+[pod/go-service-7754cbb779-b8dkv/go-service] {"time":"2026-12-27T21:04:12.926420216Z","level":"INFO","msg":"anomaly","sequence":244284,"rps":1258.4971840387489,"z":18.352561136609275}
+[pod/go-service-7754cbb779-b8dkv/go-service] {"time":"2026-12-27T21:04:13.307719855Z","level":"INFO","msg":"anomaly","sequence":244739,"rps":1230.7247270414618,"z":16.39844573341611}
+[pod/go-service-7754cbb779-b8dkv/go-service] {"time":"2026-12-27T21:04:13.397047229Z","level":"INFO","msg":"anomaly","sequence":244844,"rps":1269.728804824438,"z":18.869255032888276}
+[pod/go-service-7754cbb779-b8dkv/go-service] {"time":"2026-12-27T21:04:13.586628129Z","level":"INFO","msg":"anomaly","sequence":245075,"rps":1260.216460534878,"z":17.799256351804985}
+[pod/go-service-7754cbb779-b8dkv/go-service] {"time":"2026-12-27T21:04:14.336714493Z","level":"INFO","msg":"anomaly","sequence":245971,"rps":1246.0543820568932,"z":17.055363389639513}
+[pod/go-service-7754cbb779-b8dkv/go-service] {"time":"2026-12-27T21:04:14.716812241Z","level":"INFO","msg":"anomaly","sequence":246431,"rps":1269.991117660422,"z":19.177680458124463}
+[pod/go-service-7754cbb779-b8dkv/go-service] {"time":"2026-12-27T21:04:15.46713547Z","level":"INFO","msg":"anomaly","sequence":247334,"rps":1230.939673350219,"z":16.546491011667378}
+[pod/go-service-7754cbb779-b8dkv/go-service] {"time":"2026-12-27T21:04:15.84682835Z","level":"INFO","msg":"anomaly","sequence":247783,"rps":1259.1740267655032,"z":19.21521543303098}
+[pod/go-service-7754cbb779-b8dkv/go-service] {"time":"2026-12-27T21:04:15.937169707Z","level":"INFO","msg":"anomaly","sequence":247898,"rps":1234.1924245423863,"z":16.62108470679939}
+[pod/go-service-7754cbb779-b8dkv/go-service] {"time":"2026-12-27T21:04:16.126908397Z","level":"INFO","msg":"anomaly","sequence":248123,"rps":1230.4411280572272,"z":16.453993879804884}
+[pod/go-service-7754cbb779-b8dkv/go-service] {"time":"2026-12-27T21:04:16.977374773Z","level":"INFO","msg":"anomaly","sequence":249148,"rps":1238.9072767420791,"z":17.058301794423784}
+[pod/go-service-7754cbb779-b8dkv/go-service] {"time":"2026-12-27T21:04:17.166727376Z","level":"INFO","msg":"anomaly","sequence":249370,"rps":1255.5628950482387,"z":18.252006781277213}
+[pod/go-service-7754cbb779-b8dkv/go-service] {"time":"2026-12-27T21:04:17.347751009Z","level":"INFO","msg":"anomaly","sequence":249585,"rps":1268.2687328348366,"z":18.96702032401976}
+[pod/go-service-7754cbb779-b8dkv/go-service] {"time":"2026-12-27T21:04:17.538312045Z","level":"INFO","msg":"anomaly","sequence":249818,"rps":1268.0033596886647,"z":18.952312849702878}
+[pod/go-service-7754cbb779-b8dkv/go-service] {"time":"2026-12-27T21:04:17.916792467Z","level":"INFO","msg":"anomaly","sequence":250268,"rps":1238.3887324306413,"z":17.372115306680413}
+[pod/go-service-7754cbb779-b8dkv/go-service] {"time":"2026-12-27T21:04:18.106650484Z","level":"INFO","msg":"anomaly","sequence":250504,"rps":1230.0665293098307,"z":16.490112160109646}
+[pod/go-service-7754cbb779-b8dkv/go-service] {"time":"2026-12-27T21:04:18.38669357Z","level":"INFO","msg":"anomaly","sequence":250834,"rps":1256.8147801272473,"z":17.986550427521898}
+[pod/go-service-7754cbb779-b8dkv/go-service] {"time":"2026-12-27T21:04:18.856961566Z","level":"INFO","msg":"anomaly","sequence":251396,"rps":1269.3483621492817,"z":19.21099609437739}
+[pod/go-service-7754cbb779-b8dkv/go-service] {"time":"2026-12-27T21:04:19.42755212Z","level":"INFO","msg":"anomaly","sequence":252086,"rps":1230.7583498727745,"z":16.287650785290403}
+[pod/go-service-7754cbb779-b8dkv/go-service] {"time":"2026-12-27T21:04:19.7077254Z","level":"INFO","msg":"anomaly","sequence":252421,"rps":1260.3234129265456,"z":18.44435636134462}
+[pod/go-service-7754cbb779-b8dkv/go-service] {"time":"2026-12-27T21:04:21.216859903Z","level":"INFO","msg":"anomaly","sequence":254231,"rps":1247.3529338034243,"z":17.313441933570253}
+[pod/go-service-7754cbb779-b8dkv/go-service] {"time":"2026-12-27T21:04:21.307588878Z","level":"INFO","msg":"anomaly","sequence":254338,"rps":1260.7528171963056,"z":18.561332646978496}
+[pod/go-service-7754cbb779-b8dkv/go-service] {"time":"2026-12-27T21:04:21.77685852Z","level":"INFO","msg":"anomaly","sequence":254898,"rps":1242.2210916000768,"z":16.956566186199183}
+[pod/go-service-7754cbb779-b8dkv/go-service] {"time":"2026-12-27T21:04:22.247417403Z","level":"INFO","msg":"anomaly","sequence":255467,"rps":1230.415474532124,"z":16.507857320305714}
+[pod/go-service-7754cbb779-b8dkv/go-service] {"time":"2026-12-27T21:04:22.337481725Z","level":"INFO","msg":"anomaly","sequence":255572,"rps":1266.0528929363707,"z":19.180053615544328}
+[pod/go-service-7754cbb779-b8dkv/go-service] {"time":"2026-12-27T21:04:22.627261631Z","level":"INFO","msg":"anomaly","sequence":255917,"rps":1257.2875753034416,"z":18.424037983588356}
+[pod/go-service-7754cbb779-b8dkv/go-service] {"time":"2026-12-27T21:04:22.90686963Z","level":"INFO","msg":"anomaly","sequence":256262,"rps":1230.1140625997573,"z":16.542509311906333}
+[pod/go-service-7754cbb779-b8dkv/go-service] {"time":"2026-12-27T21:04:23.566565753Z","level":"INFO","msg":"anomaly","sequence":257045,"rps":1230.0009054191482,"z":16.56773076615434}
+[pod/go-service-7754cbb779-b8dkv/go-service] {"time":"2026-12-27T21:04:23.757343434Z","level":"INFO","msg":"anomaly","sequence":257285,"rps":1237.246238226712,"z":17.408586725447485}
+[pod/go-service-7754cbb779-b8dkv/go-service] {"time":"2026-12-27T21:04:25.166923541Z","level":"INFO","msg":"anomaly","sequence":258973,"rps":1258.7221817319764,"z":17.8888356808065}
+[pod/go-service-7754cbb779-b8dkv/go-service] {"time":"2026-12-27T21:04:25.357774748Z","level":"INFO","msg":"anomaly","sequence":259202,"rps":1241.8718752306822,"z":17.021654245830664}
+[pod/go-service-7754cbb779-b8dkv/go-service] {"time":"2026-12-27T21:04:25.547418615Z","level":"INFO","msg":"anomaly","sequence":259422,"rps":1230.7927200086735,"z":16.35089764899326}
+[pod/go-service-7754cbb779-b8dkv/go-service] {"time":"2026-12-27T21:04:26.386452043Z","level":"INFO","msg":"anomaly","sequence":260432,"rps":1232.352975944265,"z":16.809958653954176}
+[pod/go-service-7754cbb779-b8dkv/go-service] {"time":"2026-12-27T21:04:27.336692459Z","level":"INFO","msg":"anomaly","sequence":261572,"rps":1247.4765281626453,"z":17.897670524868214}
+[pod/go-service-7754cbb779-b8dkv/go-service] {"time":"2026-12-27T21:04:27.706036915Z","level":"INFO","msg":"anomaly","sequence":262018,"rps":1230.8656440273344,"z":16.518996434929413}
+[pod/go-service-7754cbb779-b8dkv/go-service] {"time":"2026-12-27T21:04:27.996885155Z","level":"INFO","msg":"anomaly","sequence":262365,"rps":1249.4165775803476,"z":17.91449965573796}
+[pod/go-service-7754cbb779-b8dkv/go-service] {"time":"2026-12-27T21:04:28.746712084Z","level":"INFO","msg":"anomaly","sequence":263272,"rps":1257.1713631866264,"z":17.837564735274338}
+[pod/go-service-7754cbb779-b8dkv/go-service] {"time":"2026-12-27T21:04:29.117142262Z","level":"INFO","msg":"anomaly","sequence":263705,"rps":1267.200141615324,"z":19.38390092952842}
+[pod/go-service-7754cbb779-b8dkv/go-service] {"time":"2026-12-27T21:04:29.597311248Z","level":"INFO","msg":"anomaly","sequence":264282,"rps":1268.1658640085345,"z":19.362040175167806}
+[pod/go-service-7754cbb779-b8dkv/go-service] {"time":"2026-12-27T21:04:30.157134753Z","level":"INFO","msg":"anomaly","sequence":264953,"rps":1238.5925970428289,"z":16.767855936572552}
+[pod/go-service-7754cbb779-b8dkv/go-service] {"time":"2026-12-27T21:04:31.856813893Z","level":"INFO","msg":"anomaly","sequence":267000,"rps":1233.2824243057996,"z":16.78236581760672}
+[pod/go-service-7754cbb779-b8dkv/go-service] {"time":"2026-12-27T21:04:31.946720961Z","level":"INFO","msg":"anomaly","sequence":267111,"rps":1260.5361107537665,"z":18.665590797018197}
+[pod/go-service-7754cbb779-b8dkv/go-service] {"time":"2026-12-27T21:04:32.506999994Z","level":"INFO","msg":"anomaly","sequence":267776,"rps":1232.2946643614243,"z":16.74293842492184}
+[pod/go-service-7754cbb779-b8dkv/go-service] {"time":"2026-12-27T21:04:32.88685511Z","level":"INFO","msg":"anomaly","sequence":268230,"rps":1262.143624428102,"z":18.666328084448107}
+[pod/go-service-7754cbb779-b8dkv/go-service] {"time":"2026-12-27T21:04:33.077061802Z","level":"INFO","msg":"anomaly","sequence":268468,"rps":1269.9764817255004,"z":19.00052361798011}
+[pod/go-service-7754cbb779-b8dkv/go-service] {"time":"2026-12-27T21:04:33.736475562Z","level":"INFO","msg":"anomaly","sequence":269249,"rps":1269.787695502793,"z":19.677925847537708}
+[pod/go-service-7754cbb779-b8dkv/go-service] {"time":"2026-12-27T21:04:34.486284445Z","level":"INFO","msg":"anomaly","sequence":270157,"rps":1230.36645031211,"z":16.268272141115762}
+[pod/go-service-7754cbb779-b8dkv/go-service] {"time":"2026-12-27T21:04:35.056518473Z","level":"INFO","msg":"anomaly","sequence":270842,"rps":1268.8517094297945,"z":18.714423151830637}
+[pod/go-service-7754cbb779-b8dkv/go-service] {"time":"2026-12-27T21:04:35.146274391Z","level":"INFO","msg":"anomaly","sequence":270951,"rps":1230.089022729694,"z":16.19808197231787}
+[pod/go-service-7754cbb779-b8dkv/go-service] {"time":"2026-12-27T21:04:35.997430042Z","level":"INFO","msg":"anomaly","sequence":271967,"rps":1237.0552143784025,"z":16.69197787859473}
+[pod/go-service-7754cbb779-b8dkv/go-service] {"time":"2026-12-27T21:04:36.276742298Z","level":"INFO","msg":"anomaly","sequence":272301,"rps":1238.6951958914378,"z":16.795847940620003}
+[pod/go-service-7754cbb779-b8dkv/go-service] {"time":"2026-12-27T21:04:36.746597639Z","level":"INFO","msg":"anomaly","sequence":272861,"rps":1257.1651132581087,"z":18.105422047998086}
+[pod/go-service-7754cbb779-b8dkv/go-service] {"time":"2026-12-27T21:04:37.217988757Z","level":"INFO","msg":"anomaly","sequence":273436,"rps":1269.4396460137514,"z":18.977281241281485}
+[pod/go-service-7754cbb779-b8dkv/go-service] {"time":"2026-12-27T21:04:37.686481483Z","level":"INFO","msg":"anomaly","sequence":273992,"rps":1264.9055004667189,"z":19.01908302251722}
+[pod/go-service-7754cbb779-b8dkv/go-service] {"time":"2026-12-27T21:04:38.257305965Z","level":"INFO","msg":"anomaly","sequence":274684,"rps":1243.92325352301,"z":16.9779704060539}
+[pod/go-service-7754cbb779-b8dkv/go-service] {"time":"2026-12-27T21:04:38.726705843Z","level":"INFO","msg":"anomaly","sequence":275241,"rps":1262.2371279473077,"z":17.787300425689484}
+[pod/go-service-7754cbb779-b8dkv/go-service] {"time":"2026-12-27T21:04:39.38727948Z","level":"INFO","msg":"anomaly","sequence":276030,"rps":1263.716562409561,"z":18.405106626030683}
+[pod/go-service-7754cbb779-b8dkv/go-service] {"time":"2026-12-27T21:04:40.236677889Z","level":"INFO","msg":"anomaly","sequence":277054,"rps":1249.6657908914033,"z":17.84404154401204}
+[pod/go-service-7754cbb779-b8dkv/go-service] {"time":"2026-12-27T21:04:40.327261147Z","level":"INFO","msg":"anomaly","sequence":277166,"rps":1258.7282057628913,"z":18.390336923727013}
+[pod/go-service-7754cbb779-b8dkv/go-service] {"time":"2026-12-27T21:04:41.366311858Z","level":"INFO","msg":"anomaly","sequence":278407,"rps":1267.326005693998,"z":18.288010067575357}
+[pod/go-service-7754cbb779-b8dkv/go-service] {"time":"2026-12-27T21:04:41.45665399Z","level":"INFO","msg":"anomaly","sequence":278515,"rps":1238.4959169201725,"z":16.91727520665569}
+[pod/go-service-7754cbb779-b8dkv/go-service] {"time":"2026-12-27T21:04:42.027013149Z","level":"INFO","msg":"anomaly","sequence":279207,"rps":1268.2148884959784,"z":19.514512154355696}
+[pod/go-service-7754cbb779-b8dkv/go-service] {"time":"2026-12-27T21:04:42.397404709Z","level":"INFO","msg":"anomaly","sequence":279649,"rps":1238.7982337944886,"z":16.98720654289972}
+[pod/go-service-7754cbb779-b8dkv/go-service] {"time":"2026-12-27T21:04:42.677654895Z","level":"INFO","msg":"anomaly","sequence":279980,"rps":1268.931335910927,"z":19.251109259872514}
+[pod/go-service-7754cbb779-b8dkv/go-service] {"time":"2026-12-27T21:04:43.436740576Z","level":"INFO","msg":"anomaly","sequence":280895,"rps":1234.273223018151,"z":16.527239086194076}
+[pod/go-service-7754cbb779-b8dkv/go-service] {"time":"2026-12-27T21:04:43.627744036Z","level":"INFO","msg":"anomaly","sequence":281125,"rps":1249.2986930377278,"z":16.989317503201775}
+[pod/go-service-7754cbb779-b8dkv/go-service] {"time":"2026-12-27T21:04:44.287050978Z","level":"INFO","msg":"anomaly","sequence":281910,"rps":1247.359569756335,"z":17.889070691642793}
+[pod/go-service-7754cbb779-b8dkv/go-service] {"time":"2026-12-27T21:04:44.376357073Z","level":"INFO","msg":"anomaly","sequence":282022,"rps":1244.0421185215055,"z":17.540627209315858}
+[pod/go-service-7754cbb779-b8dkv/go-service] {"time":"2026-12-27T21:04:45.126420583Z","level":"INFO","msg":"anomaly","sequence":282924,"rps":1261.9446171195461,"z":18.87157931203684}
+[pod/go-service-7754cbb779-b8dkv/go-service] {"time":"2026-12-27T21:04:45.507457322Z","level":"INFO","msg":"anomaly","sequence":283381,"rps":1263.8070041039202,"z":18.47237688617243}
+[pod/go-service-7754cbb779-b8dkv/go-service] {"time":"2026-12-27T21:04:45.596596852Z","level":"INFO","msg":"anomaly","sequence":283488,"rps":1243.5744324141551,"z":16.89822952789123}
+[pod/go-service-7754cbb779-b8dkv/go-service] {"time":"2026-12-27T21:04:45.697093537Z","level":"INFO","msg":"anomaly","sequence":283612,"rps":1247.8478800583962,"z":17.695217334233014}
+[pod/go-service-7754cbb779-b8dkv/go-service] {"time":"2026-12-27T21:04:46.826702791Z","level":"INFO","msg":"anomaly","sequence":284965,"rps":1266.3452451946089,"z":18.766732117513737}
+[pod/go-service-7754cbb779-b8dkv/go-service] {"time":"2026-12-27T21:04:47.487433651Z","level":"INFO","msg":"anomaly","sequence":285753,"rps":1267.387929591334,"z":18.266882372469}
+[pod/go-service-7754cbb779-b8dkv/go-service] {"time":"2026-12-27T21:04:48.046506185Z","level":"INFO","msg":"anomaly","sequence":286422,"rps":1230.0023754556073,"z":16.920714730428116}
+[pod/go-service-7754cbb779-b8dkv/go-service] {"time":"2026-12-27T21:04:48.147117794Z","level":"INFO","msg":"anomaly","sequence":286549,"rps":1268.2660071956852,"z":18.88848564574377}
+[pod/go-service-7754cbb779-b8dkv/go-service] {"time":"2026-12-27T21:04:48.236288315Z","level":"INFO","msg":"anomaly","sequence":286651,"rps":1236.8662015018504,"z":16.901377239344523}
+[pod/go-service-7754cbb779-b8dkv/go-service] {"time":"2026-12-27T21:04:48.427487701Z","level":"INFO","msg":"anomaly","sequence":286879,"rps":1253.055319685731,"z":18.074457462596683}
+[pod/go-service-7754cbb779-b8dkv/go-service] {"time":"2026-12-27T21:04:48.986539987Z","level":"INFO","msg":"anomaly","sequence":287551,"rps":1257.3972848495105,"z":18.06309793020436}
+[pod/go-service-7754cbb779-b8dkv/go-service] {"time":"2026-12-27T21:04:49.086680032Z","level":"INFO","msg":"anomaly","sequence":287673,"rps":1251.1200332920162,"z":17.778755433201237}
+[pod/go-service-7754cbb779-b8dkv/go-service] {"time":"2026-12-27T21:04:49.177204681Z","level":"INFO","msg":"anomaly","sequence":287784,"rps":1240.5711657034353,"z":16.6747498722763}
+[pod/go-service-7754cbb779-b8dkv/go-service] {"time":"2026-12-27T21:04:49.556765605Z","level":"INFO","msg":"anomaly","sequence":288242,"rps":1234.196526725223,"z":16.519457537367753}
+[pod/go-service-7754cbb779-b8dkv/go-service] {"time":"2026-12-27T21:04:50.026803844Z","level":"INFO","msg":"anomaly","sequence":288797,"rps":1230.937646466614,"z":16.856302124123783}
+[pod/go-service-7754cbb779-b8dkv/go-service] {"time":"2026-12-27T21:04:50.307116249Z","level":"INFO","msg":"anomaly","sequence":289135,"rps":1260.8520782677629,"z":18.009909374753004}
+[pod/go-service-7754cbb779-b8dkv/go-service] {"time":"2026-12-27T21:04:50.497369649Z","level":"INFO","msg":"anomaly","sequence":289366,"rps":1244.1612149113903,"z":17.019877409245254}
+[pod/go-service-7754cbb779-b8dkv/go-service] {"time":"2026-12-27T21:04:50.596915983Z","level":"INFO","msg":"anomaly","sequence":289491,"rps":1263.3544881881276,"z":18.25854441030026}
+[pod/go-service-7754cbb779-b8dkv/go-service] {"time":"2026-12-27T21:04:50.686807422Z","level":"INFO","msg":"anomaly","sequence":289589,"rps":1231.6160202042984,"z":16.785203780276387}
+[pod/go-service-7754cbb779-b8dkv/go-service] {"time":"2026-12-27T21:04:50.87692677Z","level":"INFO","msg":"anomaly","sequence":289821,"rps":1232.1238643625566,"z":16.693337427177322}
+[pod/go-service-7754cbb779-b8dkv/go-service] {"time":"2026-12-27T21:04:51.436591385Z","level":"INFO","msg":"anomaly","sequence":290495,"rps":1269.9548633764896,"z":19.098304107842164}
+[pod/go-service-7754cbb779-b8dkv/go-service] {"time":"2026-12-27T21:04:51.72764961Z","level":"INFO","msg":"anomaly","sequence":290845,"rps":1243.456525519523,"z":17.294645692058914}
+[pod/go-service-7754cbb779-b8dkv/go-service] {"time":"2026-12-27T21:04:51.906850104Z","level":"INFO","msg":"anomaly","sequence":291061,"rps":1260.2222153021653,"z":18.645806825198164}
+[pod/go-service-7754cbb779-b8dkv/go-service] {"time":"2026-12-27T21:04:52.847076666Z","level":"INFO","msg":"anomaly","sequence":292183,"rps":1230.2986351154532,"z":16.440207027412452}
+[pod/go-service-7754cbb779-b8dkv/go-service] {"time":"2026-12-27T21:04:52.946853941Z","level":"INFO","msg":"anomaly","sequence":292312,"rps":1266.416753258501,"z":19.044947634931457}
+[pod/go-service-7754cbb779-b8dkv/go-service] {"time":"2026-12-27T21:04:53.036731837Z","level":"INFO","msg":"anomaly","sequence":292417,"rps":1239.9241732211162,"z":16.979152093196276}
+[pod/go-service-7754cbb779-b8dkv/go-service] {"time":"2026-12-27T21:04:53.137352471Z","level":"INFO","msg":"anomaly","sequence":292533,"rps":1251.859078779614,"z":17.795101838743193}
+[pod/go-service-7754cbb779-k6nrq/go-service] {"time":"2026-12-27T21:04:05.487550164Z","level":"INFO","msg":"anomaly","sequence":235361,"rps":1254.7133095323375,"z":18.615896625201852}
+[pod/go-service-7754cbb779-k6nrq/go-service] {"time":"2026-12-27T21:04:05.766873832Z","level":"INFO","msg":"anomaly","sequence":235689,"rps":1267.5129832489315,"z":19.07858372402662}
+[pod/go-service-7754cbb779-k6nrq/go-service] {"time":"2026-12-27T21:04:06.337366247Z","level":"INFO","msg":"anomaly","sequence":236374,"rps":1239.810940804426,"z":17.351885335644077}
+[pod/go-service-7754cbb779-k6nrq/go-service] {"time":"2026-12-27T21:04:06.896795067Z","level":"INFO","msg":"anomaly","sequence":237050,"rps":1250.0463907910976,"z":18.254360389035142}
+[pod/go-service-7754cbb779-k6nrq/go-service] {"time":"2026-12-27T21:04:07.277165832Z","level":"INFO","msg":"anomaly","sequence":237508,"rps":1269.707965779311,"z":19.22569803735813}
+[pod/go-service-7754cbb779-k6nrq/go-service] {"time":"2026-12-27T21:04:07.746263918Z","level":"INFO","msg":"anomaly","sequence":238063,"rps":1263.991059985018,"z":19.390349802903064}
+[pod/go-service-7754cbb779-k6nrq/go-service] {"time":"2026-12-27T21:04:08.596568237Z","level":"INFO","msg":"anomaly","sequence":239091,"rps":1269.9944437032768,"z":19.348877692035003}
+[pod/go-service-7754cbb779-k6nrq/go-service] {"time":"2026-12-27T21:04:08.967732992Z","level":"INFO","msg":"anomaly","sequence":239534,"rps":1247.1060583003557,"z":17.37692419158234}
+[pod/go-service-7754cbb779-k6nrq/go-service] {"time":"2026-12-27T21:04:09.067712418Z","level":"INFO","msg":"anomaly","sequence":239650,"rps":1260.96216337882,"z":18.929462464976364}
+[pod/go-service-7754cbb779-k6nrq/go-service] {"time":"2026-12-27T21:04:09.816579395Z","level":"INFO","msg":"anomaly","sequence":240546,"rps":1234.1163750735282,"z":16.783040885624988}
+[pod/go-service-7754cbb779-k6nrq/go-service] {"time":"2026-12-27T21:04:09.916974747Z","level":"INFO","msg":"anomaly","sequence":240671,"rps":1269.5255857024395,"z":19.213540541694833}
+[pod/go-service-7754cbb779-k6nrq/go-service] {"time":"2026-12-27T21:04:10.386882255Z","level":"INFO","msg":"anomaly","sequence":241233,"rps":1257.5191459330297,"z":18.56455692614958}
+[pod/go-service-7754cbb779-k6nrq/go-service] {"time":"2026-12-27T21:04:11.047397717Z","level":"INFO","msg":"anomaly","sequence":242031,"rps":1255.6825081049537,"z":17.694224573594}
+[pod/go-service-7754cbb779-k6nrq/go-service] {"time":"2026-12-27T21:04:11.417105968Z","level":"INFO","msg":"anomaly","sequence":242473,"rps":1267.948724253898,"z":18.689047709275854}
+[pod/go-service-7754cbb779-k6nrq/go-service] {"time":"2026-12-27T21:04:11.696948868Z","level":"INFO","msg":"anomaly","sequence":242803,"rps":1253.7920755207583,"z":18.01531536619072}
+[pod/go-service-7754cbb779-k6nrq/go-service] {"time":"2026-12-27T21:04:12.826932169Z","level":"INFO","msg":"anomaly","sequence":244157,"rps":1234.6658059968843,"z":17.077799538868682}
+[pod/go-service-7754cbb779-k6nrq/go-service] {"time":"2026-12-27T21:04:14.437227192Z","level":"INFO","msg":"anomaly","sequence":246092,"rps":1245.3176577127206,"z":17.6946108512297}
+[pod/go-service-7754cbb779-k6nrq/go-service] {"time":"2026-12-27T21:04:16.317255504Z","level":"INFO","msg":"anomaly","sequence":248353,"rps":1240.5770702694858,"z":17.035418877434115}
+[pod/go-service-7754cbb779-k6nrq/go-service] {"time":"2026-12-27T21:04:16.40767626Z","level":"INFO","msg":"anomaly","sequence":248461,"rps":1251.1133490348066,"z":17.475238217988515}
+[pod/go-service-7754cbb779-k6nrq/go-service] {"time":"2026-12-27T21:04:16.696812817Z","level":"INFO","msg":"anomaly","sequence":248810,"rps":1268.9732839829117,"z":18.995299747735288}
+[pod/go-service-7754cbb779-k6nrq/go-service] {"time":"2026-12-27T21:04:16.876820076Z","level":"INFO","msg":"anomaly","sequence":249026,"rps":1267.0716054955662,"z":18.62540402051488}
+[pod/go-service-7754cbb779-k6nrq/go-service] {"time":"2026-12-27T21:04:17.256734357Z","level":"INFO","msg":"anomaly","sequence":249484,"rps":1236.8611533576886,"z":16.8917442865891}
+[pod/go-service-7754cbb779-k6nrq/go-service] {"time":"2026-12-27T21:04:17.827162514Z","level":"INFO","msg":"anomaly","sequence":250165,"rps":1253.6696232981792,"z":17.744423412942297}
+[pod/go-service-7754cbb779-k6nrq/go-service] {"time":"2026-12-27T21:04:18.197325765Z","level":"INFO","msg":"anomaly","sequence":250610,"rps":1268.7646809803225,"z":19.20497732403204}
+[pod/go-service-7754cbb779-k6nrq/go-service] {"time":"2026-12-27T21:04:18.477029161Z","level":"INFO","msg":"anomaly","sequence":250937,"rps":1251.741612224087,"z":17.517234925389392}
+[pod/go-service-7754cbb779-k6nrq/go-service] {"time":"2026-12-27T21:04:19.797614086Z","level":"INFO","msg":"anomaly","sequence":252523,"rps":1247.8545360075582,"z":17.273947768322817}
+[pod/go-service-7754cbb779-k6nrq/go-service] {"time":"2026-12-27T21:04:20.267013595Z","level":"INFO","msg":"anomaly","sequence":253090,"rps":1232.4119728998044,"z":16.981692518823877}
+[pod/go-service-7754cbb779-k6nrq/go-service] {"time":"2026-12-27T21:04:20.367595938Z","level":"INFO","msg":"anomaly","sequence":253213,"rps":1261.9392468359288,"z":19.16707972282266}
+[pod/go-service-7754cbb779-k6nrq/go-service] {"time":"2026-12-27T21:04:21.586807837Z","level":"INFO","msg":"anomaly","sequence":254674,"rps":1230.9022878315996,"z":16.516737392891997}
+[pod/go-service-7754cbb779-k6nrq/go-service] {"time":"2026-12-27T21:04:21.687116222Z","level":"INFO","msg":"anomaly","sequence":254799,"rps":1264.8176111864118,"z":19.50136757756755}
+[pod/go-service-7754cbb779-k6nrq/go-service] {"time":"2026-12-27T21:04:21.866805345Z","level":"INFO","msg":"anomaly","sequence":255012,"rps":1249.2920024935675,"z":17.3953900634037}
+[pod/go-service-7754cbb779-k6nrq/go-service] {"time":"2026-12-27T21:04:23.096801563Z","level":"INFO","msg":"anomaly","sequence":256488,"rps":1238.8037805323327,"z":16.54862418024545}
+[pod/go-service-7754cbb779-k6nrq/go-service] {"time":"2026-12-27T21:04:24.417164337Z","level":"INFO","msg":"anomaly","sequence":258070,"rps":1235.8094323092373,"z":16.952216124057514}
+[pod/go-service-7754cbb779-k6nrq/go-service] {"time":"2026-12-27T21:04:24.696417596Z","level":"INFO","msg":"anomaly","sequence":258403,"rps":1240.13446104727,"z":17.246087357703747}
+[pod/go-service-7754cbb779-k6nrq/go-service] {"time":"2026-12-27T21:04:24.7869187Z","level":"INFO","msg":"anomaly","sequence":258512,"rps":1266.2769933545917,"z":18.908757549796096}
+[pod/go-service-7754cbb779-k6nrq/go-service] {"time":"2026-12-27T21:04:24.976654162Z","level":"INFO","msg":"anomaly","sequence":258740,"rps":1269.3795431580832,"z":19.16255138949315}
+[pod/go-service-7754cbb779-k6nrq/go-service] {"time":"2026-12-27T21:04:25.076692986Z","level":"INFO","msg":"anomaly","sequence":258864,"rps":1234.5069646300944,"z":16.91204045241584}
+[pod/go-service-7754cbb779-k6nrq/go-service] {"time":"2026-12-27T21:04:26.10712927Z","level":"INFO","msg":"anomaly","sequence":260098,"rps":1263.7214338001904,"z":18.89856680114917}
+[pod/go-service-7754cbb779-k6nrq/go-service] {"time":"2026-12-27T21:04:26.487340636Z","level":"INFO","msg":"anomaly","sequence":260555,"rps":1262.0390093946066,"z":18.228753957809836}
+[pod/go-service-7754cbb779-k6nrq/go-service] {"time":"2026-12-27T21:04:26.576906903Z","level":"INFO","msg":"anomaly","sequence":260668,"rps":1245.8103134384444,"z":17.841445676644263}
+[pod/go-service-7754cbb779-k6nrq/go-service] {"time":"2026-12-27T21:04:26.67673208Z","level":"INFO","msg":"anomaly","sequence":260787,"rps":1245.560367765347,"z":17.280820519366664}
+[pod/go-service-7754cbb779-k6nrq/go-service] {"time":"2026-12-27T21:04:26.766795479Z","level":"INFO","msg":"anomaly","sequence":260885,"rps":1262.2424225614748,"z":18.847642805626016}
+[pod/go-service-7754cbb779-k6nrq/go-service] {"time":"2026-12-27T21:04:26.86640498Z","level":"INFO","msg":"anomaly","sequence":261006,"rps":1232.2339648107804,"z":16.663232465318863}
+[pod/go-service-7754cbb779-k6nrq/go-service] {"time":"2026-12-27T21:04:26.956391749Z","level":"INFO","msg":"anomaly","sequence":261123,"rps":1269.9821364971308,"z":18.637315775355653}
+[pod/go-service-7754cbb779-k6nrq/go-service] {"time":"2026-12-27T21:04:27.146522475Z","level":"INFO","msg":"anomaly","sequence":261350,"rps":1263.534084388174,"z":19.070943864418624}
+[pod/go-service-7754cbb779-k6nrq/go-service] {"time":"2026-12-27T21:04:27.236527515Z","level":"INFO","msg":"anomaly","sequence":261454,"rps":1243.9296320648805,"z":16.791109002624324}
+[pod/go-service-7754cbb779-k6nrq/go-service] {"time":"2026-12-27T21:04:27.516200153Z","level":"INFO","msg":"anomaly","sequence":261788,"rps":1233.2106936608486,"z":16.461386748952574}
+[pod/go-service-7754cbb779-k6nrq/go-service] {"time":"2026-12-27T21:04:27.806770935Z","level":"INFO","msg":"anomaly","sequence":262136,"rps":1264.9010358919866,"z":18.28907560301573}
+[pod/go-service-7754cbb779-k6nrq/go-service] {"time":"2026-12-27T21:04:28.176842257Z","level":"INFO","msg":"anomaly","sequence":262586,"rps":1234.3463623000475,"z":16.620788272964386}
+[pod/go-service-7754cbb779-k6nrq/go-service] {"time":"2026-12-27T21:04:28.557123622Z","level":"INFO","msg":"anomaly","sequence":263034,"rps":1240.3579287544667,"z":16.761401982983262}
+[pod/go-service-7754cbb779-k6nrq/go-service] {"time":"2026-12-27T21:04:29.686599017Z","level":"INFO","msg":"anomaly","sequence":264397,"rps":1230.0001078053615,"z":16.53827038645512}
+[pod/go-service-7754cbb779-k6nrq/go-service] {"time":"2026-12-27T21:04:29.967513653Z","level":"INFO","msg":"anomaly","sequence":264736,"rps":1255.1963136945262,"z":18.238448826050206}
+[pod/go-service-7754cbb779-k6nrq/go-service] {"time":"2026-12-27T21:04:30.067705884Z","level":"INFO","msg":"anomaly","sequence":264847,"rps":1253.4242960532779,"z":18.424291555304762}
+[pod/go-service-7754cbb779-k6nrq/go-service] {"time":"2026-12-27T21:04:30.537486606Z","level":"INFO","msg":"anomaly","sequence":265420,"rps":1235.7218773329666,"z":17.26769744134809}
+[pod/go-service-7754cbb779-k6nrq/go-service] {"time":"2026-12-27T21:04:31.096692631Z","level":"INFO","msg":"anomaly","sequence":266088,"rps":1269.409971506845,"z":18.961054417034656}
+[pod/go-service-7754cbb779-k6nrq/go-service] {"time":"2026-12-27T21:04:31.386859652Z","level":"INFO","msg":"anomaly","sequence":266440,"rps":1249.5478682903174,"z":17.446860827142405}
+[pod/go-service-7754cbb779-k6nrq/go-service] {"time":"2026-12-27T21:04:32.138225541Z","level":"INFO","msg":"anomaly","sequence":267341,"rps":1243.8046245323667,"z":16.924127793095856}
+[pod/go-service-7754cbb779-k6nrq/go-service] {"time":"2026-12-27T21:04:32.696907979Z","level":"INFO","msg":"anomaly","sequence":268001,"rps":1245.6885208386739,"z":17.44695791545174}
+[pod/go-service-7754cbb779-k6nrq/go-service] {"time":"2026-12-27T21:04:32.797388296Z","level":"INFO","msg":"anomaly","sequence":268126,"rps":1245.6819837886776,"z":17.871264698492276}
+[pod/go-service-7754cbb779-k6nrq/go-service] {"time":"2026-12-27T21:04:33.457136402Z","level":"INFO","msg":"anomaly","sequence":268924,"rps":1247.6002205280856,"z":17.24354668637133}
+[pod/go-service-7754cbb779-k6nrq/go-service] {"time":"2026-12-27T21:04:33.826559412Z","level":"INFO","msg":"anomaly","sequence":269360,"rps":1230.8297433605694,"z":16.981105474911836}
+[pod/go-service-7754cbb779-k6nrq/go-service] {"time":"2026-12-27T21:04:34.206296876Z","level":"INFO","msg":"anomaly","sequence":269820,"rps":1258.840180346268,"z":18.54237018131832}
+[pod/go-service-7754cbb779-k6nrq/go-service] {"time":"2026-12-27T21:04:34.297662093Z","level":"INFO","msg":"anomaly","sequence":269926,"rps":1234.424244610214,"z":16.601816869163972}
+[pod/go-service-7754cbb779-k6nrq/go-service] {"time":"2026-12-27T21:04:35.427018564Z","level":"INFO","msg":"anomaly","sequence":271280,"rps":1253.4177000166478,"z":17.630351069214772}
+[pod/go-service-7754cbb779-k6nrq/go-service] {"time":"2026-12-27T21:04:35.526798579Z","level":"INFO","msg":"anomaly","sequence":271398,"rps":1255.2027781960646,"z":18.508666938185517}
+[pod/go-service-7754cbb779-k6nrq/go-service] {"time":"2026-12-27T21:04:35.716791661Z","level":"INFO","msg":"anomaly","sequence":271628,"rps":1268.1133703046617,"z":19.14269435222147}
+[pod/go-service-7754cbb779-k6nrq/go-service] {"time":"2026-12-27T21:04:36.187018261Z","level":"INFO","msg":"anomaly","sequence":272200,"rps":1253.3014305589777,"z":17.82303600069763}
+[pod/go-service-7754cbb779-k6nrq/go-service] {"time":"2026-12-27T21:04:36.46850017Z","level":"INFO","msg":"anomaly","sequence":272534,"rps":1230.1004848878667,"z":16.47791948358588}
+[pod/go-service-7754cbb779-k6nrq/go-service] {"time":"2026-12-27T21:04:37.407057112Z","level":"INFO","msg":"anomaly","sequence":273664,"rps":1258.945824434737,"z":18.48834956515282}
+[pod/go-service-7754cbb779-k6nrq/go-service] {"time":"2026-12-27T21:04:37.598689263Z","level":"INFO","msg":"anomaly","sequence":273893,"rps":1242.1002664348348,"z":17.20158776036904}
+[pod/go-service-7754cbb779-k6nrq/go-service] {"time":"2026-12-27T21:04:38.066951297Z","level":"INFO","msg":"anomaly","sequence":274454,"rps":1260.6418479285903,"z":18.390115344800225}
+[pod/go-service-7754cbb779-k6nrq/go-service] {"time":"2026-12-27T21:04:38.346400232Z","level":"INFO","msg":"anomaly","sequence":274790,"rps":1263.5390126365783,"z":19.29538357711665}
+[pod/go-service-7754cbb779-k6nrq/go-service] {"time":"2026-12-27T21:04:38.537202787Z","level":"INFO","msg":"anomaly","sequence":275013,"rps":1269.9818524877346,"z":19.405896978231485}
+[pod/go-service-7754cbb779-k6nrq/go-service] {"time":"2026-12-27T21:04:38.636290057Z","level":"INFO","msg":"anomaly","sequence":275140,"rps":1232.2370404159979,"z":16.953245842126098}
+[pod/go-service-7754cbb779-k6nrq/go-service] {"time":"2026-12-27T21:04:39.007200652Z","level":"INFO","msg":"anomaly","sequence":275578,"rps":1262.0443546622978,"z":19.0653196351508}
+[pod/go-service-7754cbb779-k6nrq/go-service] {"time":"2026-12-27T21:04:39.577086013Z","level":"INFO","msg":"anomaly","sequence":276262,"rps":1247.7240060958704,"z":17.4612452928482}
+[pod/go-service-7754cbb779-k6nrq/go-service] {"time":"2026-12-27T21:04:40.796341809Z","level":"INFO","msg":"anomaly","sequence":277721,"rps":1240.1402851346702,"z":17.069546917340972}
+[pod/go-service-7754cbb779-k6nrq/go-service] {"time":"2026-12-27T21:04:41.267832141Z","level":"INFO","msg":"anomaly","sequence":278293,"rps":1230.077662508775,"z":16.541351024963536}
+[pod/go-service-7754cbb779-k6nrq/go-service] {"time":"2026-12-27T21:04:42.206740338Z","level":"INFO","msg":"anomaly","sequence":279413,"rps":1255.4366236337905,"z":17.96326061898023}
+[pod/go-service-7754cbb779-k6nrq/go-service] {"time":"2026-12-27T21:04:42.587183973Z","level":"INFO","msg":"anomaly","sequence":279877,"rps":1230.1133497393528,"z":16.84924476267019}
+[pod/go-service-7754cbb779-k6nrq/go-service] {"time":"2026-12-27T21:04:42.866638973Z","level":"INFO","msg":"anomaly","sequence":280214,"rps":1257.281340449664,"z":17.94458112901921}
+[pod/go-service-7754cbb779-k6nrq/go-service] {"time":"2026-12-27T21:04:44.187430995Z","level":"INFO","msg":"anomaly","sequence":281797,"rps":1260.7471717967737,"z":18.37864247189897}
+[pod/go-service-7754cbb779-k6nrq/go-service] {"time":"2026-12-27T21:04:44.847006604Z","level":"INFO","msg":"anomaly","sequence":282581,"rps":1262.3354762468584,"z":18.53691599729044}
+[pod/go-service-7754cbb779-k6nrq/go-service] {"time":"2026-12-27T21:04:45.037399512Z","level":"INFO","msg":"anomaly","sequence":282815,"rps":1245.9257142131664,"z":17.18120229254843}
+[pod/go-service-7754cbb779-k6nrq/go-service] {"time":"2026-12-27T21:04:45.787294737Z","level":"INFO","msg":"anomaly","sequence":283714,"rps":1260.3291462639636,"z":18.144162335932247}
+[pod/go-service-7754cbb779-k6nrq/go-service] {"time":"2026-12-27T21:04:45.976112808Z","level":"INFO","msg":"anomaly","sequence":283940,"rps":1269.7499341016148,"z":19.432641137074924}
+[pod/go-service-7754cbb779-k6nrq/go-service] {"time":"2026-12-27T21:04:46.446740661Z","level":"INFO","msg":"anomaly","sequence":284508,"rps":1258.6158921947135,"z":18.968547909930994}
+[pod/go-service-7754cbb779-k6nrq/go-service] {"time":"2026-12-27T21:04:46.726369348Z","level":"INFO","msg":"anomaly","sequence":284838,"rps":1230.320476162987,"z":16.58400327132482}
+[pod/go-service-7754cbb779-k6nrq/go-service] {"time":"2026-12-27T21:04:47.576356241Z","level":"INFO","msg":"anomaly","sequence":285858,"rps":1238.3941840071543,"z":16.862392607338418}
+[pod/go-service-7754cbb779-k6nrq/go-service] {"time":"2026-12-27T21:04:48.807033713Z","level":"INFO","msg":"anomaly","sequence":287343,"rps":1268.9711654862015,"z":19.931804859865665}
+[pod/go-service-7754cbb779-k6nrq/go-service] {"time":"2026-12-27T21:04:49.277129908Z","level":"INFO","msg":"anomaly","sequence":287901,"rps":1265.982264683215,"z":19.1270269777178}
+[pod/go-service-7754cbb779-k6nrq/go-service] {"time":"2026-12-27T21:04:49.466134647Z","level":"INFO","msg":"anomaly","sequence":288128,"rps":1269.4967289214553,"z":18.48049341607953}
+[pod/go-service-7754cbb779-k6nrq/go-service] {"time":"2026-12-27T21:04:49.64715708Z","level":"INFO","msg":"anomaly","sequence":288346,"rps":1259.1680774041802,"z":18.34041211933899}
+[pod/go-service-7754cbb779-k6nrq/go-service] {"time":"2026-12-27T21:04:50.77737863Z","level":"INFO","msg":"anomaly","sequence":289706,"rps":1269.9909170387355,"z":18.712110488637123}
+[pod/go-service-7754cbb779-k6nrq/go-service] {"time":"2026-12-27T21:04:52.286826881Z","level":"INFO","msg":"anomaly","sequence":291514,"rps":1265.2289154077612,"z":18.247318884453218}
+[pod/go-service-7754cbb779-k6nrq/go-service] {"time":"2026-12-27T21:04:53.417135162Z","level":"INFO","msg":"anomaly","sequence":292871,"rps":1268.7235456062076,"z":19.47999154713399}
+[pod/go-service-7754cbb779-k6nrq/go-service] {"time":"2026-12-27T21:04:53.50616215Z","level":"INFO","msg":"anomaly","sequence":292977,"rps":1230.0572637011826,"z":17.03278823837225}
+[pod/go-service-7754cbb779-k6nrq/go-service] {"time":"2026-12-27T21:04:53.607013971Z","level":"INFO","msg":"anomaly","sequence":293098,"rps":1267.4491781786285,"z":19.45449173453634}
+[pod/go-service-7754cbb779-k6nrq/go-service] {"time":"2026-12-27T21:04:53.697030258Z","level":"INFO","msg":"anomaly","sequence":293205,"rps":1238.2929018392956,"z":17.065090675463672}
+[pod/go-service-7754cbb779-k6nrq/go-service] {"time":"2026-12-27T21:04:54.16691149Z","level":"INFO","msg":"anomaly","sequence":293776,"rps":1230.0046847383683,"z":16.398130480922}
+[pod/go-service-7754cbb779-v4zvd/go-service] {"time":"2026-12-27T21:04:05.576643695Z","level":"INFO","msg":"anomaly","sequence":235467,"rps":1253.9143804672608,"z":18.360717733182533}
+[pod/go-service-7754cbb779-v4zvd/go-service] {"time":"2026-12-27T21:04:05.677035316Z","level":"INFO","msg":"anomaly","sequence":235584,"rps":1238.1866716282518,"z":16.714077180453852}
+[pod/go-service-7754cbb779-v4zvd/go-service] {"time":"2026-12-27T21:04:06.146903046Z","level":"INFO","msg":"anomaly","sequence":236151,"rps":1256.579893789904,"z":18.496510537266452}
+[pod/go-service-7754cbb779-v4zvd/go-service] {"time":"2026-12-27T21:04:06.237238158Z","level":"INFO","msg":"anomaly","sequence":236251,"rps":1251.9898040958212,"z":17.633902252730984}
+[pod/go-service-7754cbb779-v4zvd/go-service] {"time":"2026-12-27T21:04:06.426766138Z","level":"INFO","msg":"anomaly","sequence":236483,"rps":1266.4914122421164,"z":19.51627163215306}
+[pod/go-service-7754cbb779-v4zvd/go-service] {"time":"2026-12-27T21:04:07.837176093Z","level":"INFO","msg":"anomaly","sequence":238171,"rps":1231.2900417465116,"z":16.80779269473733}
+[pod/go-service-7754cbb779-v4zvd/go-service] {"time":"2026-12-27T21:04:08.307212129Z","level":"INFO","msg":"anomaly","sequence":238740,"rps":1245.1965731098358,"z":17.368600540695468}
+[pod/go-service-7754cbb779-v4zvd/go-service] {"time":"2026-12-27T21:04:08.687454418Z","level":"INFO","msg":"anomaly","sequence":239200,"rps":1231.6681350486087,"z":16.60075487053285}
+[pod/go-service-7754cbb779-v4zvd/go-service] {"time":"2026-12-27T21:04:08.78688579Z","level":"INFO","msg":"anomaly","sequence":239310,"rps":1263.2564340805811,"z":18.236341710202574}
+[pod/go-service-7754cbb779-v4zvd/go-service] {"time":"2026-12-27T21:04:09.257916129Z","level":"INFO","msg":"anomaly","sequence":239878,"rps":1269.85399086416,"z":18.820633562188736}
+[pod/go-service-7754cbb779-v4zvd/go-service] {"time":"2026-12-27T21:04:10.007036532Z","level":"INFO","msg":"anomaly","sequence":240776,"rps":1230.4675412071342,"z":16.536870976802348}
+[pod/go-service-7754cbb779-v4zvd/go-service] {"time":"2026-12-27T21:04:10.757391147Z","level":"INFO","msg":"anomaly","sequence":241685,"rps":1267.0063416441658,"z":18.82953778687176}
+[pod/go-service-7754cbb779-v4zvd/go-service] {"time":"2026-12-27T21:04:11.887303743Z","level":"INFO","msg":"anomaly","sequence":243037,"rps":1267.4524488174109,"z":19.912944955174783}
+[pod/go-service-7754cbb779-v4zvd/go-service] {"time":"2026-12-27T21:04:12.077017156Z","level":"INFO","msg":"anomaly","sequence":243257,"rps":1268.721191180966,"z":19.673620348408583}
+[pod/go-service-7754cbb779-v4zvd/go-service] {"time":"2026-12-27T21:04:12.267163574Z","level":"INFO","msg":"anomaly","sequence":243486,"rps":1256.6974670162485,"z":17.444183925764953}
+[pod/go-service-7754cbb779-v4zvd/go-service] {"time":"2026-12-27T21:04:12.737486802Z","level":"INFO","msg":"anomaly","sequence":244054,"rps":1269.3164296914176,"z":18.99291314658119}
+[pod/go-service-7754cbb779-v4zvd/go-service] {"time":"2026-12-27T21:04:13.486643417Z","level":"INFO","msg":"anomaly","sequence":244951,"rps":1233.4905843969314,"z":16.903056536832242}
+[pod/go-service-7754cbb779-v4zvd/go-service] {"time":"2026-12-27T21:04:13.957451903Z","level":"INFO","msg":"anomaly","sequence":245521,"rps":1231.3344442101688,"z":16.444833665213615}
+[pod/go-service-7754cbb779-v4zvd/go-service] {"time":"2026-12-27T21:04:14.057227747Z","level":"INFO","msg":"anomaly","sequence":245645,"rps":1269.9544127369877,"z":19.147206192019873}
+[pod/go-service-7754cbb779-v4zvd/go-service] {"time":"2026-12-27T21:04:14.997173282Z","level":"INFO","msg":"anomaly","sequence":246769,"rps":1244.1676182968863,"z":17.020139802760873}
+[pod/go-service-7754cbb779-v4zvd/go-service] {"time":"2026-12-27T21:04:15.187064412Z","level":"INFO","msg":"anomaly","sequence":247000,"rps":1260.857701132537,"z":18.138681523090725}
+[pod/go-service-7754cbb779-v4zvd/go-service] {"time":"2026-12-27T21:04:15.37784914Z","level":"INFO","msg":"anomaly","sequence":247229,"rps":1269.8385721192308,"z":19.39952150483906}
+[pod/go-service-7754cbb779-v4zvd/go-service] {"time":"2026-12-27T21:04:15.557098366Z","level":"INFO","msg":"anomaly","sequence":247434,"rps":1264.7336109964965,"z":19.279707983831187}
+[pod/go-service-7754cbb779-v4zvd/go-service] {"time":"2026-12-27T21:04:15.657061338Z","level":"INFO","msg":"anomaly","sequence":247554,"rps":1242.3360681055224,"z":16.83115247591682}
+[pod/go-service-7754cbb779-v4zvd/go-service] {"time":"2026-12-27T21:04:18.296049531Z","level":"INFO","msg":"anomaly","sequence":250726,"rps":1235.8975384168173,"z":16.775415225878383}
+[pod/go-service-7754cbb779-v4zvd/go-service] {"time":"2026-12-27T21:04:18.576178766Z","level":"INFO","msg":"anomaly","sequence":251058,"rps":1240.0262322103658,"z":17.49822806903199}
+[pod/go-service-7754cbb779-v4zvd/go-service] {"time":"2026-12-27T21:04:18.667099483Z","level":"INFO","msg":"anomaly","sequence":251167,"rps":1266.3491022066091,"z":19.07748703131446}
+[pod/go-service-7754cbb779-v4zvd/go-service] {"time":"2026-12-27T21:04:18.957100779Z","level":"INFO","msg":"anomaly","sequence":251519,"rps":1234.5860859917316,"z":16.7785807427121}
+[pod/go-service-7754cbb779-v4zvd/go-service] {"time":"2026-12-27T21:04:19.046865057Z","level":"INFO","msg":"anomaly","sequence":251622,"rps":1258.6098500794383,"z":18.023640506846174}
+[pod/go-service-7754cbb779-v4zvd/go-service] {"time":"2026-12-27T21:04:19.236942112Z","level":"INFO","msg":"anomaly","sequence":251850,"rps":1241.758150932559,"z":17.529904917714678}
+[pod/go-service-7754cbb779-v4zvd/go-service] {"time":"2026-12-27T21:04:19.987145199Z","level":"INFO","msg":"anomaly","sequence":252750,"rps":1263.8118467813033,"z":19.329396814040383}
+[pod/go-service-7754cbb779-v4zvd/go-service] {"time":"2026-12-27T21:04:20.087307859Z","level":"INFO","msg":"anomaly","sequence":252878,"rps":1231.3795716041395,"z":16.429717507167158}
+[pod/go-service-7754cbb779-v4zvd/go-service] {"time":"2026-12-27T21:04:20.45714857Z","level":"INFO","msg":"anomaly","sequence":253315,"rps":1245.9322687566905,"z":17.03063553272139}
+[pod/go-service-7754cbb779-v4zvd/go-service] {"time":"2026-12-27T21:04:20.837638399Z","level":"INFO","msg":"anomaly","sequence":253772,"rps":1269.9870152052627,"z":19.227094076015817}
+[pod/go-service-7754cbb779-v4zvd/go-service] {"time":"2026-12-27T21:04:20.927149345Z","level":"INFO","msg":"anomaly","sequence":253883,"rps":1231.5698939693018,"z":16.4069637022619}
+[pod/go-service-7754cbb779-v4zvd/go-service] {"time":"2026-12-27T21:04:21.026802492Z","level":"INFO","msg":"anomaly","sequence":253999,"rps":1263.4420551481758,"z":18.108213687350275}
+[pod/go-service-7754cbb779-v4zvd/go-service] {"time":"2026-12-27T21:04:21.496648687Z","level":"INFO","msg":"anomaly","sequence":254566,"rps":1269.8223828865398,"z":19.09894540693846}
+[pod/go-service-7754cbb779-v4zvd/go-service] {"time":"2026-12-27T21:04:21.966938494Z","level":"INFO","msg":"anomaly","sequence":255129,"rps":1259.063095176342,"z":18.657072852346964}
+[pod/go-service-7754cbb779-v4zvd/go-service] {"time":"2026-12-27T21:04:23.287075083Z","level":"INFO","msg":"anomaly","sequence":256717,"rps":1255.4430659405289,"z":18.0765289172814}
+[pod/go-service-7754cbb779-v4zvd/go-service] {"time":"2026-12-27T21:04:23.476912194Z","level":"INFO","msg":"anomaly","sequence":256940,"rps":1268.217652189025,"z":19.00208246521064}
+[pod/go-service-7754cbb779-v4zvd/go-service] {"time":"2026-12-27T21:04:23.657462475Z","level":"INFO","msg":"anomaly","sequence":257161,"rps":1268.0572959113845,"z":18.858958727594942}
+[pod/go-service-7754cbb779-v4zvd/go-service] {"time":"2026-12-27T21:04:24.22731681Z","level":"INFO","msg":"anomaly","sequence":257846,"rps":1230.0770742184973,"z":16.499648358172276}
+[pod/go-service-7754cbb779-v4zvd/go-service] {"time":"2026-12-27T21:04:24.50625977Z","level":"INFO","msg":"anomaly","sequence":258177,"rps":1256.931828566778,"z":18.10574082203767}
+[pod/go-service-7754cbb779-v4zvd/go-service] {"time":"2026-12-27T21:04:27.617436594Z","level":"INFO","msg":"anomaly","sequence":261915,"rps":1269.8054237948472,"z":18.814346116406345}
+[pod/go-service-7754cbb779-v4zvd/go-service] {"time":"2026-12-27T21:04:27.896687701Z","level":"INFO","msg":"anomaly","sequence":262246,"rps":1242.106417210782,"z":16.83645858573102}
+[pod/go-service-7754cbb779-v4zvd/go-service] {"time":"2026-12-27T21:04:29.4064984Z","level":"INFO","msg":"anomaly","sequence":264060,"rps":1255.323025435765,"z":18.435634511166306}
+[pod/go-service-7754cbb779-v4zvd/go-service] {"time":"2026-12-27T21:04:30.247291215Z","level":"INFO","msg":"anomaly","sequence":265065,"rps":1267.266788163461,"z":19.043371600579015}
+[pod/go-service-7754cbb779-v4zvd/go-service] {"time":"2026-12-27T21:04:30.436194624Z","level":"INFO","msg":"anomaly","sequence":265290,"rps":1268.8494725779174,"z":19.522244717114397}
+[pod/go-service-7754cbb779-v4zvd/go-service] {"time":"2026-12-27T21:04:31.19650079Z","level":"INFO","msg":"anomaly","sequence":266208,"rps":1234.4284449848315,"z":16.54331357200432}
+[pod/go-service-7754cbb779-v4zvd/go-service] {"time":"2026-12-27T21:04:31.566815952Z","level":"INFO","msg":"anomaly","sequence":266656,"rps":1264.9883152720872,"z":19.12653279961669}
+[pod/go-service-7754cbb779-v4zvd/go-service] {"time":"2026-12-27T21:04:31.667472343Z","level":"INFO","msg":"anomaly","sequence":266769,"rps":1230.8278361142866,"z":16.823840903143115}
+[pod/go-service-7754cbb779-v4zvd/go-service] {"time":"2026-12-27T21:04:31.758738739Z","level":"INFO","msg":"anomaly","sequence":266885,"rps":1269.7867215234587,"z":18.46721839998539}
+[pod/go-service-7754cbb779-v4zvd/go-service] {"time":"2026-12-27T21:04:32.326259751Z","level":"INFO","msg":"anomaly","sequence":267560,"rps":1231.4719941443136,"z":16.877187429601396}
+[pod/go-service-7754cbb779-v4zvd/go-service] {"time":"2026-12-27T21:04:32.986813979Z","level":"INFO","msg":"anomaly","sequence":268359,"rps":1232.2915517581132,"z":16.886200929416944}
+[pod/go-service-7754cbb779-v4zvd/go-service] {"time":"2026-12-27T21:04:33.646862044Z","level":"INFO","msg":"anomaly","sequence":269143,"rps":1233.2787504270304,"z":16.808100428015134}
+[pod/go-service-7754cbb779-v4zvd/go-service] {"time":"2026-12-27T21:04:33.926641515Z","level":"INFO","msg":"anomaly","sequence":269481,"rps":1264.983881873135,"z":18.39581363942582}
+[pod/go-service-7754cbb779-v4zvd/go-service] {"time":"2026-12-27T21:04:34.677083777Z","level":"INFO","msg":"anomaly","sequence":270381,"rps":1240.2489175889632,"z":17.074275017152353}
+[pod/go-service-7754cbb779-v4zvd/go-service] {"time":"2026-12-27T21:04:34.767180202Z","level":"INFO","msg":"anomaly","sequence":270490,"rps":1251.486473692048,"z":17.601051390687974}
+[pod/go-service-7754cbb779-v4zvd/go-service] {"time":"2026-12-27T21:04:34.866325398Z","level":"INFO","msg":"anomaly","sequence":270609,"rps":1257.0548725493843,"z":18.05046332374305}
+[pod/go-service-7754cbb779-v4zvd/go-service] {"time":"2026-12-27T21:04:35.247237417Z","level":"INFO","msg":"anomaly","sequence":271067,"rps":1267.2634088916134,"z":18.536026411299662}
+[pod/go-service-7754cbb779-v4zvd/go-service] {"time":"2026-12-27T21:04:35.807064235Z","level":"INFO","msg":"anomaly","sequence":271733,"rps":1230.0000869446635,"z":16.500057579740357}
+[pod/go-service-7754cbb779-v4zvd/go-service] {"time":"2026-12-27T21:04:36.556909173Z","level":"INFO","msg":"anomaly","sequence":272638,"rps":1268.8907710830072,"z":19.08600058910478}
+[pod/go-service-7754cbb779-v4zvd/go-service] {"time":"2026-12-27T21:04:36.656926184Z","level":"INFO","msg":"anomaly","sequence":272757,"rps":1235.6348768884793,"z":16.429096990337662}
+[pod/go-service-7754cbb779-v4zvd/go-service] {"time":"2026-12-27T21:04:36.846696956Z","level":"INFO","msg":"anomaly","sequence":272987,"rps":1251.3688291782119,"z":17.836612437505313}
+[pod/go-service-7754cbb779-v4zvd/go-service] {"time":"2026-12-27T21:04:37.976328988Z","level":"INFO","msg":"anomaly","sequence":274345,"rps":1233.2143325905622,"z":16.769821986368484}
+[pod/go-service-7754cbb779-v4zvd/go-service] {"time":"2026-12-27T21:04:38.157381231Z","level":"INFO","msg":"anomaly","sequence":274565,"rps":1247.4831695017097,"z":17.852861474450478}
+[pod/go-service-7754cbb779-v4zvd/go-service] {"time":"2026-12-27T21:04:39.107647057Z","level":"INFO","msg":"anomaly","sequence":275704,"rps":1232.3498264637633,"z":16.505590685294884}
+[pod/go-service-7754cbb779-v4zvd/go-service] {"time":"2026-12-27T21:04:39.296999132Z","level":"INFO","msg":"anomaly","sequence":275932,"rps":1231.4279053405762,"z":16.89140936062962}
+[pod/go-service-7754cbb779-v4zvd/go-service] {"time":"2026-12-27T21:04:39.667740601Z","level":"INFO","msg":"anomaly","sequence":276377,"rps":1260.4356760637243,"z":18.368878833311694}
+[pod/go-service-7754cbb779-v4zvd/go-service] {"time":"2026-12-27T21:04:39.766813552Z","level":"INFO","msg":"anomaly","sequence":276493,"rps":1233.3474566108453,"z":16.56838871291481}
+[pod/go-service-7754cbb779-v4zvd/go-service] {"time":"2026-12-27T21:04:39.946789197Z","level":"INFO","msg":"anomaly","sequence":276704,"rps":1230.7945872256205,"z":17.060621628923208}
+[pod/go-service-7754cbb779-v4zvd/go-service] {"time":"2026-12-27T21:04:40.426966382Z","level":"INFO","msg":"anomaly","sequence":277288,"rps":1234.502731849469,"z":16.470820371663635}
+[pod/go-service-7754cbb779-v4zvd/go-service] {"time":"2026-12-27T21:04:40.70703196Z","level":"INFO","msg":"anomaly","sequence":277621,"rps":1266.2731023163103,"z":18.887243304127583}
+[pod/go-service-7754cbb779-v4zvd/go-service] {"time":"2026-12-27T21:04:41.076178863Z","level":"INFO","msg":"anomaly","sequence":278058,"rps":1235.804715503687,"z":16.223304962758284}
+[pod/go-service-7754cbb779-v4zvd/go-service] {"time":"2026-12-27T21:04:41.176760354Z","level":"INFO","msg":"anomaly","sequence":278182,"rps":1268.8097181314774,"z":19.18228100920587}
+[pod/go-service-7754cbb779-v4zvd/go-service] {"time":"2026-12-27T21:04:42.497243722Z","level":"INFO","msg":"anomaly","sequence":279772,"rps":1267.1396573622944,"z":18.300887388971873}
+[pod/go-service-7754cbb779-v4zvd/go-service] {"time":"2026-12-27T21:04:43.247510406Z","level":"INFO","msg":"anomaly","sequence":280664,"rps":1230.4141181410535,"z":17.16703693435791}
+[pod/go-service-7754cbb779-v4zvd/go-service] {"time":"2026-12-27T21:04:44.656099772Z","level":"INFO","msg":"anomaly","sequence":282357,"rps":1269.9867728850163,"z":19.508526991184898}
+[pod/go-service-7754cbb779-v4zvd/go-service] {"time":"2026-12-27T21:04:44.75781881Z","level":"INFO","msg":"anomaly","sequence":282481,"rps":1232.180106345976,"z":16.94489032087252}
+[pod/go-service-7754cbb779-v4zvd/go-service] {"time":"2026-12-27T21:04:45.316772353Z","level":"INFO","msg":"anomaly","sequence":283151,"rps":1269.96284490037,"z":18.952149359788823}
+[pod/go-service-7754cbb779-v4zvd/go-service] {"time":"2026-12-27T21:04:45.886547261Z","level":"INFO","msg":"anomaly","sequence":283830,"rps":1233.416809543872,"z":17.16904743907694}
+[pod/go-service-7754cbb779-v4zvd/go-service] {"time":"2026-12-27T21:04:46.257097203Z","level":"INFO","msg":"anomaly","sequence":284283,"rps":1241.7642512173852,"z":17.15647317378472}
+[pod/go-service-7754cbb779-v4zvd/go-service] {"time":"2026-12-27T21:04:46.546697269Z","level":"INFO","msg":"anomaly","sequence":284628,"rps":1234.5818209695137,"z":16.49043250665123}
+[pod/go-service-7754cbb779-v4zvd/go-service] {"time":"2026-12-27T21:04:47.19679349Z","level":"INFO","msg":"anomaly","sequence":285403,"rps":1235.8927920955969,"z":16.356202970334127}
+[pod/go-service-7754cbb779-v4zvd/go-service] {"time":"2026-12-27T21:04:47.296147782Z","level":"INFO","msg":"anomaly","sequence":285522,"rps":1268.7669963038657,"z":19.728567407253944}
+[pod/go-service-7754cbb779-v4zvd/go-service] {"time":"2026-12-27T21:04:47.95676099Z","level":"INFO","msg":"anomaly","sequence":286313,"rps":1268.0062745092173,"z":19.536004019225057}
+[pod/go-service-7754cbb779-v4zvd/go-service] {"time":"2026-12-27T21:04:48.517278938Z","level":"INFO","msg":"anomaly","sequence":286994,"rps":1238.9017067502095,"z":16.956061994704772}
+[pod/go-service-7754cbb779-v4zvd/go-service] {"time":"2026-12-27T21:04:48.617424518Z","level":"INFO","msg":"anomaly","sequence":287109,"rps":1267.0750922193163,"z":19.09733825599409}
+[pod/go-service-7754cbb779-v4zvd/go-service] {"time":"2026-12-27T21:04:49.366647617Z","level":"INFO","msg":"anomaly","sequence":288014,"rps":1230.4397308365922,"z":16.245826002991958}
+[pod/go-service-7754cbb779-v4zvd/go-service] {"time":"2026-12-27T21:04:50.116312989Z","level":"INFO","msg":"anomaly","sequence":288915,"rps":1269.8377221355868,"z":18.850790400116942}
+[pod/go-service-7754cbb779-v4zvd/go-service] {"time":"2026-12-27T21:04:50.216631281Z","level":"INFO","msg":"anomaly","sequence":289033,"rps":1233.0801075376985,"z":16.498443906012575}
+[pod/go-service-7754cbb779-v4zvd/go-service] {"time":"2026-12-27T21:04:50.967067057Z","level":"INFO","msg":"anomaly","sequence":289936,"rps":1262.4333454628627,"z":18.651357709834876}
+[pod/go-service-7754cbb779-v4zvd/go-service] {"time":"2026-12-27T21:04:51.627250018Z","level":"INFO","msg":"anomaly","sequence":290723,"rps":1263.8969095637349,"z":18.835827179253737}
+[pod/go-service-7754cbb779-v4zvd/go-service] {"time":"2026-12-27T21:04:52.375963116Z","level":"INFO","msg":"anomaly","sequence":291618,"rps":1241.6508297100522,"z":17.04608306462602}
+[pod/go-service-7754cbb779-v4zvd/go-service] {"time":"2026-12-27T21:04:52.667551332Z","level":"INFO","msg":"anomaly","sequence":291965,"rps":1234.6615088986955,"z":17.125008261365796}
+[pod/go-service-7754cbb779-v4zvd/go-service] {"time":"2026-12-27T21:04:52.756584639Z","level":"INFO","msg":"anomaly","sequence":292077,"rps":1269.3181639301256,"z":19.48694748773651}
+[pod/go-service-7754cbb779-v4zvd/go-service] {"time":"2026-12-27T21:04:53.797098879Z","level":"INFO","msg":"anomaly","sequence":293330,"rps":1253.7855020450359,"z":18.020998491615572}
+[pod/go-service-7754cbb779-v4zvd/go-service] {"time":"2026-12-27T21:04:53.886922214Z","level":"INFO","msg":"anomaly","sequence":293435,"rps":1254.8408428079292,"z":18.188070527493633}
+[pod/go-service-7754cbb779-v4zvd/go-service] {"time":"2026-12-27T21:04:54.267093102Z","level":"INFO","msg":"anomaly","sequence":293888,"rps":1268.3164164826928,"z":18.469820095868087}
+[pod/go-service-7754cbb779-v4zvd/go-service] {"time":"2026-12-27T21:04:54.356355656Z","level":"INFO","msg":"anomaly","sequence":293999,"rps":1236.7724583663476,"z":17.009806849087713}
+[pod/go-service-7754cbb779-z9jkk/go-service] {"time":"2026-12-27T21:04:04.737392589Z","level":"INFO","msg":"anomaly","sequence":234450,"rps":1239.1155575783537,"z":16.82509687744528}
+[pod/go-service-7754cbb779-z9jkk/go-service] {"time":"2026-12-27T21:04:05.95724115Z","level":"INFO","msg":"anomaly","sequence":235918,"rps":1268.6769742905362,"z":18.72919742079317}
+[pod/go-service-7754cbb779-z9jkk/go-service] {"time":"2026-12-27T21:04:06.806946771Z","level":"INFO","msg":"anomaly","sequence":236940,"rps":1258.38418798555,"z":18.316375178259033}
+[pod/go-service-7754cbb779-z9jkk/go-service] {"time":"2026-12-27T21:04:06.996537191Z","level":"INFO","msg":"anomaly","sequence":237166,"rps":1241.5316670281563,"z":17.236364308490785}
+[pod/go-service-7754cbb779-z9jkk/go-service] {"time":"2026-12-27T21:04:07.176696422Z","level":"INFO","msg":"anomaly","sequence":237386,"rps":1230.691852820575,"z":16.583703895719616}
+[pod/go-service-7754cbb779-z9jkk/go-service] {"time":"2026-12-27T21:04:07.367080076Z","level":"INFO","msg":"anomaly","sequence":237611,"rps":1233.5612570930134,"z":17.0491431884533}
+[pod/go-service-7754cbb779-z9jkk/go-service] {"time":"2026-12-27T21:04:07.557151777Z","level":"INFO","msg":"anomaly","sequence":237842,"rps":1248.1025383173928,"z":17.77221690697929}
+[pod/go-service-7754cbb779-z9jkk/go-service] {"time":"2026-12-27T21:04:08.12664956Z","level":"INFO","msg":"anomaly","sequence":238522,"rps":1261.7383345266485,"z":18.72866237817879}
+[pod/go-service-7754cbb779-z9jkk/go-service] {"time":"2026-12-27T21:04:08.40743268Z","level":"INFO","msg":"anomaly","sequence":238855,"rps":1262.535948888371,"z":19.160025082204896}
+[pod/go-service-7754cbb779-z9jkk/go-service] {"time":"2026-12-27T21:04:09.626936845Z","level":"INFO","msg":"anomaly","sequence":240317,"rps":1249.0429396485374,"z":17.363227252409455}
+[pod/go-service-7754cbb779-z9jkk/go-service] {"time":"2026-12-27T21:04:10.096452186Z","level":"INFO","msg":"anomaly","sequence":240889,"rps":1265.9029646311983,"z":18.419703764782977}
+[pod/go-service-7754cbb779-z9jkk/go-service] {"time":"2026-12-27T21:04:10.85689031Z","level":"INFO","msg":"anomaly","sequence":241798,"rps":1239.0112037695308,"z":16.78388892962495}
+[pod/go-service-7754cbb779-z9jkk/go-service] {"time":"2026-12-27T21:04:13.016921466Z","level":"INFO","msg":"anomaly","sequence":244391,"rps":1249.9217507667859,"z":17.526671428912888}
+[pod/go-service-7754cbb779-z9jkk/go-service] {"time":"2026-12-27T21:04:13.116984128Z","level":"INFO","msg":"anomaly","sequence":244510,"rps":1241.6447467302469,"z":17.283595866816057}
+[pod/go-service-7754cbb779-z9jkk/go-service] {"time":"2026-12-27T21:04:13.676688321Z","level":"INFO","msg":"anomaly","sequence":245183,"rps":1247.978497907046,"z":17.75038961089114}
+[pod/go-service-7754cbb779-z9jkk/go-service] {"time":"2026-12-27T21:04:13.866957203Z","level":"INFO","msg":"anomaly","sequence":245416,"rps":1263.9017233397924,"z":18.54979305258744}
+[pod/go-service-7754cbb779-z9jkk/go-service] {"time":"2026-12-27T21:04:14.6168972Z","level":"INFO","msg":"anomaly","sequence":246314,"rps":1232.1208631104014,"z":16.62615464090117}
+[pod/go-service-7754cbb779-z9jkk/go-service] {"time":"2026-12-27T21:04:14.807480058Z","level":"INFO","msg":"anomaly","sequence":246540,"rps":1231.6186575629185,"z":16.253900238832564}
+[pod/go-service-7754cbb779-z9jkk/go-service] {"time":"2026-12-27T21:04:15.747516735Z","level":"INFO","msg":"anomaly","sequence":247672,"rps":1249.1674549038976,"z":17.72027396541996}
+[pod/go-service-7754cbb779-z9jkk/go-service] {"time":"2026-12-27T21:04:16.507475475Z","level":"INFO","msg":"anomaly","sequence":248579,"rps":1257.4035043864,"z":18.292603290596755}
+[pod/go-service-7754cbb779-z9jkk/go-service] {"time":"2026-12-27T21:04:16.786686773Z","level":"INFO","msg":"anomaly","sequence":248916,"rps":1230.1277412764105,"z":16.288842654345117}
+[pod/go-service-7754cbb779-z9jkk/go-service] {"time":"2026-12-27T21:04:17.066878897Z","level":"INFO","msg":"anomaly","sequence":249248,"rps":1253.0487033937175,"z":17.444699455479288}
+[pod/go-service-7754cbb779-z9jkk/go-service] {"time":"2026-12-27T21:04:18.006761428Z","level":"INFO","msg":"anomaly","sequence":250374,"rps":1267.3912365700428,"z":18.996351071652178}
+[pod/go-service-7754cbb779-z9jkk/go-service] {"time":"2026-12-27T21:04:18.766877837Z","level":"INFO","msg":"anomaly","sequence":251289,"rps":1230.319283601079,"z":16.343654892628933}
+[pod/go-service-7754cbb779-z9jkk/go-service] {"time":"2026-12-27T21:04:19.326366015Z","level":"INFO","msg":"anomaly","sequence":251966,"rps":1265.1521953466408,"z":18.803172170506418}
+[pod/go-service-7754cbb779-z9jkk/go-service] {"time":"2026-12-27T21:04:19.517496458Z","level":"INFO","msg":"anomaly","sequence":252190,"rps":1269.7488776449304,"z":19.55317215621767}
+[pod/go-service-7754cbb779-z9jkk/go-service] {"time":"2026-12-27T21:04:20.556959064Z","level":"INFO","msg":"anomaly","sequence":253443,"rps":1245.4389241678127,"z":17.592909183656364}
+[pod/go-service-7754cbb779-z9jkk/go-service] {"time":"2026-12-27T21:04:20.737614372Z","level":"INFO","msg":"anomaly","sequence":253654,"rps":1232.1770678582852,"z":16.532909777685763}
+[pod/go-service-7754cbb779-z9jkk/go-service] {"time":"2026-12-27T21:04:21.116426885Z","level":"INFO","msg":"anomaly","sequence":254115,"rps":1244.0485096093144,"z":17.34211300744862}
+[pod/go-service-7754cbb779-z9jkk/go-service] {"time":"2026-12-27T21:04:22.157544295Z","level":"INFO","msg":"anomaly","sequence":255355,"rps":1269.470097469326,"z":19.235030163106174}
+[pod/go-service-7754cbb779-z9jkk/go-service] {"time":"2026-12-27T21:04:22.716772975Z","level":"INFO","msg":"anomaly","sequence":256027,"rps":1235.543807190772,"z":17.007919163848385}
+[pod/go-service-7754cbb779-z9jkk/go-service] {"time":"2026-12-27T21:04:22.816871595Z","level":"INFO","msg":"anomaly","sequence":256146,"rps":1268.9334939436917,"z":18.85015728425669}
+[pod/go-service-7754cbb779-z9jkk/go-service] {"time":"2026-12-27T21:04:23.377399815Z","level":"INFO","msg":"anomaly","sequence":256825,"rps":1236.9553792767997,"z":16.925538354054318}
+[pod/go-service-7754cbb779-z9jkk/go-service] {"time":"2026-12-27T21:04:24.036975245Z","level":"INFO","msg":"anomaly","sequence":257618,"rps":1238.4904412334122,"z":16.83981475395035}
+[pod/go-service-7754cbb779-z9jkk/go-service] {"time":"2026-12-27T21:04:24.316939899Z","level":"INFO","msg":"anomaly","sequence":257949,"rps":1268.8074419995428,"z":19.195264402327027}
+[pod/go-service-7754cbb779-z9jkk/go-service] {"time":"2026-12-27T21:04:24.886476198Z","level":"INFO","msg":"anomaly","sequence":258640,"rps":1230.3418479285322,"z":16.640830004126375}
+[pod/go-service-7754cbb779-z9jkk/go-service] {"time":"2026-12-27T21:04:25.44629634Z","level":"INFO","msg":"anomaly","sequence":259302,"rps":1265.0705479633086,"z":19.019497576941227}
+[pod/go-service-7754cbb779-z9jkk/go-service] {"time":"2026-12-27T21:04:25.637092417Z","level":"INFO","msg":"anomaly","sequence":259539,"rps":1269.7681834611974,"z":18.800097500295013}
+[pod/go-service-7754cbb779-z9jkk/go-service] {"time":"2026-12-27T21:04:25.737400973Z","level":"INFO","msg":"anomaly","sequence":259659,"rps":1233.3511652959646,"z":16.96176000287442}
+[pod/go-service-7754cbb779-z9jkk/go-service] {"time":"2026-12-27T21:04:25.917577294Z","level":"INFO","msg":"anomaly","sequence":259874,"rps":1247.7306574332724,"z":17.360490328296137}
+[pod/go-service-7754cbb779-z9jkk/go-service] {"time":"2026-12-27T21:04:26.016318481Z","level":"INFO","msg":"anomaly","sequence":259986,"rps":1243.686236156906,"z":17.412855915432143}
+[pod/go-service-7754cbb779-z9jkk/go-service] {"time":"2026-12-27T21:04:27.047023997Z","level":"INFO","msg":"anomaly","sequence":261228,"rps":1231.5218461616469,"z":16.52968454743654}
+[pod/go-service-7754cbb779-z9jkk/go-service] {"time":"2026-12-27T21:04:27.426360796Z","level":"INFO","msg":"anomaly","sequence":261681,"rps":1260.647515643625,"z":18.758957075235774}
+[pod/go-service-7754cbb779-z9jkk/go-service] {"time":"2026-12-27T21:04:28.276222836Z","level":"INFO","msg":"anomaly","sequence":262701,"rps":1269.4412185411738,"z":19.332075945942464}
+[pod/go-service-7754cbb779-z9jkk/go-service] {"time":"2026-12-27T21:04:28.367140157Z","level":"INFO","msg":"anomaly","sequence":262806,"rps":1230.3905816281608,"z":16.871750887601763}
+[pod/go-service-7754cbb779-z9jkk/go-service] {"time":"2026-12-27T21:04:28.466420596Z","level":"INFO","msg":"anomaly","sequence":262928,"rps":1266.1269233485623,"z":18.32322881956566}
+[pod/go-service-7754cbb779-z9jkk/go-service] {"time":"2026-12-27T21:04:28.646750669Z","level":"INFO","msg":"anomaly","sequence":263144,"rps":1251.3621500991526,"z":17.307777723494624}
+[pod/go-service-7754cbb779-z9jkk/go-service] {"time":"2026-12-27T21:04:30.62696118Z","level":"INFO","msg":"anomaly","sequence":265525,"rps":1257.0486077888609,"z":17.775534584428865}
+[pod/go-service-7754cbb779-z9jkk/go-service] {"time":"2026-12-27T21:04:30.81728923Z","level":"INFO","msg":"anomaly","sequence":265750,"rps":1240.2430730406004,"z":16.865818542371624}
+[pod/go-service-7754cbb779-z9jkk/go-service] {"time":"2026-12-27T21:04:31.007135608Z","level":"INFO","msg":"anomaly","sequence":265983,"rps":1230.365175736611,"z":16.46885413453888}
+[pod/go-service-7754cbb779-z9jkk/go-service] {"time":"2026-12-27T21:04:31.477540392Z","level":"INFO","msg":"anomaly","sequence":266546,"rps":1241.9859152077752,"z":17.109271357521276}
+[pod/go-service-7754cbb779-z9jkk/go-service] {"time":"2026-12-27T21:04:32.227063666Z","level":"INFO","msg":"anomaly","sequence":267446,"rps":1263.6304879079007,"z":18.64714422480284}
+[pod/go-service-7754cbb779-z9jkk/go-service] {"time":"2026-12-27T21:04:33.166018129Z","level":"INFO","msg":"anomaly","sequence":268567,"rps":1231.4745160059995,"z":17.002770057192645}
+[pod/go-service-7754cbb779-z9jkk/go-service] {"time":"2026-12-27T21:04:33.267104422Z","level":"INFO","msg":"anomaly","sequence":268687,"rps":1263.6255879932194,"z":18.32207822696167}
+[pod/go-service-7754cbb779-z9jkk/go-service] {"time":"2026-12-27T21:04:34.016257187Z","level":"INFO","msg":"anomaly","sequence":269588,"rps":1241.9920493913805,"z":16.900446824434294}
+[pod/go-service-7754cbb779-z9jkk/go-service] {"time":"2026-12-27T21:04:34.117266775Z","level":"INFO","msg":"anomaly","sequence":269712,"rps":1249.5411753259723,"z":17.802669315593622}
+[pod/go-service-7754cbb779-z9jkk/go-service] {"time":"2026-12-27T21:04:34.956936819Z","level":"INFO","msg":"anomaly","sequence":270720,"rps":1235.7171902263028,"z":16.51048943430733}
+[pod/go-service-7754cbb779-z9jkk/go-service] {"time":"2026-12-27T21:04:35.616744707Z","level":"INFO","msg":"anomaly","sequence":271505,"rps":1237.1453473113927,"z":16.49441236782135}
+[pod/go-service-7754cbb779-z9jkk/go-service] {"time":"2026-12-27T21:04:35.906885304Z","level":"INFO","msg":"anomaly","sequence":271858,"rps":1268.1630623689132,"z":18.581720792448888}
+[pod/go-service-7754cbb779-z9jkk/go-service] {"time":"2026-12-27T21:04:36.376602056Z","level":"INFO","msg":"anomaly","sequence":272428,"rps":1267.2035568375575,"z":18.590556947494196}
+[pod/go-service-7754cbb779-z9jkk/go-service] {"time":"2026-12-27T21:04:36.936748503Z","level":"INFO","msg":"anomaly","sequence":273099,"rps":1240.3520639721626,"z":17.059740115389467}
+[pod/go-service-7754cbb779-z9jkk/go-service] {"time":"2026-12-27T21:04:37.127032763Z","level":"INFO","msg":"anomaly","sequence":273319,"rps":1230.3892661193265,"z":16.824349440825923}
+[pod/go-service-7754cbb779-z9jkk/go-service] {"time":"2026-12-27T21:04:37.506581557Z","level":"INFO","msg":"anomaly","sequence":273779,"rps":1249.4232694645316,"z":17.801289741476847}
+[pod/go-service-7754cbb779-z9jkk/go-service] {"time":"2026-12-27T21:04:37.786948538Z","level":"INFO","msg":"anomaly","sequence":274110,"rps":1230.863696825799,"z":16.68094673052605}
+[pod/go-service-7754cbb779-z9jkk/go-service] {"time":"2026-12-27T21:04:38.817146757Z","level":"INFO","msg":"anomaly","sequence":275355,"rps":1245.5668956875443,"z":17.63294925078614}
+[pod/go-service-7754cbb779-z9jkk/go-service] {"time":"2026-12-27T21:04:38.916811285Z","level":"INFO","msg":"anomaly","sequence":275472,"rps":1245.8037675145692,"z":17.251251282627837}
+[pod/go-service-7754cbb779-z9jkk/go-service] {"time":"2026-12-27T21:04:40.517859838Z","level":"INFO","msg":"anomaly","sequence":277394,"rps":1269.3811966695894,"z":19.208945898706485}
+[pod/go-service-7754cbb779-z9jkk/go-service] {"time":"2026-12-27T21:04:40.607945319Z","level":"INFO","msg":"anomaly","sequence":277500,"rps":1230.3430815211873,"z":16.467966961497588}
+[pod/go-service-7754cbb779-z9jkk/go-service] {"time":"2026-12-27T21:04:41.557294573Z","level":"INFO","msg":"anomaly","sequence":278644,"rps":1253.5404397830985,"z":17.849178629594274}
+[pod/go-service-7754cbb779-z9jkk/go-service] {"time":"2026-12-27T21:04:41.736766494Z","level":"INFO","msg":"anomaly","sequence":278854,"rps":1237.2410820489497,"z":16.667176631780322}
+[pod/go-service-7754cbb779-z9jkk/go-service] {"time":"2026-12-27T21:04:41.836732778Z","level":"INFO","msg":"anomaly","sequence":278974,"rps":1268.0601731162267,"z":19.371925791170348}
+[pod/go-service-7754cbb779-z9jkk/go-service] {"time":"2026-12-27T21:04:41.927523361Z","level":"INFO","msg":"anomaly","sequence":279079,"rps":1230.0008428378646,"z":17.167620142971256}
+[pod/go-service-7754cbb779-z9jkk/go-service] {"time":"2026-12-27T21:04:42.306462275Z","level":"INFO","msg":"anomaly","sequence":279544,"rps":1253.178436844167,"z":17.873713072874622}
+[pod/go-service-7754cbb779-z9jkk/go-service] {"time":"2026-12-27T21:04:42.967297697Z","level":"INFO","msg":"anomaly","sequence":280330,"rps":1251.2444554010722,"z":17.678601138374336}
+[pod/go-service-7754cbb779-z9jkk/go-service] {"time":"2026-12-27T21:04:43.057327644Z","level":"INFO","msg":"anomaly","sequence":280439,"rps":1240.4614296089503,"z":17.319481013086772}
+[pod/go-service-7754cbb779-z9jkk/go-service] {"time":"2026-12-27T21:04:43.337186203Z","level":"INFO","msg":"anomaly","sequence":280774,"rps":1269.4685655263515,"z":19.476145634373065}
+[pod/go-service-7754cbb779-z9jkk/go-service] {"time":"2026-12-27T21:04:43.717125376Z","level":"INFO","msg":"anomaly","sequence":281231,"rps":1242.2149244706704,"z":17.007873776954867}
+[pod/go-service-7754cbb779-z9jkk/go-service] {"time":"2026-12-27T21:04:43.996775368Z","level":"INFO","msg":"anomaly","sequence":281568,"rps":1269.8214915358421,"z":18.66854466373397}
+[pod/go-service-7754cbb779-z9jkk/go-service] {"time":"2026-12-27T21:04:44.097053159Z","level":"INFO","msg":"anomaly","sequence":281686,"rps":1233.1468927947894,"z":16.093097365286418}
+[pod/go-service-7754cbb779-z9jkk/go-service] {"time":"2026-12-27T21:04:44.565915351Z","level":"INFO","msg":"anomaly","sequence":282246,"rps":1231.5672950092248,"z":16.673175985723176}
+[pod/go-service-7754cbb779-z9jkk/go-service] {"time":"2026-12-27T21:04:44.946844526Z","level":"INFO","msg":"anomaly","sequence":282709,"rps":1245.4454427087157,"z":17.189060161853412}
+[pod/go-service-7754cbb779-z9jkk/go-service] {"time":"2026-12-27T21:04:45.417292718Z","level":"INFO","msg":"anomaly","sequence":283269,"rps":1231.3820159756356,"z":16.26520845326527}
+[pod/go-service-7754cbb779-z9jkk/go-service] {"time":"2026-12-27T21:04:46.077446197Z","level":"INFO","msg":"anomaly","sequence":284061,"rps":1230.760176987877,"z":16.22259254980004}
+[pod/go-service-7754cbb779-z9jkk/go-service] {"time":"2026-12-27T21:04:46.166480615Z","level":"INFO","msg":"anomaly","sequence":284168,"rps":1265.1478248146313,"z":18.53531318840832}
+[pod/go-service-7754cbb779-z9jkk/go-service] {"time":"2026-12-27T21:04:46.356712891Z","level":"INFO","msg":"anomaly","sequence":284400,"rps":1249.790419436802,"z":17.785842023658386}
+[pod/go-service-7754cbb779-z9jkk/go-service] {"time":"2026-12-27T21:04:47.386504611Z","level":"INFO","msg":"anomaly","sequence":285636,"rps":1230.0670760288858,"z":16.59808539646388}
+[pod/go-service-7754cbb779-z9jkk/go-service] {"time":"2026-12-27T21:04:47.676278059Z","level":"INFO","msg":"anomaly","sequence":285980,"rps":1253.6630420464312,"z":17.98466387809874}
+[pod/go-service-7754cbb779-z9jkk/go-service] {"time":"2026-12-27T21:04:47.766829387Z","level":"INFO","msg":"anomaly","sequence":286088,"rps":1254.961682200355,"z":18.088527396545956}
+[pod/go-service-7754cbb779-z9jkk/go-service] {"time":"2026-12-27T21:04:47.857160359Z","level":"INFO","msg":"anomaly","sequence":286197,"rps":1237.3373123156243,"z":16.69016328009643}
+[pod/go-service-7754cbb779-z9jkk/go-service] {"time":"2026-12-27T21:04:48.89695838Z","level":"INFO","msg":"anomaly","sequence":287450,"rps":1235.462553088832,"z":16.968070527566347}
+[pod/go-service-7754cbb779-z9jkk/go-service] {"time":"2026-12-27T21:04:49.746914528Z","level":"INFO","msg":"anomaly","sequence":288470,"rps":1249.1741438482609,"z":17.967576040302546}
+[pod/go-service-7754cbb779-z9jkk/go-service] {"time":"2026-12-27T21:04:49.936928711Z","level":"INFO","msg":"anomaly","sequence":288693,"rps":1264.7381374014744,"z":18.834892048697384}
+[pod/go-service-7754cbb779-z9jkk/go-service] {"time":"2026-12-27T21:04:51.067265329Z","level":"INFO","msg":"anomaly","sequence":290052,"rps":1245.3241666192337,"z":17.145580536157322}
+[pod/go-service-7754cbb779-z9jkk/go-service] {"time":"2026-12-27T21:04:51.346377194Z","level":"INFO","msg":"anomaly","sequence":290386,"rps":1232.4684300702825,"z":16.436805411612298}
+[pod/go-service-7754cbb779-z9jkk/go-service] {"time":"2026-12-27T21:04:52.006827335Z","level":"INFO","msg":"anomaly","sequence":291181,"rps":1233.486806532591,"z":16.446932417250746}
+[pod/go-service-7754cbb779-z9jkk/go-service] {"time":"2026-12-27T21:04:52.096971897Z","level":"INFO","msg":"anomaly","sequence":291282,"rps":1269.7299024590468,"z":19.56007755255742}
+[pod/go-service-7754cbb779-z9jkk/go-service] {"time":"2026-12-27T21:04:52.47702389Z","level":"INFO","msg":"anomaly","sequence":291744,"rps":1249.9150561218623,"z":17.825500127175662}
+[pod/go-service-7754cbb779-z9jkk/go-service] {"time":"2026-12-27T21:04:52.566549021Z","level":"INFO","msg":"anomaly","sequence":291852,"rps":1258.503244003623,"z":18.350157820711384}
+[pod/go-service-7754cbb779-z9jkk/go-service] {"time":"2026-12-27T21:04:53.228131362Z","level":"INFO","msg":"anomaly","sequence":292637,"rps":1256.7037748106734,"z":18.095304014650395}
+[pod/go-service-7754cbb779-z9jkk/go-service] {"time":"2026-12-27T21:04:53.327300479Z","level":"INFO","msg":"anomaly","sequence":292767,"rps":1235.9814165813257,"z":16.746241273617784}
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES             SELECTOR
+deployment.apps/go-service   5/5     5            5           20m   go-service   go-service:1.0.0   app=go-service
+
+NAME                              READY   STATUS    RESTARTS   AGE     IP            NODE       NOMINATED NODE   READINESS GATES
+pod/go-service-7754cbb779-7kxmg   1/1     Running   0          20m     10.244.0.18   minikube   <none>           <none>
+pod/go-service-7754cbb779-b8dkv   1/1     Running   0          5m18s   10.244.0.22   minikube   <none>           <none>
+pod/go-service-7754cbb779-k6nrq   1/1     Running   0          20m     10.244.0.19   minikube   <none>           <none>
+pod/go-service-7754cbb779-v4zvd   1/1     Running   0          6m18s   10.244.0.20   minikube   <none>           <none>
+pod/go-service-7754cbb779-z9jkk   1/1     Running   0          5m18s   10.244.0.21   minikube   <none>           <none>
+pod/redis-master-0                1/1     Running   0          21m     10.244.0.17   minikube   <none>           <none>
+
+NAME                                             REFERENCE               TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/go-service   Deployment/go-service   cpu: 221%/70%   2         5         5          20m
+{
+  "mode": "cache",
+  "target_rps": 500,
+  "scheduled": 7500,
+  "started": 7500,
+  "successful": 7500,
+  "failed": 0,
+  "dropped": 0,
+  "duration_seconds": 15.001551085,
+  "successful_rps": 499.94830251247987,
+  "success_pct_of_scheduled": 100,
+  "mean_ms": 1.6621423894666665,
+  "p50_ms": 1.591674,
+  "p95_ms": 2.077337,
+  "p99_ms": 2.579249,
+  "statuses": {
+    "200": 7500
+  }
+}
+{
+  "mode": "bypass",
+  "target_rps": 500,
+  "scheduled": 7500,
+  "started": 7500,
+  "successful": 7500,
+  "failed": 0,
+  "dropped": 0,
+  "duration_seconds": 15.002604208,
+  "successful_rps": 499.913208134938,
+  "success_pct_of_scheduled": 100,
+  "mean_ms": 1.8068232716000001,
+  "p50_ms": 1.7720850000000001,
+  "p95_ms": 2.2531280000000002,
+  "p99_ms": 2.5660779999999996,
+  "statuses": {
+    "200": 7500
+  }
+}

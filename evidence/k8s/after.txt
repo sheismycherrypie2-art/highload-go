@@ -1,0 +1,13 @@
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES             SELECTOR
+deployment.apps/go-service   5/5     5            5           20m   go-service   go-service:1.0.0   app=go-service
+
+NAME                              READY   STATUS    RESTARTS   AGE     IP            NODE       NOMINATED NODE   READINESS GATES
+pod/go-service-7754cbb779-7kxmg   1/1     Running   0          20m     10.244.0.18   minikube   <none>           <none>
+pod/go-service-7754cbb779-b8dkv   1/1     Running   0          5m18s   10.244.0.22   minikube   <none>           <none>
+pod/go-service-7754cbb779-k6nrq   1/1     Running   0          20m     10.244.0.19   minikube   <none>           <none>
+pod/go-service-7754cbb779-v4zvd   1/1     Running   0          6m18s   10.244.0.20   minikube   <none>           <none>
+pod/go-service-7754cbb779-z9jkk   1/1     Running   0          5m18s   10.244.0.21   minikube   <none>           <none>
+pod/redis-master-0                1/1     Running   0          21m     10.244.0.17   minikube   <none>           <none>
+
+NAME                                             REFERENCE               TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/go-service   Deployment/go-service   cpu: 221%/70%   2         5         5          20m

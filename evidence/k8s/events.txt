@@ -1,0 +1,41 @@
+LAST SEEN   TYPE      REASON                         OBJECT                               MESSAGE
+21m         Normal    Scheduled                      pod/redis-master-0                   Successfully assigned highload/redis-master-0 to minikube
+21m         Normal    SuccessfulCreate               statefulset/redis-master             Create Pod redis-master-0 in StatefulSet redis-master successful
+21m         Normal    NoPods                         poddisruptionbudget/redis-master     No matching pods found
+21m         Normal    Pulling                        pod/redis-master-0                   Pulling image "registry-1.docker.io/bitnami/redis:latest"
+21m         Normal    Started                        pod/redis-master-0                   Container started
+21m         Normal    Created                        pod/redis-master-0                   Container created
+21m         Normal    Pulled                         pod/redis-master-0                   Successfully pulled image "registry-1.docker.io/bitnami/redis:latest" in 4.23s (4.23s including waiting). Image size: 49908245 bytes.
+20m         Normal    SuccessfulCreate               replicaset/go-service-7754cbb779     Created pod: go-service-7754cbb779-7kxmg
+20m         Normal    Created                        pod/go-service-7754cbb779-7kxmg      Container created
+20m         Normal    Pulled                         pod/go-service-7754cbb779-k6nrq      Container image "go-service:1.0.0" already present on machine and can be accessed by the pod
+20m         Normal    Created                        pod/go-service-7754cbb779-k6nrq      Container created
+20m         Normal    Started                        pod/go-service-7754cbb779-k6nrq      Container started
+20m         Normal    Scheduled                      pod/go-service-7754cbb779-7kxmg      Successfully assigned highload/go-service-7754cbb779-7kxmg to minikube
+20m         Normal    Scheduled                      pod/go-service-7754cbb779-k6nrq      Successfully assigned highload/go-service-7754cbb779-k6nrq to minikube
+20m         Normal    Started                        pod/go-service-7754cbb779-7kxmg      Container started
+20m         Normal    ScalingReplicaSet              deployment/go-service                Scaled up replica set go-service-7754cbb779 from 0 to 2
+20m         Normal    Pulled                         pod/go-service-7754cbb779-7kxmg      Container image "go-service:1.0.0" already present on machine and can be accessed by the pod
+20m         Normal    SuccessfulCreate               replicaset/go-service-7754cbb779     Created pod: go-service-7754cbb779-k6nrq
+19m         Warning   FailedComputeMetricsReplicas   horizontalpodautoscaler/go-service   invalid metrics (1 invalid out of 1), first error is: failed to get cpu resource metric value: failed to get cpu utilization: unable to get metrics for resource cpu: no metrics returned from resource metrics API
+19m         Warning   FailedGetResourceMetric        horizontalpodautoscaler/go-service   failed to get cpu utilization: unable to get metrics for resource cpu: no metrics returned from resource metrics API
+19m         Normal    Sync                           ingress/go-service                   Scheduled for sync
+6m18s       Normal    Pulled                         pod/go-service-7754cbb779-v4zvd      Container image "go-service:1.0.0" already present on machine and can be accessed by the pod
+6m18s       Normal    SuccessfulCreate               replicaset/go-service-7754cbb779     Created pod: go-service-7754cbb779-v4zvd
+6m18s       Normal    SuccessfulRescale              horizontalpodautoscaler/go-service   New size: 3; reason: cpu resource utilization (percentage of request) above target
+6m18s       Normal    ScalingReplicaSet              deployment/go-service                Scaled up replica set go-service-7754cbb779 from 2 to 3
+6m18s       Normal    Started                        pod/go-service-7754cbb779-v4zvd      Container started
+6m18s       Normal    Created                        pod/go-service-7754cbb779-v4zvd      Container created
+6m18s       Normal    Scheduled                      pod/go-service-7754cbb779-v4zvd      Successfully assigned highload/go-service-7754cbb779-v4zvd to minikube
+5m18s       Normal    SuccessfulCreate               replicaset/go-service-7754cbb779     Created pod: go-service-7754cbb779-b8dkv
+5m18s       Normal    SuccessfulCreate               replicaset/go-service-7754cbb779     Created pod: go-service-7754cbb779-z9jkk
+5m18s       Normal    Started                        pod/go-service-7754cbb779-z9jkk      Container started
+5m18s       Normal    SuccessfulRescale              horizontalpodautoscaler/go-service   New size: 5; reason: cpu resource utilization (percentage of request) above target
+5m18s       Normal    ScalingReplicaSet              deployment/go-service                Scaled up replica set go-service-7754cbb779 from 3 to 5
+5m18s       Normal    Started                        pod/go-service-7754cbb779-b8dkv      Container started
+5m18s       Normal    Created                        pod/go-service-7754cbb779-b8dkv      Container created
+5m18s       Normal    Pulled                         pod/go-service-7754cbb779-b8dkv      Container image "go-service:1.0.0" already present on machine and can be accessed by the pod
+5m18s       Normal    Scheduled                      pod/go-service-7754cbb779-b8dkv      Successfully assigned highload/go-service-7754cbb779-b8dkv to minikube
+5m18s       Normal    Created                        pod/go-service-7754cbb779-z9jkk      Container created
+5m18s       Normal    Pulled                         pod/go-service-7754cbb779-z9jkk      Container image "go-service:1.0.0" already present on machine and can be accessed by the pod
+5m18s       Normal    Scheduled                      pod/go-service-7754cbb779-z9jkk      Successfully assigned highload/go-service-7754cbb779-z9jkk to minikube

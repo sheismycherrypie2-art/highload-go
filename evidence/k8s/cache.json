@@ -1,0 +1,19 @@
+{
+  "mode": "cache",
+  "target_rps": 500,
+  "scheduled": 7500,
+  "started": 7500,
+  "successful": 7500,
+  "failed": 0,
+  "dropped": 0,
+  "duration_seconds": 15.001551085,
+  "successful_rps": 499.94830251247987,
+  "success_pct_of_scheduled": 100,
+  "mean_ms": 1.6621423894666665,
+  "p50_ms": 1.591674,
+  "p95_ms": 2.077337,
+  "p99_ms": 2.579249,
+  "statuses": {
+    "200": 7500
+  }
+}

@@ -1,0 +1,20 @@
+architecture: standalone
+auth:
+  enabled: true
+master:
+  persistence:
+    enabled: false
+  resources:
+    requests:
+      cpu: 50m
+      memory: 96Mi
+    limits:
+      cpu: 500m
+      memory: 256Mi
+commonConfiguration: |-
+  appendonly no
+  save ""
+  maxmemory 64mb
+  maxmemory-policy volatile-lru
+metrics:
+  enabled: false

@@ -1,0 +1,58 @@
+START CACHE COMPARISON 2026-12-27T13:07:12Z
+{
+  "mode": "cache",
+  "target_rps": 500,
+  "scheduled": 7500,
+  "started": 7500,
+  "successful": 7500,
+  "failed": 0,
+  "dropped": 0,
+  "duration_seconds": 15.007522238,
+  "successful_rps": 499.74938441267295,
+  "success_pct_of_scheduled": 100,
+  "mean_ms": 1.1465960702666655,
+  "p50_ms": 0.656524,
+  "p95_ms": 2.58447,
+  "p99_ms": 7.460414,
+  "statuses": {
+    "200": 7500
+  }
+}
+{
+  "mode": "bypass",
+  "target_rps": 500,
+  "scheduled": 7500,
+  "started": 7500,
+  "successful": 7500,
+  "failed": 0,
+  "dropped": 0,
+  "duration_seconds": 15.001165137,
+  "successful_rps": 499.96116511653065,
+  "success_pct_of_scheduled": 100,
+  "mean_ms": 1.6403631709333384,
+  "p50_ms": 0.879842,
+  "p95_ms": 3.097922,
+  "p99_ms": 15.652935999999999,
+  "statuses": {
+    "200": 7500
+  }
+}
+{
+  "mode": "cache",
+  "target_rps": 500,
+  "scheduled": 7500,
+  "started": 7500,
+  "successful": 7500,
+  "failed": 0,
+  "dropped": 0,
+  "duration_seconds": 15.001833282,
+  "successful_rps": 499.9388980678048,
+  "success_pct_of_scheduled": 100,
+  "mean_ms": 1.1484806256000044,
+  "p50_ms": 0.642397,
+  "p95_ms": 2.5026089999999996,
+  "p99_ms": 11.751722,
+  "statuses": {
+    "200": 7500
+  }
+}

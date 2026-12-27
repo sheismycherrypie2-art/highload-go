@@ -1,0 +1,19 @@
+{
+  "mode": "bypass",
+  "target_rps": 500,
+  "scheduled": 7500,
+  "started": 7500,
+  "successful": 7500,
+  "failed": 0,
+  "dropped": 0,
+  "duration_seconds": 15.002604208,
+  "successful_rps": 499.913208134938,
+  "success_pct_of_scheduled": 100,
+  "mean_ms": 1.8068232716000001,
+  "p50_ms": 1.7720850000000001,
+  "p95_ms": 2.2531280000000002,
+  "p99_ms": 2.5660779999999996,
+  "statuses": {
+    "200": 7500
+  }
+}

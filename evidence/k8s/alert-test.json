@@ -1,0 +1,19 @@
+{
+  "mode": "ingest",
+  "target_rps": 100,
+  "scheduled": 6000,
+  "started": 6000,
+  "successful": 6000,
+  "failed": 0,
+  "dropped": 0,
+  "duration_seconds": 60.00306894,
+  "successful_rps": 99.99488536160864,
+  "success_pct_of_scheduled": 100,
+  "mean_ms": 2.0617716036666653,
+  "p50_ms": 1.9961430000000002,
+  "p95_ms": 2.748314,
+  "p99_ms": 3.1197719999999998,
+  "statuses": {
+    "200": 6000
+  }
+}

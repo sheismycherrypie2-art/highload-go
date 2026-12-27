@@ -1,0 +1,9 @@
+groups:
+  - name: highload
+    rules:
+      - alert: HighAnomalyRate
+        expr: sum(increase(service_anomalies_total[1m])) > 5
+        labels:
+          severity: warning
+        annotations:
+          summary: "More than five anomalies per minute"

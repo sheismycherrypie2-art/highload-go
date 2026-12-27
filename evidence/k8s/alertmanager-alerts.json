@@ -1,0 +1,27 @@
+[
+    {
+        "annotations": {
+            "summary": "More than five anomalies per minute"
+        },
+        "endsAt": "2026-12-27T21:32:34.086Z",
+        "fingerprint": "4d596cb8ece5e5f4",
+        "receivers": [
+            {
+                "name": "default-receiver"
+            }
+        ],
+        "startsAt": "2026-12-27T21:27:29.086Z",
+        "status": {
+            "inhibitedBy": [],
+            "mutedBy": [],
+            "silencedBy": [],
+            "state": "active"
+        },
+        "updatedAt": "2026-12-27T21:28:34.089Z",
+        "generatorURL": "http://prometheus-server-74c9cf44c6-mhc6f:9090/graph?g0.expr=sum%28increase%28service_anomalies_total%7Bjob%3D%22highload-go%22%7D%5B1m%5D%29%29+%3E+5&g0.tab=1",
+        "labels": {
+            "alertname": "HighAnomalyRate",
+            "severity": "warning"
+        }
+    }
+]

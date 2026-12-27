@@ -1,0 +1,1713 @@
+2026-12-27T23:57:54+03:00
+NAME                                             REFERENCE               TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/go-service   Deployment/go-service   cpu: 2%/70%   2         5         2          13m
+
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/go-service   2/2     2            2           13m
+
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/go-service-7754cbb779-7kxmg   1/1     Running   0          13m
+pod/go-service-7754cbb779-k6nrq   1/1     Running   0          13m
+pod/redis-master-0                1/1     Running   0          14m
+NAME                          CPU(cores)   MEMORY(bytes)   
+go-service-7754cbb779-7kxmg   1m           8Mi             
+go-service-7754cbb779-k6nrq   1m           7Mi             
+redis-master-0                14m          4Mi             
+2026-12-27T23:57:59+03:00
+NAME                                             REFERENCE               TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/go-service   Deployment/go-service   cpu: 2%/70%   2         5         2          13m
+
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/go-service   2/2     2            2           13m
+
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/go-service-7754cbb779-7kxmg   1/1     Running   0          13m
+pod/go-service-7754cbb779-k6nrq   1/1     Running   0          13m
+pod/redis-master-0                1/1     Running   0          14m
+NAME                          CPU(cores)   MEMORY(bytes)   
+go-service-7754cbb779-7kxmg   1m           8Mi             
+go-service-7754cbb779-k6nrq   1m           7Mi             
+redis-master-0                14m          4Mi             
+2026-12-27T23:58:04+03:00
+NAME                                             REFERENCE               TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/go-service   Deployment/go-service   cpu: 2%/70%   2         5         2          13m
+
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/go-service   2/2     2            2           13m
+
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/go-service-7754cbb779-7kxmg   1/1     Running   0          13m
+pod/go-service-7754cbb779-k6nrq   1/1     Running   0          13m
+pod/redis-master-0                1/1     Running   0          14m
+NAME                          CPU(cores)   MEMORY(bytes)   
+go-service-7754cbb779-7kxmg   1m           8Mi             
+go-service-7754cbb779-k6nrq   1m           7Mi             
+redis-master-0                14m          4Mi             
+2026-12-27T23:58:09+03:00
+NAME                                             REFERENCE               TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/go-service   Deployment/go-service   cpu: 2%/70%   2         5         2          13m
+
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/go-service   2/2     2            2           13m
+
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/go-service-7754cbb779-7kxmg   1/1     Running   0          13m
+pod/go-service-7754cbb779-k6nrq   1/1     Running   0          13m
+pod/redis-master-0                1/1     Running   0          14m
+NAME                          CPU(cores)   MEMORY(bytes)   
+go-service-7754cbb779-7kxmg   1m           8Mi             
+go-service-7754cbb779-k6nrq   1m           7Mi             
+redis-master-0                14m          4Mi             
+2026-12-27T23:58:15+03:00
+NAME                                             REFERENCE               TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/go-service   Deployment/go-service   cpu: 2%/70%   2         5         2          13m
+
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/go-service   2/2     2            2           13m
+
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/go-service-7754cbb779-7kxmg   1/1     Running   0          13m
+pod/go-service-7754cbb779-k6nrq   1/1     Running   0          13m
+pod/redis-master-0                1/1     Running   0          15m
+NAME                          CPU(cores)   MEMORY(bytes)   
+go-service-7754cbb779-7kxmg   1m           8Mi             
+go-service-7754cbb779-k6nrq   1m           7Mi             
+redis-master-0                14m          4Mi             
+2026-12-27T23:58:20+03:00
+NAME                                             REFERENCE               TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/go-service   Deployment/go-service   cpu: 2%/70%   2         5         2          13m
+
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/go-service   2/2     2            2           13m
+
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/go-service-7754cbb779-7kxmg   1/1     Running   0          13m
+pod/go-service-7754cbb779-k6nrq   1/1     Running   0          13m
+pod/redis-master-0                1/1     Running   0          15m
+NAME                          CPU(cores)   MEMORY(bytes)   
+go-service-7754cbb779-7kxmg   1m           8Mi             
+go-service-7754cbb779-k6nrq   1m           7Mi             
+redis-master-0                14m          4Mi             
+2026-12-27T23:58:25+03:00
+NAME                                             REFERENCE               TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/go-service   Deployment/go-service   cpu: 2%/70%   2         5         2          13m
+
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/go-service   2/2     2            2           13m
+
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/go-service-7754cbb779-7kxmg   1/1     Running   0          13m
+pod/go-service-7754cbb779-k6nrq   1/1     Running   0          13m
+pod/redis-master-0                1/1     Running   0          15m
+NAME                          CPU(cores)   MEMORY(bytes)   
+go-service-7754cbb779-7kxmg   1m           8Mi             
+go-service-7754cbb779-k6nrq   1m           7Mi             
+redis-master-0                14m          4Mi             
+2026-12-27T23:58:30+03:00
+NAME                                             REFERENCE               TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/go-service   Deployment/go-service   cpu: 2%/70%   2         5         2          13m
+
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/go-service   2/2     2            2           13m
+
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/go-service-7754cbb779-7kxmg   1/1     Running   0          13m
+pod/go-service-7754cbb779-k6nrq   1/1     Running   0          13m
+pod/redis-master-0                1/1     Running   0          15m
+NAME                          CPU(cores)   MEMORY(bytes)   
+go-service-7754cbb779-7kxmg   48m          8Mi             
+go-service-7754cbb779-k6nrq   48m          8Mi             
+redis-master-0                35m          4Mi             
+2026-12-27T23:58:35+03:00
+NAME                                             REFERENCE               TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/go-service   Deployment/go-service   cpu: 2%/70%   2         5         2          14m
+
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/go-service   2/2     2            2           14m
+
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/go-service-7754cbb779-7kxmg   1/1     Running   0          14m
+pod/go-service-7754cbb779-k6nrq   1/1     Running   0          14m
+pod/redis-master-0                1/1     Running   0          15m
+NAME                          CPU(cores)   MEMORY(bytes)   
+go-service-7754cbb779-7kxmg   48m          8Mi             
+go-service-7754cbb779-k6nrq   48m          8Mi             
+redis-master-0                35m          4Mi             
+2026-12-27T23:58:40+03:00
+NAME                                             REFERENCE               TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/go-service   Deployment/go-service   cpu: 96%/70%   2         5         2          14m
+
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/go-service   3/3     3            3           14m
+
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/go-service-7754cbb779-7kxmg   1/1     Running   0          14m
+pod/go-service-7754cbb779-k6nrq   1/1     Running   0          14m
+pod/go-service-7754cbb779-v4zvd   1/1     Running   0          5s
+pod/redis-master-0                1/1     Running   0          15m
+NAME                          CPU(cores)   MEMORY(bytes)   
+go-service-7754cbb779-7kxmg   48m          8Mi             
+go-service-7754cbb779-k6nrq   48m          8Mi             
+redis-master-0                35m          4Mi             
+2026-12-27T23:58:46+03:00
+NAME                                             REFERENCE               TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/go-service   Deployment/go-service   cpu: 96%/70%   2         5         2          14m
+
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/go-service   3/3     3            3           14m
+
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/go-service-7754cbb779-7kxmg   1/1     Running   0          14m
+pod/go-service-7754cbb779-k6nrq   1/1     Running   0          14m
+pod/go-service-7754cbb779-v4zvd   1/1     Running   0          10s
+pod/redis-master-0                1/1     Running   0          15m
+NAME                          CPU(cores)   MEMORY(bytes)   
+go-service-7754cbb779-7kxmg   48m          8Mi             
+go-service-7754cbb779-k6nrq   48m          8Mi             
+redis-master-0                35m          4Mi             
+2026-12-27T23:58:51+03:00
+NAME                                             REFERENCE               TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/go-service   Deployment/go-service   cpu: 96%/70%   2         5         3          14m
+
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/go-service   3/3     3            3           14m
+
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/go-service-7754cbb779-7kxmg   1/1     Running   0          14m
+pod/go-service-7754cbb779-k6nrq   1/1     Running   0          14m
+pod/go-service-7754cbb779-v4zvd   1/1     Running   0          15s
+pod/redis-master-0                1/1     Running   0          15m
+NAME                          CPU(cores)   MEMORY(bytes)   
+go-service-7754cbb779-7kxmg   48m          8Mi             
+go-service-7754cbb779-k6nrq   48m          8Mi             
+redis-master-0                35m          4Mi             
+2026-12-27T23:58:56+03:00
+NAME                                             REFERENCE               TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/go-service   Deployment/go-service   cpu: 96%/70%   2         5         3          14m
+
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/go-service   3/3     3            3           14m
+
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/go-service-7754cbb779-7kxmg   1/1     Running   0          14m
+pod/go-service-7754cbb779-k6nrq   1/1     Running   0          14m
+pod/go-service-7754cbb779-v4zvd   1/1     Running   0          20s
+pod/redis-master-0                1/1     Running   0          15m
+NAME                          CPU(cores)   MEMORY(bytes)   
+go-service-7754cbb779-7kxmg   48m          8Mi             
+go-service-7754cbb779-k6nrq   48m          8Mi             
+redis-master-0                35m          4Mi             
+2026-12-27T23:59:01+03:00
+NAME                                             REFERENCE               TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/go-service   Deployment/go-service   cpu: 96%/70%   2         5         3          14m
+
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/go-service   3/3     3            3           14m
+
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/go-service-7754cbb779-7kxmg   1/1     Running   0          14m
+pod/go-service-7754cbb779-k6nrq   1/1     Running   0          14m
+pod/go-service-7754cbb779-v4zvd   1/1     Running   0          25s
+pod/redis-master-0                1/1     Running   0          15m
+NAME                          CPU(cores)   MEMORY(bytes)   
+go-service-7754cbb779-7kxmg   48m          8Mi             
+go-service-7754cbb779-k6nrq   48m          8Mi             
+redis-master-0                35m          4Mi             
+2026-12-27T23:59:06+03:00
+NAME                                             REFERENCE               TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/go-service   Deployment/go-service   cpu: 96%/70%   2         5         3          14m
+
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/go-service   3/3     3            3           14m
+
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/go-service-7754cbb779-7kxmg   1/1     Running   0          14m
+pod/go-service-7754cbb779-k6nrq   1/1     Running   0          14m
+pod/go-service-7754cbb779-v4zvd   1/1     Running   0          30s
+pod/redis-master-0                1/1     Running   0          15m
+NAME                          CPU(cores)   MEMORY(bytes)   
+go-service-7754cbb779-7kxmg   48m          8Mi             
+go-service-7754cbb779-k6nrq   48m          8Mi             
+redis-master-0                35m          4Mi             
+2026-12-27T23:59:11+03:00
+NAME                                             REFERENCE               TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/go-service   Deployment/go-service   cpu: 96%/70%   2         5         3          14m
+
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/go-service   3/3     3            3           14m
+
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/go-service-7754cbb779-7kxmg   1/1     Running   0          14m
+pod/go-service-7754cbb779-k6nrq   1/1     Running   0          14m
+pod/go-service-7754cbb779-v4zvd   1/1     Running   0          36s
+pod/redis-master-0                1/1     Running   0          16m
+NAME                          CPU(cores)   MEMORY(bytes)   
+go-service-7754cbb779-7kxmg   48m          8Mi             
+go-service-7754cbb779-k6nrq   48m          8Mi             
+redis-master-0                35m          4Mi             
+2026-12-27T23:59:17+03:00
+NAME                                             REFERENCE               TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/go-service   Deployment/go-service   cpu: 96%/70%   2         5         3          14m
+
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/go-service   3/3     3            3           14m
+
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/go-service-7754cbb779-7kxmg   1/1     Running   0          14m
+pod/go-service-7754cbb779-k6nrq   1/1     Running   0          14m
+pod/go-service-7754cbb779-v4zvd   1/1     Running   0          41s
+pod/redis-master-0                1/1     Running   0          16m
+NAME                          CPU(cores)   MEMORY(bytes)   
+go-service-7754cbb779-7kxmg   48m          8Mi             
+go-service-7754cbb779-k6nrq   48m          8Mi             
+redis-master-0                35m          4Mi             
+2026-12-27T23:59:22+03:00
+NAME                                             REFERENCE               TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/go-service   Deployment/go-service   cpu: 96%/70%   2         5         3          14m
+
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/go-service   3/3     3            3           14m
+
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/go-service-7754cbb779-7kxmg   1/1     Running   0          14m
+pod/go-service-7754cbb779-k6nrq   1/1     Running   0          14m
+pod/go-service-7754cbb779-v4zvd   1/1     Running   0          46s
+pod/redis-master-0                1/1     Running   0          16m
+NAME                          CPU(cores)   MEMORY(bytes)   
+go-service-7754cbb779-7kxmg   48m          8Mi             
+go-service-7754cbb779-k6nrq   48m          8Mi             
+redis-master-0                35m          4Mi             
+2026-12-27T23:59:27+03:00
+NAME                                             REFERENCE               TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/go-service   Deployment/go-service   cpu: 96%/70%   2         5         3          14m
+
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/go-service   3/3     3            3           14m
+
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/go-service-7754cbb779-7kxmg   1/1     Running   0          14m
+pod/go-service-7754cbb779-k6nrq   1/1     Running   0          14m
+pod/go-service-7754cbb779-v4zvd   1/1     Running   0          51s
+pod/redis-master-0                1/1     Running   0          16m
+NAME                          CPU(cores)   MEMORY(bytes)   
+go-service-7754cbb779-7kxmg   48m          8Mi             
+go-service-7754cbb779-k6nrq   48m          8Mi             
+redis-master-0                35m          4Mi             
+2026-12-27T23:59:32+03:00
+NAME                                             REFERENCE               TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/go-service   Deployment/go-service   cpu: 96%/70%   2         5         3          14m
+
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/go-service   3/3     3            3           14m
+
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/go-service-7754cbb779-7kxmg   1/1     Running   0          14m
+pod/go-service-7754cbb779-k6nrq   1/1     Running   0          14m
+pod/go-service-7754cbb779-v4zvd   1/1     Running   0          56s
+pod/redis-master-0                1/1     Running   0          16m
+NAME                          CPU(cores)   MEMORY(bytes)   
+go-service-7754cbb779-7kxmg   107m         9Mi             
+go-service-7754cbb779-k6nrq   103m         8Mi             
+go-service-7754cbb779-v4zvd   81m          8Mi             
+redis-master-0                66m          4Mi             
+2026-12-27T23:59:37+03:00
+NAME                                             REFERENCE               TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/go-service   Deployment/go-service   cpu: 210%/70%   2         5         3          15m
+
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/go-service   5/5     5            5           15m
+
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/go-service-7754cbb779-7kxmg   1/1     Running   0          15m
+pod/go-service-7754cbb779-b8dkv   1/1     Running   0          1s
+pod/go-service-7754cbb779-k6nrq   1/1     Running   0          15m
+pod/go-service-7754cbb779-v4zvd   1/1     Running   0          61s
+pod/go-service-7754cbb779-z9jkk   1/1     Running   0          1s
+pod/redis-master-0                1/1     Running   0          16m
+NAME                          CPU(cores)   MEMORY(bytes)   
+go-service-7754cbb779-7kxmg   107m         9Mi             
+go-service-7754cbb779-k6nrq   103m         8Mi             
+go-service-7754cbb779-v4zvd   81m          8Mi             
+redis-master-0                66m          4Mi             
+2026-12-27T23:59:43+03:00
+NAME                                             REFERENCE               TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/go-service   Deployment/go-service   cpu: 210%/70%   2         5         3          15m
+
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/go-service   5/5     5            5           15m
+
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/go-service-7754cbb779-7kxmg   1/1     Running   0          15m
+pod/go-service-7754cbb779-b8dkv   1/1     Running   0          7s
+pod/go-service-7754cbb779-k6nrq   1/1     Running   0          15m
+pod/go-service-7754cbb779-v4zvd   1/1     Running   0          67s
+pod/go-service-7754cbb779-z9jkk   1/1     Running   0          7s
+pod/redis-master-0                1/1     Running   0          16m
+NAME                          CPU(cores)   MEMORY(bytes)   
+go-service-7754cbb779-7kxmg   107m         9Mi             
+go-service-7754cbb779-k6nrq   103m         8Mi             
+go-service-7754cbb779-v4zvd   81m          8Mi             
+redis-master-0                66m          4Mi             
+2026-12-27T23:59:48+03:00
+NAME                                             REFERENCE               TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/go-service   Deployment/go-service   cpu: 210%/70%   2         5         3          15m
+
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/go-service   5/5     5            5           15m
+
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/go-service-7754cbb779-7kxmg   1/1     Running   0          15m
+pod/go-service-7754cbb779-b8dkv   1/1     Running   0          12s
+pod/go-service-7754cbb779-k6nrq   1/1     Running   0          15m
+pod/go-service-7754cbb779-v4zvd   1/1     Running   0          72s
+pod/go-service-7754cbb779-z9jkk   1/1     Running   0          12s
+pod/redis-master-0                1/1     Running   0          16m
+NAME                          CPU(cores)   MEMORY(bytes)   
+go-service-7754cbb779-7kxmg   107m         9Mi             
+go-service-7754cbb779-k6nrq   103m         8Mi             
+go-service-7754cbb779-v4zvd   81m          8Mi             
+redis-master-0                66m          4Mi             
+2026-12-27T23:59:53+03:00
+NAME                                             REFERENCE               TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/go-service   Deployment/go-service   cpu: 210%/70%   2         5         5          15m
+
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/go-service   5/5     5            5           15m
+
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/go-service-7754cbb779-7kxmg   1/1     Running   0          15m
+pod/go-service-7754cbb779-b8dkv   1/1     Running   0          17s
+pod/go-service-7754cbb779-k6nrq   1/1     Running   0          15m
+pod/go-service-7754cbb779-v4zvd   1/1     Running   0          77s
+pod/go-service-7754cbb779-z9jkk   1/1     Running   0          17s
+pod/redis-master-0                1/1     Running   0          16m
+NAME                          CPU(cores)   MEMORY(bytes)   
+go-service-7754cbb779-7kxmg   107m         9Mi             
+go-service-7754cbb779-k6nrq   103m         8Mi             
+go-service-7754cbb779-v4zvd   81m          8Mi             
+redis-master-0                66m          4Mi             
+2026-12-27T23:59:58+03:00
+NAME                                             REFERENCE               TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/go-service   Deployment/go-service   cpu: 210%/70%   2         5         5          15m
+
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/go-service   5/5     5            5           15m
+
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/go-service-7754cbb779-7kxmg   1/1     Running   0          15m
+pod/go-service-7754cbb779-b8dkv   1/1     Running   0          22s
+pod/go-service-7754cbb779-k6nrq   1/1     Running   0          15m
+pod/go-service-7754cbb779-v4zvd   1/1     Running   0          82s
+pod/go-service-7754cbb779-z9jkk   1/1     Running   0          22s
+pod/redis-master-0                1/1     Running   0          16m
+NAME                          CPU(cores)   MEMORY(bytes)   
+go-service-7754cbb779-7kxmg   107m         9Mi             
+go-service-7754cbb779-k6nrq   103m         8Mi             
+go-service-7754cbb779-v4zvd   81m          8Mi             
+redis-master-0                66m          4Mi             
+2026-12-28T00:00:03+03:00
+NAME                                             REFERENCE               TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/go-service   Deployment/go-service   cpu: 210%/70%   2         5         5          15m
+
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/go-service   5/5     5            5           15m
+
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/go-service-7754cbb779-7kxmg   1/1     Running   0          15m
+pod/go-service-7754cbb779-b8dkv   1/1     Running   0          27s
+pod/go-service-7754cbb779-k6nrq   1/1     Running   0          15m
+pod/go-service-7754cbb779-v4zvd   1/1     Running   0          87s
+pod/go-service-7754cbb779-z9jkk   1/1     Running   0          27s
+pod/redis-master-0                1/1     Running   0          16m
+NAME                          CPU(cores)   MEMORY(bytes)   
+go-service-7754cbb779-7kxmg   107m         9Mi             
+go-service-7754cbb779-k6nrq   103m         8Mi             
+go-service-7754cbb779-v4zvd   81m          8Mi             
+redis-master-0                66m          4Mi             
+2026-12-28T00:00:08+03:00
+NAME                                             REFERENCE               TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/go-service   Deployment/go-service   cpu: 210%/70%   2         5         5          15m
+
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/go-service   5/5     5            5           15m
+
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/go-service-7754cbb779-7kxmg   1/1     Running   0          15m
+pod/go-service-7754cbb779-b8dkv   1/1     Running   0          32s
+pod/go-service-7754cbb779-k6nrq   1/1     Running   0          15m
+pod/go-service-7754cbb779-v4zvd   1/1     Running   0          92s
+pod/go-service-7754cbb779-z9jkk   1/1     Running   0          32s
+pod/redis-master-0                1/1     Running   0          16m
+NAME                          CPU(cores)   MEMORY(bytes)   
+go-service-7754cbb779-7kxmg   107m         9Mi             
+go-service-7754cbb779-k6nrq   103m         8Mi             
+go-service-7754cbb779-v4zvd   81m          8Mi             
+redis-master-0                66m          4Mi             
+2026-12-28T00:00:14+03:00
+NAME                                             REFERENCE               TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/go-service   Deployment/go-service   cpu: 210%/70%   2         5         5          15m
+
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/go-service   5/5     5            5           15m
+
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/go-service-7754cbb779-7kxmg   1/1     Running   0          15m
+pod/go-service-7754cbb779-b8dkv   1/1     Running   0          38s
+pod/go-service-7754cbb779-k6nrq   1/1     Running   0          15m
+pod/go-service-7754cbb779-v4zvd   1/1     Running   0          98s
+pod/go-service-7754cbb779-z9jkk   1/1     Running   0          38s
+pod/redis-master-0                1/1     Running   0          17m
+NAME                          CPU(cores)   MEMORY(bytes)   
+go-service-7754cbb779-7kxmg   107m         9Mi             
+go-service-7754cbb779-k6nrq   103m         8Mi             
+go-service-7754cbb779-v4zvd   81m          8Mi             
+redis-master-0                66m          4Mi             
+2026-12-28T00:00:19+03:00
+NAME                                             REFERENCE               TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/go-service   Deployment/go-service   cpu: 210%/70%   2         5         5          15m
+
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/go-service   5/5     5            5           15m
+
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/go-service-7754cbb779-7kxmg   1/1     Running   0          15m
+pod/go-service-7754cbb779-b8dkv   1/1     Running   0          43s
+pod/go-service-7754cbb779-k6nrq   1/1     Running   0          15m
+pod/go-service-7754cbb779-v4zvd   1/1     Running   0          103s
+pod/go-service-7754cbb779-z9jkk   1/1     Running   0          43s
+pod/redis-master-0                1/1     Running   0          17m
+NAME                          CPU(cores)   MEMORY(bytes)   
+go-service-7754cbb779-7kxmg   107m         9Mi             
+go-service-7754cbb779-k6nrq   103m         8Mi             
+go-service-7754cbb779-v4zvd   81m          8Mi             
+redis-master-0                66m          4Mi             
+2026-12-28T00:00:24+03:00
+NAME                                             REFERENCE               TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/go-service   Deployment/go-service   cpu: 210%/70%   2         5         5          15m
+
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/go-service   5/5     5            5           15m
+
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/go-service-7754cbb779-7kxmg   1/1     Running   0          15m
+pod/go-service-7754cbb779-b8dkv   1/1     Running   0          48s
+pod/go-service-7754cbb779-k6nrq   1/1     Running   0          15m
+pod/go-service-7754cbb779-v4zvd   1/1     Running   0          108s
+pod/go-service-7754cbb779-z9jkk   1/1     Running   0          48s
+pod/redis-master-0                1/1     Running   0          17m
+NAME                          CPU(cores)   MEMORY(bytes)   
+go-service-7754cbb779-7kxmg   107m         9Mi             
+go-service-7754cbb779-k6nrq   103m         8Mi             
+go-service-7754cbb779-v4zvd   81m          8Mi             
+redis-master-0                66m          4Mi             
+2026-12-28T00:00:29+03:00
+NAME                                             REFERENCE               TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/go-service   Deployment/go-service   cpu: 210%/70%   2         5         5          15m
+
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/go-service   5/5     5            5           15m
+
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/go-service-7754cbb779-7kxmg   1/1     Running   0          15m
+pod/go-service-7754cbb779-b8dkv   1/1     Running   0          53s
+pod/go-service-7754cbb779-k6nrq   1/1     Running   0          15m
+pod/go-service-7754cbb779-v4zvd   1/1     Running   0          113s
+pod/go-service-7754cbb779-z9jkk   1/1     Running   0          53s
+pod/redis-master-0                1/1     Running   0          17m
+NAME                          CPU(cores)   MEMORY(bytes)   
+go-service-7754cbb779-7kxmg   72m          9Mi             
+go-service-7754cbb779-b8dkv   51m          8Mi             
+go-service-7754cbb779-k6nrq   67m          8Mi             
+go-service-7754cbb779-v4zvd   72m          8Mi             
+go-service-7754cbb779-z9jkk   51m          8Mi             
+redis-master-0                66m          4Mi             
+2026-12-28T00:00:34+03:00
+NAME                                             REFERENCE               TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/go-service   Deployment/go-service   cpu: 210%/70%   2         5         5          15m
+
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/go-service   5/5     5            5           15m
+
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/go-service-7754cbb779-7kxmg   1/1     Running   0          15m
+pod/go-service-7754cbb779-b8dkv   1/1     Running   0          58s
+pod/go-service-7754cbb779-k6nrq   1/1     Running   0          15m
+pod/go-service-7754cbb779-v4zvd   1/1     Running   0          118s
+pod/go-service-7754cbb779-z9jkk   1/1     Running   0          58s
+pod/redis-master-0                1/1     Running   0          17m
+NAME                          CPU(cores)   MEMORY(bytes)   
+go-service-7754cbb779-7kxmg   72m          9Mi             
+go-service-7754cbb779-b8dkv   51m          8Mi             
+go-service-7754cbb779-k6nrq   67m          8Mi             
+go-service-7754cbb779-v4zvd   72m          8Mi             
+go-service-7754cbb779-z9jkk   51m          8Mi             
+redis-master-0                66m          4Mi             
+2026-12-28T00:00:39+03:00
+NAME                                             REFERENCE               TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/go-service   Deployment/go-service   cpu: 140%/70%   2         5         5          16m
+
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/go-service   5/5     5            5           16m
+
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/go-service-7754cbb779-7kxmg   1/1     Running   0          16m
+pod/go-service-7754cbb779-b8dkv   1/1     Running   0          63s
+pod/go-service-7754cbb779-k6nrq   1/1     Running   0          16m
+pod/go-service-7754cbb779-v4zvd   1/1     Running   0          2m3s
+pod/go-service-7754cbb779-z9jkk   1/1     Running   0          63s
+pod/redis-master-0                1/1     Running   0          17m
+NAME                          CPU(cores)   MEMORY(bytes)   
+go-service-7754cbb779-7kxmg   72m          9Mi             
+go-service-7754cbb779-b8dkv   51m          8Mi             
+go-service-7754cbb779-k6nrq   67m          8Mi             
+go-service-7754cbb779-v4zvd   72m          8Mi             
+go-service-7754cbb779-z9jkk   51m          8Mi             
+redis-master-0                66m          4Mi             
+2026-12-28T00:00:45+03:00
+NAME                                             REFERENCE               TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/go-service   Deployment/go-service   cpu: 140%/70%   2         5         5          16m
+
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/go-service   5/5     5            5           16m
+
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/go-service-7754cbb779-7kxmg   1/1     Running   0          16m
+pod/go-service-7754cbb779-b8dkv   1/1     Running   0          69s
+pod/go-service-7754cbb779-k6nrq   1/1     Running   0          16m
+pod/go-service-7754cbb779-v4zvd   1/1     Running   0          2m9s
+pod/go-service-7754cbb779-z9jkk   1/1     Running   0          69s
+pod/redis-master-0                1/1     Running   0          17m
+NAME                          CPU(cores)   MEMORY(bytes)   
+go-service-7754cbb779-7kxmg   72m          9Mi             
+go-service-7754cbb779-b8dkv   51m          8Mi             
+go-service-7754cbb779-k6nrq   67m          8Mi             
+go-service-7754cbb779-v4zvd   72m          8Mi             
+go-service-7754cbb779-z9jkk   51m          8Mi             
+redis-master-0                66m          4Mi             
+2026-12-28T00:00:50+03:00
+NAME                                             REFERENCE               TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/go-service   Deployment/go-service   cpu: 140%/70%   2         5         5          16m
+
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/go-service   5/5     5            5           16m
+
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/go-service-7754cbb779-7kxmg   1/1     Running   0          16m
+pod/go-service-7754cbb779-b8dkv   1/1     Running   0          74s
+pod/go-service-7754cbb779-k6nrq   1/1     Running   0          16m
+pod/go-service-7754cbb779-v4zvd   1/1     Running   0          2m14s
+pod/go-service-7754cbb779-z9jkk   1/1     Running   0          74s
+pod/redis-master-0                1/1     Running   0          17m
+NAME                          CPU(cores)   MEMORY(bytes)   
+go-service-7754cbb779-7kxmg   72m          9Mi             
+go-service-7754cbb779-b8dkv   51m          8Mi             
+go-service-7754cbb779-k6nrq   67m          8Mi             
+go-service-7754cbb779-v4zvd   72m          8Mi             
+go-service-7754cbb779-z9jkk   51m          8Mi             
+redis-master-0                66m          4Mi             
+2026-12-28T00:00:55+03:00
+NAME                                             REFERENCE               TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/go-service   Deployment/go-service   cpu: 140%/70%   2         5         5          16m
+
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/go-service   5/5     5            5           16m
+
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/go-service-7754cbb779-7kxmg   1/1     Running   0          16m
+pod/go-service-7754cbb779-b8dkv   1/1     Running   0          79s
+pod/go-service-7754cbb779-k6nrq   1/1     Running   0          16m
+pod/go-service-7754cbb779-v4zvd   1/1     Running   0          2m19s
+pod/go-service-7754cbb779-z9jkk   1/1     Running   0          79s
+pod/redis-master-0                1/1     Running   0          17m
+NAME                          CPU(cores)   MEMORY(bytes)   
+go-service-7754cbb779-7kxmg   72m          9Mi             
+go-service-7754cbb779-b8dkv   51m          8Mi             
+go-service-7754cbb779-k6nrq   67m          8Mi             
+go-service-7754cbb779-v4zvd   72m          8Mi             
+go-service-7754cbb779-z9jkk   51m          8Mi             
+redis-master-0                66m          4Mi             
+2026-12-28T00:01:00+03:00
+NAME                                             REFERENCE               TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/go-service   Deployment/go-service   cpu: 140%/70%   2         5         5          16m
+
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/go-service   5/5     5            5           16m
+
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/go-service-7754cbb779-7kxmg   1/1     Running   0          16m
+pod/go-service-7754cbb779-b8dkv   1/1     Running   0          84s
+pod/go-service-7754cbb779-k6nrq   1/1     Running   0          16m
+pod/go-service-7754cbb779-v4zvd   1/1     Running   0          2m24s
+pod/go-service-7754cbb779-z9jkk   1/1     Running   0          84s
+pod/redis-master-0                1/1     Running   0          17m
+NAME                          CPU(cores)   MEMORY(bytes)   
+go-service-7754cbb779-7kxmg   72m          9Mi             
+go-service-7754cbb779-b8dkv   51m          8Mi             
+go-service-7754cbb779-k6nrq   67m          8Mi             
+go-service-7754cbb779-v4zvd   72m          8Mi             
+go-service-7754cbb779-z9jkk   51m          8Mi             
+redis-master-0                66m          4Mi             
+2026-12-28T00:01:05+03:00
+NAME                                             REFERENCE               TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/go-service   Deployment/go-service   cpu: 140%/70%   2         5         5          16m
+
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/go-service   5/5     5            5           16m
+
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/go-service-7754cbb779-7kxmg   1/1     Running   0          16m
+pod/go-service-7754cbb779-b8dkv   1/1     Running   0          89s
+pod/go-service-7754cbb779-k6nrq   1/1     Running   0          16m
+pod/go-service-7754cbb779-v4zvd   1/1     Running   0          2m29s
+pod/go-service-7754cbb779-z9jkk   1/1     Running   0          89s
+pod/redis-master-0                1/1     Running   0          17m
+NAME                          CPU(cores)   MEMORY(bytes)   
+go-service-7754cbb779-7kxmg   72m          9Mi             
+go-service-7754cbb779-b8dkv   51m          8Mi             
+go-service-7754cbb779-k6nrq   67m          8Mi             
+go-service-7754cbb779-v4zvd   72m          8Mi             
+go-service-7754cbb779-z9jkk   51m          8Mi             
+redis-master-0                66m          4Mi             
+2026-12-28T00:01:10+03:00
+NAME                                             REFERENCE               TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/go-service   Deployment/go-service   cpu: 140%/70%   2         5         5          16m
+
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/go-service   5/5     5            5           16m
+
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/go-service-7754cbb779-7kxmg   1/1     Running   0          16m
+pod/go-service-7754cbb779-b8dkv   1/1     Running   0          95s
+pod/go-service-7754cbb779-k6nrq   1/1     Running   0          16m
+pod/go-service-7754cbb779-v4zvd   1/1     Running   0          2m35s
+pod/go-service-7754cbb779-z9jkk   1/1     Running   0          95s
+pod/redis-master-0                1/1     Running   0          18m
+NAME                          CPU(cores)   MEMORY(bytes)   
+go-service-7754cbb779-7kxmg   72m          9Mi             
+go-service-7754cbb779-b8dkv   51m          8Mi             
+go-service-7754cbb779-k6nrq   67m          8Mi             
+go-service-7754cbb779-v4zvd   72m          8Mi             
+go-service-7754cbb779-z9jkk   51m          8Mi             
+redis-master-0                66m          4Mi             
+2026-12-28T00:01:16+03:00
+NAME                                             REFERENCE               TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/go-service   Deployment/go-service   cpu: 140%/70%   2         5         5          16m
+
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/go-service   5/5     5            5           16m
+
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/go-service-7754cbb779-7kxmg   1/1     Running   0          16m
+pod/go-service-7754cbb779-b8dkv   1/1     Running   0          100s
+pod/go-service-7754cbb779-k6nrq   1/1     Running   0          16m
+pod/go-service-7754cbb779-v4zvd   1/1     Running   0          2m40s
+pod/go-service-7754cbb779-z9jkk   1/1     Running   0          100s
+pod/redis-master-0                1/1     Running   0          18m
+NAME                          CPU(cores)   MEMORY(bytes)   
+go-service-7754cbb779-7kxmg   72m          9Mi             
+go-service-7754cbb779-b8dkv   51m          8Mi             
+go-service-7754cbb779-k6nrq   67m          8Mi             
+go-service-7754cbb779-v4zvd   72m          8Mi             
+go-service-7754cbb779-z9jkk   51m          8Mi             
+redis-master-0                66m          4Mi             
+2026-12-28T00:01:21+03:00
+NAME                                             REFERENCE               TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/go-service   Deployment/go-service   cpu: 140%/70%   2         5         5          16m
+
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/go-service   5/5     5            5           16m
+
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/go-service-7754cbb779-7kxmg   1/1     Running   0          16m
+pod/go-service-7754cbb779-b8dkv   1/1     Running   0          105s
+pod/go-service-7754cbb779-k6nrq   1/1     Running   0          16m
+pod/go-service-7754cbb779-v4zvd   1/1     Running   0          2m45s
+pod/go-service-7754cbb779-z9jkk   1/1     Running   0          105s
+pod/redis-master-0                1/1     Running   0          18m
+NAME                          CPU(cores)   MEMORY(bytes)   
+go-service-7754cbb779-7kxmg   72m          9Mi             
+go-service-7754cbb779-b8dkv   51m          8Mi             
+go-service-7754cbb779-k6nrq   67m          8Mi             
+go-service-7754cbb779-v4zvd   72m          8Mi             
+go-service-7754cbb779-z9jkk   51m          8Mi             
+redis-master-0                66m          4Mi             
+2026-12-28T00:01:26+03:00
+NAME                                             REFERENCE               TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/go-service   Deployment/go-service   cpu: 140%/70%   2         5         5          16m
+
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/go-service   5/5     5            5           16m
+
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/go-service-7754cbb779-7kxmg   1/1     Running   0          16m
+pod/go-service-7754cbb779-b8dkv   1/1     Running   0          110s
+pod/go-service-7754cbb779-k6nrq   1/1     Running   0          16m
+pod/go-service-7754cbb779-v4zvd   1/1     Running   0          2m50s
+pod/go-service-7754cbb779-z9jkk   1/1     Running   0          110s
+pod/redis-master-0                1/1     Running   0          18m
+NAME                          CPU(cores)   MEMORY(bytes)   
+go-service-7754cbb779-7kxmg   72m          9Mi             
+go-service-7754cbb779-b8dkv   51m          8Mi             
+go-service-7754cbb779-k6nrq   67m          8Mi             
+go-service-7754cbb779-v4zvd   72m          8Mi             
+go-service-7754cbb779-z9jkk   51m          8Mi             
+redis-master-0                66m          4Mi             
+2026-12-28T00:01:31+03:00
+NAME                                             REFERENCE               TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/go-service   Deployment/go-service   cpu: 140%/70%   2         5         5          16m
+
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/go-service   5/5     5            5           16m
+
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/go-service-7754cbb779-7kxmg   1/1     Running   0          16m
+pod/go-service-7754cbb779-b8dkv   1/1     Running   0          115s
+pod/go-service-7754cbb779-k6nrq   1/1     Running   0          16m
+pod/go-service-7754cbb779-v4zvd   1/1     Running   0          2m55s
+pod/go-service-7754cbb779-z9jkk   1/1     Running   0          115s
+pod/redis-master-0                1/1     Running   0          18m
+NAME                          CPU(cores)   MEMORY(bytes)   
+go-service-7754cbb779-7kxmg   57m          8Mi             
+go-service-7754cbb779-b8dkv   56m          8Mi             
+go-service-7754cbb779-k6nrq   56m          9Mi             
+go-service-7754cbb779-v4zvd   54m          8Mi             
+go-service-7754cbb779-z9jkk   55m          8Mi             
+redis-master-0                67m          4Mi             
+2026-12-28T00:01:36+03:00
+NAME                                             REFERENCE               TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/go-service   Deployment/go-service   cpu: 111%/70%   2         5         5          17m
+
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/go-service   5/5     5            5           17m
+
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/go-service-7754cbb779-7kxmg   1/1     Running   0          17m
+pod/go-service-7754cbb779-b8dkv   1/1     Running   0          2m
+pod/go-service-7754cbb779-k6nrq   1/1     Running   0          17m
+pod/go-service-7754cbb779-v4zvd   1/1     Running   0          3m
+pod/go-service-7754cbb779-z9jkk   1/1     Running   0          2m
+pod/redis-master-0                1/1     Running   0          18m
+NAME                          CPU(cores)   MEMORY(bytes)   
+go-service-7754cbb779-7kxmg   57m          8Mi             
+go-service-7754cbb779-b8dkv   56m          8Mi             
+go-service-7754cbb779-k6nrq   56m          9Mi             
+go-service-7754cbb779-v4zvd   54m          8Mi             
+go-service-7754cbb779-z9jkk   55m          8Mi             
+redis-master-0                67m          4Mi             
+2026-12-28T00:01:42+03:00
+NAME                                             REFERENCE               TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/go-service   Deployment/go-service   cpu: 111%/70%   2         5         5          17m
+
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/go-service   5/5     5            5           17m
+
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/go-service-7754cbb779-7kxmg   1/1     Running   0          17m
+pod/go-service-7754cbb779-b8dkv   1/1     Running   0          2m6s
+pod/go-service-7754cbb779-k6nrq   1/1     Running   0          17m
+pod/go-service-7754cbb779-v4zvd   1/1     Running   0          3m6s
+pod/go-service-7754cbb779-z9jkk   1/1     Running   0          2m6s
+pod/redis-master-0                1/1     Running   0          18m
+NAME                          CPU(cores)   MEMORY(bytes)   
+go-service-7754cbb779-7kxmg   57m          8Mi             
+go-service-7754cbb779-b8dkv   56m          8Mi             
+go-service-7754cbb779-k6nrq   56m          9Mi             
+go-service-7754cbb779-v4zvd   54m          8Mi             
+go-service-7754cbb779-z9jkk   55m          8Mi             
+redis-master-0                67m          4Mi             
+2026-12-28T00:01:47+03:00
+NAME                                             REFERENCE               TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/go-service   Deployment/go-service   cpu: 111%/70%   2         5         5          17m
+
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/go-service   5/5     5            5           17m
+
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/go-service-7754cbb779-7kxmg   1/1     Running   0          17m
+pod/go-service-7754cbb779-b8dkv   1/1     Running   0          2m11s
+pod/go-service-7754cbb779-k6nrq   1/1     Running   0          17m
+pod/go-service-7754cbb779-v4zvd   1/1     Running   0          3m11s
+pod/go-service-7754cbb779-z9jkk   1/1     Running   0          2m11s
+pod/redis-master-0                1/1     Running   0          18m
+NAME                          CPU(cores)   MEMORY(bytes)   
+go-service-7754cbb779-7kxmg   57m          8Mi             
+go-service-7754cbb779-b8dkv   56m          8Mi             
+go-service-7754cbb779-k6nrq   56m          9Mi             
+go-service-7754cbb779-v4zvd   54m          8Mi             
+go-service-7754cbb779-z9jkk   55m          8Mi             
+redis-master-0                67m          4Mi             
+2026-12-28T00:01:52+03:00
+NAME                                             REFERENCE               TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/go-service   Deployment/go-service   cpu: 111%/70%   2         5         5          17m
+
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/go-service   5/5     5            5           17m
+
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/go-service-7754cbb779-7kxmg   1/1     Running   0          17m
+pod/go-service-7754cbb779-b8dkv   1/1     Running   0          2m16s
+pod/go-service-7754cbb779-k6nrq   1/1     Running   0          17m
+pod/go-service-7754cbb779-v4zvd   1/1     Running   0          3m16s
+pod/go-service-7754cbb779-z9jkk   1/1     Running   0          2m16s
+pod/redis-master-0                1/1     Running   0          18m
+NAME                          CPU(cores)   MEMORY(bytes)   
+go-service-7754cbb779-7kxmg   57m          8Mi             
+go-service-7754cbb779-b8dkv   56m          8Mi             
+go-service-7754cbb779-k6nrq   56m          9Mi             
+go-service-7754cbb779-v4zvd   54m          8Mi             
+go-service-7754cbb779-z9jkk   55m          8Mi             
+redis-master-0                67m          4Mi             
+2026-12-28T00:01:57+03:00
+NAME                                             REFERENCE               TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/go-service   Deployment/go-service   cpu: 111%/70%   2         5         5          17m
+
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/go-service   5/5     5            5           17m
+
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/go-service-7754cbb779-7kxmg   1/1     Running   0          17m
+pod/go-service-7754cbb779-b8dkv   1/1     Running   0          2m21s
+pod/go-service-7754cbb779-k6nrq   1/1     Running   0          17m
+pod/go-service-7754cbb779-v4zvd   1/1     Running   0          3m21s
+pod/go-service-7754cbb779-z9jkk   1/1     Running   0          2m21s
+pod/redis-master-0                1/1     Running   0          18m
+NAME                          CPU(cores)   MEMORY(bytes)   
+go-service-7754cbb779-7kxmg   57m          8Mi             
+go-service-7754cbb779-b8dkv   56m          8Mi             
+go-service-7754cbb779-k6nrq   56m          9Mi             
+go-service-7754cbb779-v4zvd   54m          8Mi             
+go-service-7754cbb779-z9jkk   55m          8Mi             
+redis-master-0                67m          4Mi             
+2026-12-28T00:02:02+03:00
+NAME                                             REFERENCE               TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/go-service   Deployment/go-service   cpu: 111%/70%   2         5         5          17m
+
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/go-service   5/5     5            5           17m
+
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/go-service-7754cbb779-7kxmg   1/1     Running   0          17m
+pod/go-service-7754cbb779-b8dkv   1/1     Running   0          2m26s
+pod/go-service-7754cbb779-k6nrq   1/1     Running   0          17m
+pod/go-service-7754cbb779-v4zvd   1/1     Running   0          3m26s
+pod/go-service-7754cbb779-z9jkk   1/1     Running   0          2m26s
+pod/redis-master-0                1/1     Running   0          18m
+NAME                          CPU(cores)   MEMORY(bytes)   
+go-service-7754cbb779-7kxmg   57m          8Mi             
+go-service-7754cbb779-b8dkv   56m          8Mi             
+go-service-7754cbb779-k6nrq   56m          9Mi             
+go-service-7754cbb779-v4zvd   54m          8Mi             
+go-service-7754cbb779-z9jkk   55m          8Mi             
+redis-master-0                67m          4Mi             
+2026-12-28T00:02:07+03:00
+NAME                                             REFERENCE               TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/go-service   Deployment/go-service   cpu: 111%/70%   2         5         5          17m
+
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/go-service   5/5     5            5           17m
+
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/go-service-7754cbb779-7kxmg   1/1     Running   0          17m
+pod/go-service-7754cbb779-b8dkv   1/1     Running   0          2m32s
+pod/go-service-7754cbb779-k6nrq   1/1     Running   0          17m
+pod/go-service-7754cbb779-v4zvd   1/1     Running   0          3m32s
+pod/go-service-7754cbb779-z9jkk   1/1     Running   0          2m32s
+pod/redis-master-0                1/1     Running   0          18m
+NAME                          CPU(cores)   MEMORY(bytes)   
+go-service-7754cbb779-7kxmg   57m          8Mi             
+go-service-7754cbb779-b8dkv   56m          8Mi             
+go-service-7754cbb779-k6nrq   56m          9Mi             
+go-service-7754cbb779-v4zvd   54m          8Mi             
+go-service-7754cbb779-z9jkk   55m          8Mi             
+redis-master-0                67m          4Mi             
+2026-12-28T00:02:13+03:00
+NAME                                             REFERENCE               TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/go-service   Deployment/go-service   cpu: 111%/70%   2         5         5          17m
+
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/go-service   5/5     5            5           17m
+
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/go-service-7754cbb779-7kxmg   1/1     Running   0          17m
+pod/go-service-7754cbb779-b8dkv   1/1     Running   0          2m37s
+pod/go-service-7754cbb779-k6nrq   1/1     Running   0          17m
+pod/go-service-7754cbb779-v4zvd   1/1     Running   0          3m37s
+pod/go-service-7754cbb779-z9jkk   1/1     Running   0          2m37s
+pod/redis-master-0                1/1     Running   0          19m
+NAME                          CPU(cores)   MEMORY(bytes)   
+go-service-7754cbb779-7kxmg   57m          8Mi             
+go-service-7754cbb779-b8dkv   56m          8Mi             
+go-service-7754cbb779-k6nrq   56m          9Mi             
+go-service-7754cbb779-v4zvd   54m          8Mi             
+go-service-7754cbb779-z9jkk   55m          8Mi             
+redis-master-0                67m          4Mi             
+2026-12-28T00:02:18+03:00
+NAME                                             REFERENCE               TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/go-service   Deployment/go-service   cpu: 111%/70%   2         5         5          17m
+
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/go-service   5/5     5            5           17m
+
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/go-service-7754cbb779-7kxmg   1/1     Running   0          17m
+pod/go-service-7754cbb779-b8dkv   1/1     Running   0          2m42s
+pod/go-service-7754cbb779-k6nrq   1/1     Running   0          17m
+pod/go-service-7754cbb779-v4zvd   1/1     Running   0          3m42s
+pod/go-service-7754cbb779-z9jkk   1/1     Running   0          2m42s
+pod/redis-master-0                1/1     Running   0          19m
+NAME                          CPU(cores)   MEMORY(bytes)   
+go-service-7754cbb779-7kxmg   57m          8Mi             
+go-service-7754cbb779-b8dkv   56m          8Mi             
+go-service-7754cbb779-k6nrq   56m          9Mi             
+go-service-7754cbb779-v4zvd   54m          8Mi             
+go-service-7754cbb779-z9jkk   55m          8Mi             
+redis-master-0                67m          4Mi             
+2026-12-28T00:02:23+03:00
+NAME                                             REFERENCE               TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/go-service   Deployment/go-service   cpu: 111%/70%   2         5         5          17m
+
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/go-service   5/5     5            5           17m
+
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/go-service-7754cbb779-7kxmg   1/1     Running   0          17m
+pod/go-service-7754cbb779-b8dkv   1/1     Running   0          2m47s
+pod/go-service-7754cbb779-k6nrq   1/1     Running   0          17m
+pod/go-service-7754cbb779-v4zvd   1/1     Running   0          3m47s
+pod/go-service-7754cbb779-z9jkk   1/1     Running   0          2m47s
+pod/redis-master-0                1/1     Running   0          19m
+NAME                          CPU(cores)   MEMORY(bytes)   
+go-service-7754cbb779-7kxmg   57m          8Mi             
+go-service-7754cbb779-b8dkv   56m          8Mi             
+go-service-7754cbb779-k6nrq   56m          9Mi             
+go-service-7754cbb779-v4zvd   54m          8Mi             
+go-service-7754cbb779-z9jkk   55m          8Mi             
+redis-master-0                67m          4Mi             
+2026-12-28T00:02:28+03:00
+NAME                                             REFERENCE               TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/go-service   Deployment/go-service   cpu: 111%/70%   2         5         5          17m
+
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/go-service   5/5     5            5           17m
+
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/go-service-7754cbb779-7kxmg   1/1     Running   0          17m
+pod/go-service-7754cbb779-b8dkv   1/1     Running   0          2m52s
+pod/go-service-7754cbb779-k6nrq   1/1     Running   0          17m
+pod/go-service-7754cbb779-v4zvd   1/1     Running   0          3m52s
+pod/go-service-7754cbb779-z9jkk   1/1     Running   0          2m52s
+pod/redis-master-0                1/1     Running   0          19m
+NAME                          CPU(cores)   MEMORY(bytes)   
+go-service-7754cbb779-7kxmg   56m          8Mi             
+go-service-7754cbb779-b8dkv   57m          8Mi             
+go-service-7754cbb779-k6nrq   57m          8Mi             
+go-service-7754cbb779-v4zvd   56m          8Mi             
+go-service-7754cbb779-z9jkk   57m          8Mi             
+redis-master-0                65m          4Mi             
+2026-12-28T00:02:33+03:00
+NAME                                             REFERENCE               TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/go-service   Deployment/go-service   cpu: 111%/70%   2         5         5          17m
+
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/go-service   5/5     5            5           17m
+
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/go-service-7754cbb779-7kxmg   1/1     Running   0          17m
+pod/go-service-7754cbb779-b8dkv   1/1     Running   0          2m57s
+pod/go-service-7754cbb779-k6nrq   1/1     Running   0          17m
+pod/go-service-7754cbb779-v4zvd   1/1     Running   0          3m57s
+pod/go-service-7754cbb779-z9jkk   1/1     Running   0          2m57s
+pod/redis-master-0                1/1     Running   0          19m
+NAME                          CPU(cores)   MEMORY(bytes)   
+go-service-7754cbb779-7kxmg   56m          8Mi             
+go-service-7754cbb779-b8dkv   57m          8Mi             
+go-service-7754cbb779-k6nrq   57m          8Mi             
+go-service-7754cbb779-v4zvd   56m          8Mi             
+go-service-7754cbb779-z9jkk   57m          8Mi             
+redis-master-0                65m          4Mi             
+2026-12-28T00:02:38+03:00
+NAME                                             REFERENCE               TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/go-service   Deployment/go-service   cpu: 113%/70%   2         5         5          18m
+
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/go-service   5/5     5            5           18m
+
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/go-service-7754cbb779-7kxmg   1/1     Running   0          18m
+pod/go-service-7754cbb779-b8dkv   1/1     Running   0          3m3s
+pod/go-service-7754cbb779-k6nrq   1/1     Running   0          18m
+pod/go-service-7754cbb779-v4zvd   1/1     Running   0          4m3s
+pod/go-service-7754cbb779-z9jkk   1/1     Running   0          3m3s
+pod/redis-master-0                1/1     Running   0          19m
+NAME                          CPU(cores)   MEMORY(bytes)   
+go-service-7754cbb779-7kxmg   56m          8Mi             
+go-service-7754cbb779-b8dkv   57m          8Mi             
+go-service-7754cbb779-k6nrq   57m          8Mi             
+go-service-7754cbb779-v4zvd   56m          8Mi             
+go-service-7754cbb779-z9jkk   57m          8Mi             
+redis-master-0                65m          4Mi             
+2026-12-28T00:02:44+03:00
+NAME                                             REFERENCE               TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/go-service   Deployment/go-service   cpu: 113%/70%   2         5         5          18m
+
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/go-service   5/5     5            5           18m
+
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/go-service-7754cbb779-7kxmg   1/1     Running   0          18m
+pod/go-service-7754cbb779-b8dkv   1/1     Running   0          3m8s
+pod/go-service-7754cbb779-k6nrq   1/1     Running   0          18m
+pod/go-service-7754cbb779-v4zvd   1/1     Running   0          4m8s
+pod/go-service-7754cbb779-z9jkk   1/1     Running   0          3m8s
+pod/redis-master-0                1/1     Running   0          19m
+NAME                          CPU(cores)   MEMORY(bytes)   
+go-service-7754cbb779-7kxmg   56m          8Mi             
+go-service-7754cbb779-b8dkv   57m          8Mi             
+go-service-7754cbb779-k6nrq   57m          8Mi             
+go-service-7754cbb779-v4zvd   56m          8Mi             
+go-service-7754cbb779-z9jkk   57m          8Mi             
+redis-master-0                65m          4Mi             
+2026-12-28T00:02:49+03:00
+NAME                                             REFERENCE               TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/go-service   Deployment/go-service   cpu: 113%/70%   2         5         5          18m
+
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/go-service   5/5     5            5           18m
+
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/go-service-7754cbb779-7kxmg   1/1     Running   0          18m
+pod/go-service-7754cbb779-b8dkv   1/1     Running   0          3m13s
+pod/go-service-7754cbb779-k6nrq   1/1     Running   0          18m
+pod/go-service-7754cbb779-v4zvd   1/1     Running   0          4m13s
+pod/go-service-7754cbb779-z9jkk   1/1     Running   0          3m13s
+pod/redis-master-0                1/1     Running   0          19m
+NAME                          CPU(cores)   MEMORY(bytes)   
+go-service-7754cbb779-7kxmg   56m          8Mi             
+go-service-7754cbb779-b8dkv   57m          8Mi             
+go-service-7754cbb779-k6nrq   57m          8Mi             
+go-service-7754cbb779-v4zvd   56m          8Mi             
+go-service-7754cbb779-z9jkk   57m          8Mi             
+redis-master-0                65m          4Mi             
+2026-12-28T00:02:54+03:00
+NAME                                             REFERENCE               TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/go-service   Deployment/go-service   cpu: 113%/70%   2         5         5          18m
+
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/go-service   5/5     5            5           18m
+
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/go-service-7754cbb779-7kxmg   1/1     Running   0          18m
+pod/go-service-7754cbb779-b8dkv   1/1     Running   0          3m18s
+pod/go-service-7754cbb779-k6nrq   1/1     Running   0          18m
+pod/go-service-7754cbb779-v4zvd   1/1     Running   0          4m18s
+pod/go-service-7754cbb779-z9jkk   1/1     Running   0          3m18s
+pod/redis-master-0                1/1     Running   0          19m
+NAME                          CPU(cores)   MEMORY(bytes)   
+go-service-7754cbb779-7kxmg   56m          8Mi             
+go-service-7754cbb779-b8dkv   57m          8Mi             
+go-service-7754cbb779-k6nrq   57m          8Mi             
+go-service-7754cbb779-v4zvd   56m          8Mi             
+go-service-7754cbb779-z9jkk   57m          8Mi             
+redis-master-0                65m          4Mi             
+2026-12-28T00:02:59+03:00
+NAME                                             REFERENCE               TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/go-service   Deployment/go-service   cpu: 113%/70%   2         5         5          18m
+
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/go-service   5/5     5            5           18m
+
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/go-service-7754cbb779-7kxmg   1/1     Running   0          18m
+pod/go-service-7754cbb779-b8dkv   1/1     Running   0          3m23s
+pod/go-service-7754cbb779-k6nrq   1/1     Running   0          18m
+pod/go-service-7754cbb779-v4zvd   1/1     Running   0          4m23s
+pod/go-service-7754cbb779-z9jkk   1/1     Running   0          3m23s
+pod/redis-master-0                1/1     Running   0          19m
+NAME                          CPU(cores)   MEMORY(bytes)   
+go-service-7754cbb779-7kxmg   56m          8Mi             
+go-service-7754cbb779-b8dkv   57m          8Mi             
+go-service-7754cbb779-k6nrq   57m          8Mi             
+go-service-7754cbb779-v4zvd   56m          8Mi             
+go-service-7754cbb779-z9jkk   57m          8Mi             
+redis-master-0                65m          4Mi             
+2026-12-28T00:03:04+03:00
+NAME                                             REFERENCE               TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/go-service   Deployment/go-service   cpu: 113%/70%   2         5         5          18m
+
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/go-service   5/5     5            5           18m
+
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/go-service-7754cbb779-7kxmg   1/1     Running   0          18m
+pod/go-service-7754cbb779-b8dkv   1/1     Running   0          3m28s
+pod/go-service-7754cbb779-k6nrq   1/1     Running   0          18m
+pod/go-service-7754cbb779-v4zvd   1/1     Running   0          4m28s
+pod/go-service-7754cbb779-z9jkk   1/1     Running   0          3m28s
+pod/redis-master-0                1/1     Running   0          19m
+NAME                          CPU(cores)   MEMORY(bytes)   
+go-service-7754cbb779-7kxmg   56m          8Mi             
+go-service-7754cbb779-b8dkv   57m          8Mi             
+go-service-7754cbb779-k6nrq   57m          8Mi             
+go-service-7754cbb779-v4zvd   56m          8Mi             
+go-service-7754cbb779-z9jkk   57m          8Mi             
+redis-master-0                65m          4Mi             
+2026-12-28T00:03:10+03:00
+NAME                                             REFERENCE               TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/go-service   Deployment/go-service   cpu: 113%/70%   2         5         5          18m
+
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/go-service   5/5     5            5           18m
+
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/go-service-7754cbb779-7kxmg   1/1     Running   0          18m
+pod/go-service-7754cbb779-b8dkv   1/1     Running   0          3m34s
+pod/go-service-7754cbb779-k6nrq   1/1     Running   0          18m
+pod/go-service-7754cbb779-v4zvd   1/1     Running   0          4m34s
+pod/go-service-7754cbb779-z9jkk   1/1     Running   0          3m34s
+pod/redis-master-0                1/1     Running   0          19m
+NAME                          CPU(cores)   MEMORY(bytes)   
+go-service-7754cbb779-7kxmg   56m          8Mi             
+go-service-7754cbb779-b8dkv   57m          8Mi             
+go-service-7754cbb779-k6nrq   57m          8Mi             
+go-service-7754cbb779-v4zvd   56m          8Mi             
+go-service-7754cbb779-z9jkk   57m          8Mi             
+redis-master-0                65m          4Mi             
+2026-12-28T00:03:15+03:00
+NAME                                             REFERENCE               TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/go-service   Deployment/go-service   cpu: 113%/70%   2         5         5          18m
+
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/go-service   5/5     5            5           18m
+
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/go-service-7754cbb779-7kxmg   1/1     Running   0          18m
+pod/go-service-7754cbb779-b8dkv   1/1     Running   0          3m39s
+pod/go-service-7754cbb779-k6nrq   1/1     Running   0          18m
+pod/go-service-7754cbb779-v4zvd   1/1     Running   0          4m39s
+pod/go-service-7754cbb779-z9jkk   1/1     Running   0          3m39s
+pod/redis-master-0                1/1     Running   0          20m
+NAME                          CPU(cores)   MEMORY(bytes)   
+go-service-7754cbb779-7kxmg   56m          8Mi             
+go-service-7754cbb779-b8dkv   57m          8Mi             
+go-service-7754cbb779-k6nrq   57m          8Mi             
+go-service-7754cbb779-v4zvd   56m          8Mi             
+go-service-7754cbb779-z9jkk   57m          8Mi             
+redis-master-0                65m          4Mi             
+2026-12-28T00:03:20+03:00
+NAME                                             REFERENCE               TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/go-service   Deployment/go-service   cpu: 113%/70%   2         5         5          18m
+
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/go-service   5/5     5            5           18m
+
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/go-service-7754cbb779-7kxmg   1/1     Running   0          18m
+pod/go-service-7754cbb779-b8dkv   1/1     Running   0          3m44s
+pod/go-service-7754cbb779-k6nrq   1/1     Running   0          18m
+pod/go-service-7754cbb779-v4zvd   1/1     Running   0          4m44s
+pod/go-service-7754cbb779-z9jkk   1/1     Running   0          3m44s
+pod/redis-master-0                1/1     Running   0          20m
+NAME                          CPU(cores)   MEMORY(bytes)   
+go-service-7754cbb779-7kxmg   56m          8Mi             
+go-service-7754cbb779-b8dkv   57m          8Mi             
+go-service-7754cbb779-k6nrq   57m          8Mi             
+go-service-7754cbb779-v4zvd   56m          8Mi             
+go-service-7754cbb779-z9jkk   57m          8Mi             
+redis-master-0                65m          4Mi             
+2026-12-28T00:03:25+03:00
+NAME                                             REFERENCE               TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/go-service   Deployment/go-service   cpu: 113%/70%   2         5         5          18m
+
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/go-service   5/5     5            5           18m
+
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/go-service-7754cbb779-7kxmg   1/1     Running   0          18m
+pod/go-service-7754cbb779-b8dkv   1/1     Running   0          3m49s
+pod/go-service-7754cbb779-k6nrq   1/1     Running   0          18m
+pod/go-service-7754cbb779-v4zvd   1/1     Running   0          4m49s
+pod/go-service-7754cbb779-z9jkk   1/1     Running   0          3m49s
+pod/redis-master-0                1/1     Running   0          20m
+NAME                          CPU(cores)   MEMORY(bytes)   
+go-service-7754cbb779-7kxmg   56m          8Mi             
+go-service-7754cbb779-b8dkv   57m          8Mi             
+go-service-7754cbb779-k6nrq   57m          8Mi             
+go-service-7754cbb779-v4zvd   56m          8Mi             
+go-service-7754cbb779-z9jkk   57m          8Mi             
+redis-master-0                65m          4Mi             
+2026-12-28T00:03:30+03:00
+NAME                                             REFERENCE               TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/go-service   Deployment/go-service   cpu: 113%/70%   2         5         5          18m
+
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/go-service   5/5     5            5           18m
+
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/go-service-7754cbb779-7kxmg   1/1     Running   0          18m
+pod/go-service-7754cbb779-b8dkv   1/1     Running   0          3m54s
+pod/go-service-7754cbb779-k6nrq   1/1     Running   0          18m
+pod/go-service-7754cbb779-v4zvd   1/1     Running   0          4m54s
+pod/go-service-7754cbb779-z9jkk   1/1     Running   0          3m54s
+pod/redis-master-0                1/1     Running   0          20m
+NAME                          CPU(cores)   MEMORY(bytes)   
+go-service-7754cbb779-7kxmg   82m          8Mi             
+go-service-7754cbb779-b8dkv   86m          8Mi             
+go-service-7754cbb779-k6nrq   81m          8Mi             
+go-service-7754cbb779-v4zvd   77m          8Mi             
+go-service-7754cbb779-z9jkk   78m          8Mi             
+redis-master-0                83m          4Mi             
+2026-12-28T00:03:35+03:00
+NAME                                             REFERENCE               TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/go-service   Deployment/go-service   cpu: 113%/70%   2         5         5          19m
+
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/go-service   5/5     5            5           19m
+
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/go-service-7754cbb779-7kxmg   1/1     Running   0          19m
+pod/go-service-7754cbb779-b8dkv   1/1     Running   0          4m
+pod/go-service-7754cbb779-k6nrq   1/1     Running   0          19m
+pod/go-service-7754cbb779-v4zvd   1/1     Running   0          5m
+pod/go-service-7754cbb779-z9jkk   1/1     Running   0          4m
+pod/redis-master-0                1/1     Running   0          20m
+NAME                          CPU(cores)   MEMORY(bytes)   
+go-service-7754cbb779-7kxmg   82m          8Mi             
+go-service-7754cbb779-b8dkv   86m          8Mi             
+go-service-7754cbb779-k6nrq   81m          8Mi             
+go-service-7754cbb779-v4zvd   77m          8Mi             
+go-service-7754cbb779-z9jkk   78m          8Mi             
+redis-master-0                83m          4Mi             
+2026-12-28T00:03:41+03:00
+NAME                                             REFERENCE               TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/go-service   Deployment/go-service   cpu: 161%/70%   2         5         5          19m
+
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/go-service   5/5     5            5           19m
+
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/go-service-7754cbb779-7kxmg   1/1     Running   0          19m
+pod/go-service-7754cbb779-b8dkv   1/1     Running   0          4m5s
+pod/go-service-7754cbb779-k6nrq   1/1     Running   0          19m
+pod/go-service-7754cbb779-v4zvd   1/1     Running   0          5m5s
+pod/go-service-7754cbb779-z9jkk   1/1     Running   0          4m5s
+pod/redis-master-0                1/1     Running   0          20m
+NAME                          CPU(cores)   MEMORY(bytes)   
+go-service-7754cbb779-7kxmg   82m          8Mi             
+go-service-7754cbb779-b8dkv   86m          8Mi             
+go-service-7754cbb779-k6nrq   81m          8Mi             
+go-service-7754cbb779-v4zvd   77m          8Mi             
+go-service-7754cbb779-z9jkk   78m          8Mi             
+redis-master-0                83m          4Mi             
+2026-12-28T00:03:46+03:00
+NAME                                             REFERENCE               TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/go-service   Deployment/go-service   cpu: 161%/70%   2         5         5          19m
+
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/go-service   5/5     5            5           19m
+
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/go-service-7754cbb779-7kxmg   1/1     Running   0          19m
+pod/go-service-7754cbb779-b8dkv   1/1     Running   0          4m10s
+pod/go-service-7754cbb779-k6nrq   1/1     Running   0          19m
+pod/go-service-7754cbb779-v4zvd   1/1     Running   0          5m10s
+pod/go-service-7754cbb779-z9jkk   1/1     Running   0          4m10s
+pod/redis-master-0                1/1     Running   0          20m
+NAME                          CPU(cores)   MEMORY(bytes)   
+go-service-7754cbb779-7kxmg   82m          8Mi             
+go-service-7754cbb779-b8dkv   86m          8Mi             
+go-service-7754cbb779-k6nrq   81m          8Mi             
+go-service-7754cbb779-v4zvd   77m          8Mi             
+go-service-7754cbb779-z9jkk   78m          8Mi             
+redis-master-0                83m          4Mi             
+2026-12-28T00:03:51+03:00
+NAME                                             REFERENCE               TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/go-service   Deployment/go-service   cpu: 161%/70%   2         5         5          19m
+
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/go-service   5/5     5            5           19m
+
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/go-service-7754cbb779-7kxmg   1/1     Running   0          19m
+pod/go-service-7754cbb779-b8dkv   1/1     Running   0          4m15s
+pod/go-service-7754cbb779-k6nrq   1/1     Running   0          19m
+pod/go-service-7754cbb779-v4zvd   1/1     Running   0          5m15s
+pod/go-service-7754cbb779-z9jkk   1/1     Running   0          4m15s
+pod/redis-master-0                1/1     Running   0          20m
+NAME                          CPU(cores)   MEMORY(bytes)   
+go-service-7754cbb779-7kxmg   82m          8Mi             
+go-service-7754cbb779-b8dkv   86m          8Mi             
+go-service-7754cbb779-k6nrq   81m          8Mi             
+go-service-7754cbb779-v4zvd   77m          8Mi             
+go-service-7754cbb779-z9jkk   78m          8Mi             
+redis-master-0                83m          4Mi             
+2026-12-28T00:03:56+03:00
+NAME                                             REFERENCE               TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/go-service   Deployment/go-service   cpu: 161%/70%   2         5         5          19m
+
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/go-service   5/5     5            5           19m
+
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/go-service-7754cbb779-7kxmg   1/1     Running   0          19m
+pod/go-service-7754cbb779-b8dkv   1/1     Running   0          4m20s
+pod/go-service-7754cbb779-k6nrq   1/1     Running   0          19m
+pod/go-service-7754cbb779-v4zvd   1/1     Running   0          5m20s
+pod/go-service-7754cbb779-z9jkk   1/1     Running   0          4m20s
+pod/redis-master-0                1/1     Running   0          20m
+NAME                          CPU(cores)   MEMORY(bytes)   
+go-service-7754cbb779-7kxmg   82m          8Mi             
+go-service-7754cbb779-b8dkv   86m          8Mi             
+go-service-7754cbb779-k6nrq   81m          8Mi             
+go-service-7754cbb779-v4zvd   77m          8Mi             
+go-service-7754cbb779-z9jkk   78m          8Mi             
+redis-master-0                83m          4Mi             
+2026-12-28T00:04:01+03:00
+NAME                                             REFERENCE               TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/go-service   Deployment/go-service   cpu: 161%/70%   2         5         5          19m
+
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/go-service   5/5     5            5           19m
+
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/go-service-7754cbb779-7kxmg   1/1     Running   0          19m
+pod/go-service-7754cbb779-b8dkv   1/1     Running   0          4m25s
+pod/go-service-7754cbb779-k6nrq   1/1     Running   0          19m
+pod/go-service-7754cbb779-v4zvd   1/1     Running   0          5m25s
+pod/go-service-7754cbb779-z9jkk   1/1     Running   0          4m25s
+pod/redis-master-0                1/1     Running   0          20m
+NAME                          CPU(cores)   MEMORY(bytes)   
+go-service-7754cbb779-7kxmg   82m          8Mi             
+go-service-7754cbb779-b8dkv   86m          8Mi             
+go-service-7754cbb779-k6nrq   81m          8Mi             
+go-service-7754cbb779-v4zvd   77m          8Mi             
+go-service-7754cbb779-z9jkk   78m          8Mi             
+redis-master-0                83m          4Mi             
+2026-12-28T00:04:07+03:00
+NAME                                             REFERENCE               TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/go-service   Deployment/go-service   cpu: 161%/70%   2         5         5          19m
+
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/go-service   5/5     5            5           19m
+
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/go-service-7754cbb779-7kxmg   1/1     Running   0          19m
+pod/go-service-7754cbb779-b8dkv   1/1     Running   0          4m31s
+pod/go-service-7754cbb779-k6nrq   1/1     Running   0          19m
+pod/go-service-7754cbb779-v4zvd   1/1     Running   0          5m31s
+pod/go-service-7754cbb779-z9jkk   1/1     Running   0          4m31s
+pod/redis-master-0                1/1     Running   0          20m
+NAME                          CPU(cores)   MEMORY(bytes)   
+go-service-7754cbb779-7kxmg   82m          8Mi             
+go-service-7754cbb779-b8dkv   86m          8Mi             
+go-service-7754cbb779-k6nrq   81m          8Mi             
+go-service-7754cbb779-v4zvd   77m          8Mi             
+go-service-7754cbb779-z9jkk   78m          8Mi             
+redis-master-0                83m          4Mi             
+2026-12-28T00:04:12+03:00
+NAME                                             REFERENCE               TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/go-service   Deployment/go-service   cpu: 161%/70%   2         5         5          19m
+
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/go-service   5/5     5            5           19m
+
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/go-service-7754cbb779-7kxmg   1/1     Running   0          19m
+pod/go-service-7754cbb779-b8dkv   1/1     Running   0          4m36s
+pod/go-service-7754cbb779-k6nrq   1/1     Running   0          19m
+pod/go-service-7754cbb779-v4zvd   1/1     Running   0          5m36s
+pod/go-service-7754cbb779-z9jkk   1/1     Running   0          4m36s
+pod/redis-master-0                1/1     Running   0          21m
+NAME                          CPU(cores)   MEMORY(bytes)   
+go-service-7754cbb779-7kxmg   82m          8Mi             
+go-service-7754cbb779-b8dkv   86m          8Mi             
+go-service-7754cbb779-k6nrq   81m          8Mi             
+go-service-7754cbb779-v4zvd   77m          8Mi             
+go-service-7754cbb779-z9jkk   78m          8Mi             
+redis-master-0                83m          4Mi             
+2026-12-28T00:04:17+03:00
+NAME                                             REFERENCE               TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/go-service   Deployment/go-service   cpu: 161%/70%   2         5         5          19m
+
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/go-service   5/5     5            5           19m
+
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/go-service-7754cbb779-7kxmg   1/1     Running   0          19m
+pod/go-service-7754cbb779-b8dkv   1/1     Running   0          4m41s
+pod/go-service-7754cbb779-k6nrq   1/1     Running   0          19m
+pod/go-service-7754cbb779-v4zvd   1/1     Running   0          5m41s
+pod/go-service-7754cbb779-z9jkk   1/1     Running   0          4m41s
+pod/redis-master-0                1/1     Running   0          21m
+NAME                          CPU(cores)   MEMORY(bytes)   
+go-service-7754cbb779-7kxmg   82m          8Mi             
+go-service-7754cbb779-b8dkv   86m          8Mi             
+go-service-7754cbb779-k6nrq   81m          8Mi             
+go-service-7754cbb779-v4zvd   77m          8Mi             
+go-service-7754cbb779-z9jkk   78m          8Mi             
+redis-master-0                83m          4Mi             
+2026-12-28T00:04:22+03:00
+NAME                                             REFERENCE               TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/go-service   Deployment/go-service   cpu: 161%/70%   2         5         5          19m
+
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/go-service   5/5     5            5           19m
+
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/go-service-7754cbb779-7kxmg   1/1     Running   0          19m
+pod/go-service-7754cbb779-b8dkv   1/1     Running   0          4m46s
+pod/go-service-7754cbb779-k6nrq   1/1     Running   0          19m
+pod/go-service-7754cbb779-v4zvd   1/1     Running   0          5m46s
+pod/go-service-7754cbb779-z9jkk   1/1     Running   0          4m46s
+pod/redis-master-0                1/1     Running   0          21m
+NAME                          CPU(cores)   MEMORY(bytes)   
+go-service-7754cbb779-7kxmg   82m          8Mi             
+go-service-7754cbb779-b8dkv   86m          8Mi             
+go-service-7754cbb779-k6nrq   81m          8Mi             
+go-service-7754cbb779-v4zvd   77m          8Mi             
+go-service-7754cbb779-z9jkk   78m          8Mi             
+redis-master-0                83m          4Mi             
+2026-12-28T00:04:27+03:00
+NAME                                             REFERENCE               TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/go-service   Deployment/go-service   cpu: 161%/70%   2         5         5          19m
+
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/go-service   5/5     5            5           19m
+
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/go-service-7754cbb779-7kxmg   1/1     Running   0          19m
+pod/go-service-7754cbb779-b8dkv   1/1     Running   0          4m51s
+pod/go-service-7754cbb779-k6nrq   1/1     Running   0          19m
+pod/go-service-7754cbb779-v4zvd   1/1     Running   0          5m51s
+pod/go-service-7754cbb779-z9jkk   1/1     Running   0          4m51s
+pod/redis-master-0                1/1     Running   0          21m
+NAME                          CPU(cores)   MEMORY(bytes)   
+go-service-7754cbb779-7kxmg   111m         8Mi             
+go-service-7754cbb779-b8dkv   110m         8Mi             
+go-service-7754cbb779-k6nrq   112m         8Mi             
+go-service-7754cbb779-v4zvd   111m         8Mi             
+go-service-7754cbb779-z9jkk   110m         8Mi             
+redis-master-0                104m         4Mi             
+2026-12-28T00:04:32+03:00
+NAME                                             REFERENCE               TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/go-service   Deployment/go-service   cpu: 161%/70%   2         5         5          19m
+
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/go-service   5/5     5            5           19m
+
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/go-service-7754cbb779-7kxmg   1/1     Running   0          19m
+pod/go-service-7754cbb779-b8dkv   1/1     Running   0          4m57s
+pod/go-service-7754cbb779-k6nrq   1/1     Running   0          19m
+pod/go-service-7754cbb779-v4zvd   1/1     Running   0          5m57s
+pod/go-service-7754cbb779-z9jkk   1/1     Running   0          4m57s
+pod/redis-master-0                1/1     Running   0          21m
+NAME                          CPU(cores)   MEMORY(bytes)   
+go-service-7754cbb779-7kxmg   111m         8Mi             
+go-service-7754cbb779-b8dkv   110m         8Mi             
+go-service-7754cbb779-k6nrq   112m         8Mi             
+go-service-7754cbb779-v4zvd   111m         8Mi             
+go-service-7754cbb779-z9jkk   110m         8Mi             
+redis-master-0                104m         4Mi             
+2026-12-28T00:04:38+03:00
+NAME                                             REFERENCE               TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/go-service   Deployment/go-service   cpu: 221%/70%   2         5         5          20m
+
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/go-service   5/5     5            5           20m
+
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/go-service-7754cbb779-7kxmg   1/1     Running   0          20m
+pod/go-service-7754cbb779-b8dkv   1/1     Running   0          5m2s
+pod/go-service-7754cbb779-k6nrq   1/1     Running   0          20m
+pod/go-service-7754cbb779-v4zvd   1/1     Running   0          6m2s
+pod/go-service-7754cbb779-z9jkk   1/1     Running   0          5m2s
+pod/redis-master-0                1/1     Running   0          21m
+NAME                          CPU(cores)   MEMORY(bytes)   
+go-service-7754cbb779-7kxmg   111m         8Mi             
+go-service-7754cbb779-b8dkv   110m         8Mi             
+go-service-7754cbb779-k6nrq   112m         8Mi             
+go-service-7754cbb779-v4zvd   111m         8Mi             
+go-service-7754cbb779-z9jkk   110m         8Mi             
+redis-master-0                104m         4Mi             
+2026-12-28T00:04:43+03:00
+NAME                                             REFERENCE               TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/go-service   Deployment/go-service   cpu: 221%/70%   2         5         5          20m
+
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/go-service   5/5     5            5           20m
+
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/go-service-7754cbb779-7kxmg   1/1     Running   0          20m
+pod/go-service-7754cbb779-b8dkv   1/1     Running   0          5m7s
+pod/go-service-7754cbb779-k6nrq   1/1     Running   0          20m
+pod/go-service-7754cbb779-v4zvd   1/1     Running   0          6m7s
+pod/go-service-7754cbb779-z9jkk   1/1     Running   0          5m7s
+pod/redis-master-0                1/1     Running   0          21m
+NAME                          CPU(cores)   MEMORY(bytes)   
+go-service-7754cbb779-7kxmg   111m         8Mi             
+go-service-7754cbb779-b8dkv   110m         8Mi             
+go-service-7754cbb779-k6nrq   112m         8Mi             
+go-service-7754cbb779-v4zvd   111m         8Mi             
+go-service-7754cbb779-z9jkk   110m         8Mi             
+redis-master-0                104m         4Mi             
+2026-12-28T00:04:48+03:00
+NAME                                             REFERENCE               TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/go-service   Deployment/go-service   cpu: 221%/70%   2         5         5          20m
+
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/go-service   5/5     5            5           20m
+
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/go-service-7754cbb779-7kxmg   1/1     Running   0          20m
+pod/go-service-7754cbb779-b8dkv   1/1     Running   0          5m12s
+pod/go-service-7754cbb779-k6nrq   1/1     Running   0          20m
+pod/go-service-7754cbb779-v4zvd   1/1     Running   0          6m12s
+pod/go-service-7754cbb779-z9jkk   1/1     Running   0          5m12s
+pod/redis-master-0                1/1     Running   0          21m
+NAME                          CPU(cores)   MEMORY(bytes)   
+go-service-7754cbb779-7kxmg   111m         8Mi             
+go-service-7754cbb779-b8dkv   110m         8Mi             
+go-service-7754cbb779-k6nrq   112m         8Mi             
+go-service-7754cbb779-v4zvd   111m         8Mi             
+go-service-7754cbb779-z9jkk   110m         8Mi             
+redis-master-0                104m         4Mi             
+2026-12-28T00:04:53+03:00
+NAME                                             REFERENCE               TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/go-service   Deployment/go-service   cpu: 221%/70%   2         5         5          20m
+
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/go-service   5/5     5            5           20m
+
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/go-service-7754cbb779-7kxmg   1/1     Running   0          20m
+pod/go-service-7754cbb779-b8dkv   1/1     Running   0          5m17s
+pod/go-service-7754cbb779-k6nrq   1/1     Running   0          20m
+pod/go-service-7754cbb779-v4zvd   1/1     Running   0          6m17s
+pod/go-service-7754cbb779-z9jkk   1/1     Running   0          5m17s
+pod/redis-master-0                1/1     Running   0          21m
+NAME                          CPU(cores)   MEMORY(bytes)   
+go-service-7754cbb779-7kxmg   111m         8Mi             
+go-service-7754cbb779-b8dkv   110m         8Mi             
+go-service-7754cbb779-k6nrq   112m         8Mi             
+go-service-7754cbb779-v4zvd   111m         8Mi             
+go-service-7754cbb779-z9jkk   110m         8Mi             
+redis-master-0                104m         4Mi             
+2026-12-28T00:04:58+03:00
+NAME                                             REFERENCE               TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/go-service   Deployment/go-service   cpu: 221%/70%   2         5         5          20m
+
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/go-service   5/5     5            5           20m
+
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/go-service-7754cbb779-7kxmg   1/1     Running   0          20m
+pod/go-service-7754cbb779-b8dkv   1/1     Running   0          5m22s
+pod/go-service-7754cbb779-k6nrq   1/1     Running   0          20m
+pod/go-service-7754cbb779-v4zvd   1/1     Running   0          6m22s
+pod/go-service-7754cbb779-z9jkk   1/1     Running   0          5m22s
+pod/redis-master-0                1/1     Running   0          21m
+NAME                          CPU(cores)   MEMORY(bytes)   
+go-service-7754cbb779-7kxmg   111m         8Mi             
+go-service-7754cbb779-b8dkv   110m         8Mi             
+go-service-7754cbb779-k6nrq   112m         8Mi             
+go-service-7754cbb779-v4zvd   111m         8Mi             
+go-service-7754cbb779-z9jkk   110m         8Mi             
+redis-master-0                104m         4Mi             
+2026-12-28T00:05:04+03:00
+NAME                                             REFERENCE               TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/go-service   Deployment/go-service   cpu: 221%/70%   2         5         5          20m
+
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/go-service   5/5     5            5           20m
+
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/go-service-7754cbb779-7kxmg   1/1     Running   0          20m
+pod/go-service-7754cbb779-b8dkv   1/1     Running   0          5m28s
+pod/go-service-7754cbb779-k6nrq   1/1     Running   0          20m
+pod/go-service-7754cbb779-v4zvd   1/1     Running   0          6m28s
+pod/go-service-7754cbb779-z9jkk   1/1     Running   0          5m28s
+pod/redis-master-0                1/1     Running   0          21m
+NAME                          CPU(cores)   MEMORY(bytes)   
+go-service-7754cbb779-7kxmg   111m         8Mi             
+go-service-7754cbb779-b8dkv   110m         8Mi             
+go-service-7754cbb779-k6nrq   112m         8Mi             
+go-service-7754cbb779-v4zvd   111m         8Mi             
+go-service-7754cbb779-z9jkk   110m         8Mi             
+redis-master-0                104m         4Mi             
+2026-12-28T00:05:09+03:00
+NAME                                             REFERENCE               TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/go-service   Deployment/go-service   cpu: 221%/70%   2         5         5          20m
+
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/go-service   5/5     5            5           20m
+
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/go-service-7754cbb779-7kxmg   1/1     Running   0          20m
+pod/go-service-7754cbb779-b8dkv   1/1     Running   0          5m33s
+pod/go-service-7754cbb779-k6nrq   1/1     Running   0          20m
+pod/go-service-7754cbb779-v4zvd   1/1     Running   0          6m33s
+pod/go-service-7754cbb779-z9jkk   1/1     Running   0          5m33s
+pod/redis-master-0                1/1     Running   0          21m
+NAME                          CPU(cores)   MEMORY(bytes)   
+go-service-7754cbb779-7kxmg   111m         8Mi             
+go-service-7754cbb779-b8dkv   110m         8Mi             
+go-service-7754cbb779-k6nrq   112m         8Mi             
+go-service-7754cbb779-v4zvd   111m         8Mi             
+go-service-7754cbb779-z9jkk   110m         8Mi             
+redis-master-0                104m         4Mi             
+2026-12-28T00:05:14+03:00
+NAME                                             REFERENCE               TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/go-service   Deployment/go-service   cpu: 221%/70%   2         5         5          20m
+
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/go-service   5/5     5            5           20m
+
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/go-service-7754cbb779-7kxmg   1/1     Running   0          20m
+pod/go-service-7754cbb779-b8dkv   1/1     Running   0          5m38s
+pod/go-service-7754cbb779-k6nrq   1/1     Running   0          20m
+pod/go-service-7754cbb779-v4zvd   1/1     Running   0          6m38s
+pod/go-service-7754cbb779-z9jkk   1/1     Running   0          5m38s
+pod/redis-master-0                1/1     Running   0          22m
+NAME                          CPU(cores)   MEMORY(bytes)   
+go-service-7754cbb779-7kxmg   111m         8Mi             
+go-service-7754cbb779-b8dkv   110m         8Mi             
+go-service-7754cbb779-k6nrq   112m         8Mi             
+go-service-7754cbb779-v4zvd   111m         8Mi             
+go-service-7754cbb779-z9jkk   110m         8Mi             
+redis-master-0                104m         4Mi             
+2026-12-28T00:05:19+03:00
+NAME                                             REFERENCE               TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/go-service   Deployment/go-service   cpu: 221%/70%   2         5         5          20m
+
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/go-service   5/5     5            5           20m
+
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/go-service-7754cbb779-7kxmg   1/1     Running   0          20m
+pod/go-service-7754cbb779-b8dkv   1/1     Running   0          5m43s
+pod/go-service-7754cbb779-k6nrq   1/1     Running   0          20m
+pod/go-service-7754cbb779-v4zvd   1/1     Running   0          6m43s
+pod/go-service-7754cbb779-z9jkk   1/1     Running   0          5m43s
+pod/redis-master-0                1/1     Running   0          22m
+NAME                          CPU(cores)   MEMORY(bytes)   
+go-service-7754cbb779-7kxmg   111m         8Mi             
+go-service-7754cbb779-b8dkv   110m         8Mi             
+go-service-7754cbb779-k6nrq   112m         8Mi             
+go-service-7754cbb779-v4zvd   111m         8Mi             
+go-service-7754cbb779-z9jkk   110m         8Mi             
+redis-master-0                104m         4Mi             
+2026-12-28T00:05:24+03:00
+NAME                                             REFERENCE               TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/go-service   Deployment/go-service   cpu: 221%/70%   2         5         5          20m
+
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/go-service   5/5     5            5           20m
+
+NAME                              READY   STATUS    RESTARTS   AGE
+pod/go-service-7754cbb779-7kxmg   1/1     Running   0          20m
+pod/go-service-7754cbb779-b8dkv   1/1     Running   0          5m48s
+pod/go-service-7754cbb779-k6nrq   1/1     Running   0          20m
+pod/go-service-7754cbb779-v4zvd   1/1     Running   0          6m48s
+pod/go-service-7754cbb779-z9jkk   1/1     Running   0          5m48s
+pod/redis-master-0                1/1     Running   0          22m

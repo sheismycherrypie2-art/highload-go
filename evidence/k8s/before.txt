@@ -1,0 +1,25 @@
+2026-12-27T23:57:54+03:00
+NAME       STATUS   ROLES           AGE   VERSION   INTERNAL-IP    EXTERNAL-IP   OS-IMAGE                         KERNEL-VERSION                             CONTAINER-RUNTIME
+minikube   Ready    control-plane   20d   v1.37.0   192.168.49.2   <none>        Debian GNU/Linux 12 (bookworm)   6.6.87.2-microsoft-standard-WSL2 (amd64)   containerd://2.3.4
+NAME                              READY   STATUS    RESTARTS   AGE   IP            NODE       NOMINATED NODE   READINESS GATES
+pod/go-service-7754cbb779-7kxmg   1/1     Running   0          13m   10.244.0.18   minikube   <none>           <none>
+pod/go-service-7754cbb779-k6nrq   1/1     Running   0          13m   10.244.0.19   minikube   <none>           <none>
+pod/redis-master-0                1/1     Running   0          14m   10.244.0.17   minikube   <none>           <none>
+
+NAME                     TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)    AGE   SELECTOR
+service/go-service       ClusterIP   10.111.69.149   <none>        8080/TCP   13m   app=go-service
+service/redis-headless   ClusterIP   None            <none>        6379/TCP   14m   app.kubernetes.io/instance=redis,app.kubernetes.io/name=redis
+service/redis-master     ClusterIP   10.110.30.43    <none>        6379/TCP   14m   app.kubernetes.io/component=master,app.kubernetes.io/instance=redis,app.kubernetes.io/name=redis
+
+NAME                                   CLASS   HOSTS            ADDRESS        PORTS   AGE
+ingress.networking.k8s.io/go-service   nginx   highload.local   192.168.49.2   80      13m
+
+NAME                                             REFERENCE               TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/go-service   Deployment/go-service   cpu: 2%/70%   2         5         2          13m
+NAME                                                 READY   STATUS    RESTARTS       AGE
+grafana-f7869974b-tsdh9                              1/1     Running   1 (125m ago)   19d
+prometheus-alertmanager-0                            2/2     Running   2 (125m ago)   19d
+prometheus-kube-state-metrics-67df8f584c-7bpwq       1/1     Running   2 (125m ago)   19d
+prometheus-prometheus-node-exporter-rsrjx            1/1     Running   6 (125m ago)   20d
+prometheus-prometheus-pushgateway-7fb9d4849f-rzgp7   1/1     Running   1 (125m ago)   19d
+prometheus-server-74c9cf44c6-mhc6f                   2/2     Running   2 (125m ago)   19d
